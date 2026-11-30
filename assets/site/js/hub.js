@@ -6,6 +6,8 @@
   var I = window.NT_I18N || {}; var LANG = I.lang || 'vi';
   var L = I.h || {};
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // Cắt mô tả ở ranh giới từ + dấu … để không cắt giữa chữ
+  var trunc = function (s, n) { s = String(s == null ? '' : s); if (s.length <= n) return s; var c = s.slice(0, n), i = c.lastIndexOf(' '); if (i > n * 0.5) c = c.slice(0, i); return c.replace(/\s+$/, '') + '…'; };
   var $ = function (s) { return document.querySelector(s); };
   var TTL = 30 * 60 * 1000, LS = 'nt_feed_v2';
 
@@ -62,7 +64,7 @@
     var stamp = '<span class="stamp">' + (live ? L.live : L.snap) + ago(at) + '</span>';
     document.querySelectorAll('[data-feed-stamp]').forEach(function (e) { e.innerHTML = stamp; });
     if (ghEl) ghEl.innerHTML = (data.gh || []).slice(0, ghMax).map(function (r) {
-      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span style="color:var(--ink2);font-size:14px">' + esc((r.desc || '').slice(0, 120)) + '</span><small><span>★ ' + (r.stars || 0).toLocaleString(L.loc) + '</span>' + (r.lang ? '<span>' + esc(r.lang) + '</span>' : '') + '<span>' + L.made + esc((r.created || '').slice(0, 10)) + '</span></small></li>';
+      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span style="color:var(--ink2);font-size:14px">' + esc(trunc(r.desc, 120)) + '</span><small><span>★ ' + (r.stars || 0).toLocaleString(L.loc) + '</span>' + (r.lang ? '<span>' + esc(r.lang) + '</span>' : '') + '<span>' + L.made + esc((r.created || '').slice(0, 10)) + '</span></small></li>';
     }).join('') || '<li class="stamp">' + L.none + '</li>';
     if (nwEl) nwEl.innerHTML = (data.news || []).slice(0, nwMax).map(function (n) {
       return '<li><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a><small><span>▲ ' + (n.points || 0) + '</span><span>' + esc(n.host || '') + '</span><span>' + (n.ts ? ago(n.ts) : '') + '</span></small></li>';

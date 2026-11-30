@@ -21,8 +21,25 @@
     if (!v) { el.remove(); return; }
     el.href = k === 'email' ? 'mailto:' + v : v;
     if (k !== 'email') { el.target = '_blank'; el.rel = 'noopener'; }
+    // Zalo trên máy tính mở ra trang đăng nhập trắng nếu khách chưa đăng nhập:
+    // hiện luôn số điện thoại cạnh nút để khách gọi/nhắn trực tiếp được.
+    if (k === 'zalo' && S.phone && !el.querySelector('[data-phone]')) {
+      var ph = document.createElement('span');
+      ph.className = 'zalo-ph';
+      ph.textContent = ' ' + S.phone;
+      el.appendChild(ph);
+    }
   });
   $$('[data-phone]').forEach(function (el) { el.textContent = S.phone || ''; });
+
+  // Menu ngôn ngữ: Esc hoặc bấm ra ngoài thì đóng
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    $$('details.lang[open]').forEach(function (d) { d.removeAttribute('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    $$('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
 
   // Hiện dần khi cuộn (tải lười các khối dưới Hero)
   var rv = $$('.rv');
