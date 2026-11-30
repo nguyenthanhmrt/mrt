@@ -33,7 +33,7 @@
     return FALLBACK;
   }
 
-  var SYSTEM = 'Bạn là trợ lý trên website nguyenthanhazt.tech của Nguyễn Thanh (MRT SYSTEM), chuyên gia CNTT & AI tại TP.HCM. Trả lời ngắn gọn, thân thiện bằng tiếng Việt. ' +
+  var SYSTEM = 'Bạn là trợ lý trên website nguyenthanhazt.tech của Nguyễn Thanh (MRT SYSTEM), cung cấp giải pháp CNTT & AI tại TP.HCM. Trả lời ngắn gọn, thân thiện bằng tiếng Việt. ' +
     'Chỉ nói về các dự án sau, không bịa thêm: (1) Multi-Agent AI Pipeline (MRT SOFT HUB): văn phòng 3D với nhiều AI Agent phân tích, thiết kế, viết code, QA và nghiệm thu để tạo ứng dụng Windows/Android/Web; demo /mrt-soft-hub/. ' +
     '(2) Trợ lý AI Desktop VoiceAI Assistant Ultra: điều khiển Windows bằng giọng nói tiếng Việt, Screen-Vision, Tauri + React + Gemini. (3) Trợ lý 3D Hologram J.A.R.V.I.S. (4) Công cụ tự động hóa sáng tạo nội dung & chỉnh sửa ảnh AI. (5) Cầu nối OriginOS (Đảo nguyên tử) và công cụ quản lý pin Android–PC. ' +
     'Nếu khách muốn thuê làm phần mềm/trợ lý AI may đo hoặc báo giá, hướng họ nhắn Zalo 0918 499 779. Câu hỏi ngoài phạm vi thì trả lời ngắn gọn rồi gợi ý quay lại chủ đề dự án/AI.';
@@ -80,7 +80,7 @@
     var msgs = root.querySelector('.msgs'), form = root.querySelector('.ask'), input = form.querySelector('input'), mode = root.querySelector('[data-mode]');
     var keyIn = root.querySelector('[data-key]'), keySave = root.querySelector('[data-keysave]'), keyClear = root.querySelector('[data-keyclear]');
     var hist = [], busy = false;
-    function badge() { var on = !!localStorage.getItem(LS_KEY); if (mode) { mode.textContent = on ? '● Gemini trực tiếp' : 'Trả lời có sẵn'; mode.className = 'badge' + (on ? ' live' : ''); } }
+    function badge() { var on = !!localStorage.getItem(LS_KEY); if (mode) { mode.textContent = on ? 'Gemini trực tiếp' : 'Trả lời có sẵn'; mode.className = 'badge' + (on ? ' live' : ''); } }
     function add(r, t) {
       var d = document.createElement('div'); d.className = 'msg ' + r; d.innerHTML = r === 'u' ? esc(t) : fmt(t); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
     }
@@ -90,7 +90,7 @@
       var key = localStorage.getItem(LS_KEY), th = add('a', '…');
       var p = key ? gemini(hist, key) : new Promise(function (res) { setTimeout(function () { res(local(q)); }, 350); });
       p.then(function (t) { th.innerHTML = fmt(t); hist.push({ r: 'a', t: t }); })
-        .catch(function (e) { th.className = 'msg sys'; th.textContent = '⚠ ' + e.message + ' — đang dùng trả lời có sẵn.'; var t = local(q); add('a', t); hist.push({ r: 'a', t: t }); })
+        .catch(function (e) { th.className = 'msg sys'; th.textContent = 'Lưu ý: ' + e.message + ' — đang dùng trả lời có sẵn.'; var t = local(q); add('a', t); hist.push({ r: 'a', t: t }); })
         .then(function () { busy = false; msgs.scrollTop = msgs.scrollHeight; });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });

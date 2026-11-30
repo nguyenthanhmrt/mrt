@@ -18,7 +18,7 @@
   /* ---------- công cụ AI ---------- */
   function toolCard(t) {
     return '<article class="tool glass"><h4><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a><span class="stars" title="Điểm tham khảo ' + t.score + '/5">' + stars(t.score) + ' ' + t.score.toFixed(1) + '</span></h4>' +
-      '<p>' + esc(t.use) + '</p><p class="pc"><b>＋ ' + esc(t.pro) + '</b><br><i>－ ' + esc(t.con) + '</i></p></article>';
+      '<p>' + esc(t.use) + '</p><p class="pc"><b>+ ' + esc(t.pro) + '</b><br><i>– ' + esc(t.con) + '</i></p></article>';
   }
   fetch(BASE + 'data/ai-tools.json').then(function (r) { return r.json(); }).then(function (d) {
     var top = $('#tools-top');
@@ -54,7 +54,7 @@
 
   function render(data, live) {
     var at = data.at || Date.now();
-    var stamp = '<span class="stamp">' + (live ? '● Trực tiếp · ' : 'Bản chụp · ') + 'cập nhật ' + ago(at) + '</span>';
+    var stamp = '<span class="stamp">' + (live ? 'Trực tiếp · ' : 'Bản chụp · ') + 'cập nhật ' + ago(at) + '</span>';
     document.querySelectorAll('[data-feed-stamp]').forEach(function (e) { e.innerHTML = stamp; });
     if (ghEl) ghEl.innerHTML = (data.gh || []).slice(0, ghMax).map(function (r) {
       return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span style="color:var(--ink2);font-size:14px">' + esc((r.desc || '').slice(0, 120)) + '</span><small><span>★ ' + (r.stars || 0).toLocaleString('vi-VN') + '</span>' + (r.lang ? '<span>' + esc(r.lang) + '</span>' : '') + '<span>tạo ' + esc((r.created || '').slice(0, 10)) + '</span></small></li>';
