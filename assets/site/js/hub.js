@@ -3,12 +3,8 @@
 (function () {
   'use strict';
   var BASE = (document.currentScript && document.currentScript.src.replace(/js\/hub\.js.*$/, '')) || 'assets/site/';
-  var LANG = (document.documentElement.lang || 'vi').slice(0, 2); if (LANG !== 'en' && LANG !== 'zh') LANG = 'vi';
-  var L = {
-    vi: { now: 'vừa xong', min: ' phút trước', hr: ' giờ trước', day: ' ngày trước', live: 'Trực tiếp · cập nhật ', snap: 'Bản chụp · cập nhật ', made: 'tạo ', none: 'Chưa có dữ liệu.', fail: 'Không tải được danh sách — thử tải lại trang.', score: 'Điểm tham khảo ', upd: ' (cập nhật ', loc: 'vi-VN' },
-    en: { now: 'just now', min: ' min ago', hr: ' h ago', day: ' d ago', live: 'Live · updated ', snap: 'Snapshot · updated ', made: 'created ', none: 'No data yet.', fail: 'Could not load the list — please reload.', score: 'Reference score ', upd: ' (updated ', loc: 'en-US' },
-    zh: { now: '刚刚', min: ' 分钟前', hr: ' 小时前', day: ' 天前', live: '实时 · 更新于 ', snap: '快照 · 更新于 ', made: '创建于 ', none: '暂无数据。', fail: '无法加载列表——请刷新页面。', score: '参考评分 ', upd: '（更新 ', loc: 'zh-CN' },
-  }[LANG];
+  var I = window.NT_I18N || {}; var LANG = I.lang || 'vi';
+  var L = I.h || {};
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var $ = function (s) { return document.querySelector(s); };
   var TTL = 30 * 60 * 1000, LS = 'nt_feed_v2';
@@ -20,11 +16,11 @@
     return Math.round(h / 24) + L.day;
   }
   function stars(n) { var f = Math.round(n), s = ''; for (var i = 0; i < 5; i++) s += i < f ? '★' : '☆'; return s; }
-  var tx = function (t) { return (LANG !== 'vi' && t[LANG]) ? t[LANG] : t; };   // lấy bản dịch nếu có
+  var tool = function (t) { return (I.tools && I.tools[t.name]) || (LANG !== 'vi' && t[LANG]) || t; };
 
   /* ---------- công cụ AI ---------- */
   function toolCard(t) {
-    var d = LANG === 'vi' ? t : (t[LANG] || t);
+    var d = tool(t);
     return '<article class="tool glass"><h4><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a><span class="stars" title="' + L.score + t.score + '/5">' + stars(t.score) + ' ' + t.score.toFixed(1) + '</span></h4>' +
       '<p>' + esc(d.use) + '</p><p class="pc"><b>+ ' + esc(d.pro) + '</b><br><i>– ' + esc(d.con) + '</i></p></article>';
   }
@@ -33,7 +29,7 @@
     if (top) {
       var list = d.tools.filter(function (t) { return t.top; }).sort(function (a, b) { return a.top - b.top; }).slice(0, 5);
       top.innerHTML = list.map(function (t, i) {
-        var u = LANG === 'vi' ? t.use : (t[LANG] || t).use;
+        var u = tool(t).use;
         return '<li><span class="n">' + (i + 1) + '</span><div style="flex:1"><b><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.name) + '</a></b><small>' + esc(u) + '</small></div><span class="stars">' + stars(t.score) + '</span></li>';
       }).join('');
     }
@@ -45,9 +41,9 @@
         full.innerHTML = items.map(toolCard).join('');
         fl.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.c === cur); });
       };
-      fl.innerHTML = d.cats.map(function (c) { return '<button type="button" data-c="' + c.id + '">' + esc(LANG === 'vi' ? c.label : c['label_' + LANG]) + '</button>'; }).join('');
+      fl.innerHTML = d.cats.map(function (c) { return '<button type="button" data-c="' + c.id + '">' + esc((I.cats && I.cats[c.id]) || c.label) + '</button>'; }).join('');
       fl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } });
-      var n = $('#tools-note'); if (n) n.textContent = (LANG === 'vi' ? d.note : d['note_' + LANG]) + L.upd + d.updated + (LANG === 'zh' ? '）' : ')');
+      var n = $('#tools-note'); if (n) n.textContent = (I.note || d.note) + L.upd + d.updated + (L.updEnd || ')');
       draw();
     }
   }).catch(function () {
