@@ -257,3 +257,5 @@ h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
 :is(html[lang="zh-CN"],html[lang="ja"],html[lang="ko"],html[lang="th"]) body{letter-spacing:0;word-spacing:0;line-height:1.7}
 :is(html[lang="zh-CN"],html[lang="ja"],html[lang="ko"],html[lang="th"]) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
 html[lang="th"] body{line-height:1.85}
+
+.ftr .priv{margin:10px 0 0;font-size:12px;color:var(--ink3)}
