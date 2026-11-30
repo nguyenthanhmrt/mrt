@@ -1,0 +1,127 @@
+{
+    "generated":  "2026-11-30T00:44:04.7453679Z",
+    "gh":  [
+               {
+                   "name":  "alesha-pro/llm.asm",
+                   "url":  "https://github.com/alesha-pro/llm.asm",
+                   "desc":  "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+                   "stars":  3708,
+                   "lang":  "Python",
+                   "created":  "2026-11-25T07:28:51Z"
+               },
+               {
+                   "name":  "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+                   "url":  "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+                   "desc":  "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
+                   "stars":  299,
+                   "lang":  "Python",
+                   "created":  "2026-11-24T02:39:01Z"
+               },
+               {
+                   "name":  "titisseptian-SS/omniroute-explorer",
+                   "url":  "https://github.com/titisseptian-SS/omniroute-explorer",
+                   "desc":  "OmniRoute Explorer: Lightweight, Open-Access Routing Tool",
+                   "stars":  212,
+                   "lang":  "HTML",
+                   "created":  "2026-11-26T22:49:29Z"
+               },
+               {
+                   "name":  "Ndarrr07/pro-llm-api-hub",
+                   "url":  "https://github.com/Ndarrr07/pro-llm-api-hub",
+                   "desc":  "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
+                   "stars":  211,
+                   "lang":  "HTML",
+                   "created":  "2026-11-26T23:24:29Z"
+               },
+               {
+                   "name":  "thebodytheory01-commits/final-round-ai-desktop",
+                   "url":  "https://github.com/thebodytheory01-commits/final-round-ai-desktop",
+                   "desc":  "Final Round AI Desktop: Real-Time Interview Coaching, Speech Transcription, and Response Suggestions",
+                   "stars":  211,
+                   "lang":  "HTML",
+                   "created":  "2026-11-26T21:37:37Z"
+               },
+               {
+                   "name":  "Oathbreaker-AI/oathburn",
+                   "url":  "https://github.com/Oathbreaker-AI/oathburn",
+                   "desc":  "Automatic abliteration and refusal removal for LLMs. A maintained fork of Heretic, by Oathbreaker.",
+                   "stars":  93,
+                   "lang":  "Python",
+                   "created":  "2026-11-28T22:02:02Z"
+               },
+               {
+                   "name":  "sqwishai/ippon",
+                   "url":  "https://github.com/sqwishai/ippon",
+                   "desc":  "Run decision models on your Mac, down to 51 ms text (14 ms cached), 39 ms audio, 179 ms image, 828 ms video on M5 Pro. No PyTorch or cloud API.",
+                   "stars":  63,
+                   "lang":  "Python",
+                   "created":  "2026-11-24T22:18:56Z"
+               },
+               {
+                   "name":  "caglarsu/ai-coders-library",
+                   "url":  "https://github.com/caglarsu/ai-coders-library",
+                   "desc":  "Curated AI skills, tools and workflows for AI-assisted developers",
+                   "stars":  59,
+                   "lang":  "HTML",
+                   "created":  "2026-11-25T12:25:53Z"
+               }
+           ],
+    "news":  [
+                 {
+                     "title":  "AI made self-hosting fun again",
+                     "url":  "https://janlukas.blog/posts/ai-self-hosting",
+                     "points":  1160,
+                     "host":  "janlukas.blog",
+                     "ts":  1795729665000
+                 },
+                 {
+                     "title":  "Group chat where your AI talks behind your back",
+                     "url":  "https://construct22.com/",
+                     "points":  737,
+                     "host":  "construct22.com",
+                     "ts":  1795761874000
+                 },
+                 {
+                     "title":  "The New York Times warns photographers not to update Photoshop over AI features",
+                     "url":  "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
+                     "points":  692,
+                     "host":  "theverge.com",
+                     "ts":  1795641482000
+                 },
+                 {
+                     "title":  "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can\u0027t Send Email",
+                     "url":  "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+                     "points":  424,
+                     "host":  "techstackups.com",
+                     "ts":  1795686263000
+                 },
+                 {
+                     "title":  "US Air Force\u0027s cloud computing platform hacked",
+                     "url":  "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
+                     "points":  364,
+                     "host":  "news.sky.com",
+                     "ts":  1795784051000
+                 },
+                 {
+                     "title":  "Tidal bans AI-generated music",
+                     "url":  "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-1236956924/",
+                     "points":  337,
+                     "host":  "variety.com",
+                     "ts":  1795536758000
+                 },
+                 {
+                     "title":  "Tracking Diseases Cured by AI",
+                     "url":  "https://diseasescuredbyai.com/",
+                     "points":  326,
+                     "host":  "diseasescuredbyai.com",
+                     "ts":  1795713401000
+                 },
+                 {
+                     "title":  "Woman evicted after landlord\u0027s AI assistant told her she could delay rent",
+                     "url":  "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
+                     "points":  233,
+                     "host":  "drmahfouz.substack.com",
+                     "ts":  1795829576000
+                 }
+             ]
+}

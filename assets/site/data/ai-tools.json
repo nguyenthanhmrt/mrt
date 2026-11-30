@@ -1,0 +1,29 @@
+{
+  "updated": "2026-11",
+  "note": "Điểm tham khảo mang tính định hướng, cập nhật theo từng đợt thử nghiệm — hãy chỉnh sửa trong file này.",
+  "cats": [
+    { "id": "all", "label": "Tất cả" },
+    { "id": "write", "label": "Viết & nghiên cứu" },
+    { "id": "code", "label": "Lập trình" },
+    { "id": "image", "label": "Hình ảnh & thiết kế" },
+    { "id": "media", "label": "Video & giọng nói" },
+    { "id": "auto", "label": "Tự động hóa & Agent" }
+  ],
+  "tools": [
+    { "name": "Gemini", "cat": "write", "url": "https://gemini.google.com", "score": 4.6, "top": 1, "use": "Trợ lý đa phương thức, tích hợp sâu hệ sinh thái Google, cửa sổ ngữ cảnh lớn.", "pro": "Hiểu ảnh/video/tài liệu dài tốt, có gói miễn phí và API", "con": "Văn phong đôi khi dài dòng" },
+    { "name": "Claude", "cat": "write", "url": "https://claude.ai", "score": 4.7, "top": 2, "use": "Viết, phân tích tài liệu dài và lập trình với văn phong tự nhiên.", "pro": "Viết mạch lạc, làm việc tốt với code và tài liệu dài", "con": "Giới hạn lượt dùng ở gói miễn phí" },
+    { "name": "ChatGPT", "cat": "write", "url": "https://chatgpt.com", "score": 4.5, "top": 5, "use": "Trợ lý đa năng, hệ sinh thái plugin/GPTs, tạo ảnh và phân tích dữ liệu.", "pro": "Đa năng, nhiều tính năng đi kèm", "con": "Tính năng tốt nhất nằm ở gói trả phí" },
+    { "name": "NotebookLM", "cat": "write", "url": "https://notebooklm.google.com", "score": 4.5, "use": "Hỏi đáp trên chính tài liệu của bạn, có trích dẫn nguồn, tạo bản tóm tắt âm thanh.", "pro": "Trả lời bám sát nguồn bạn cung cấp", "con": "Chỉ làm việc trên tài liệu đã nạp" },
+    { "name": "Perplexity", "cat": "write", "url": "https://www.perplexity.ai", "score": 4.3, "use": "Tra cứu web có dẫn nguồn, phù hợp nghiên cứu nhanh.", "pro": "Có nguồn tham chiếu rõ ràng", "con": "Phân tích sâu kém hơn trợ lý hội thoại" },
+    { "name": "Google Antigravity", "cat": "code", "url": "https://antigravity.google", "score": 4.5, "top": 3, "use": "IDE có tác tử AI tự lập kế hoạch, sửa nhiều file và chạy lệnh.", "pro": "Giao việc dài hơi cho agent, xem được quy trình làm việc", "con": "Cần kiểm tra kỹ thay đổi trước khi chấp nhận" },
+    { "name": "Cursor", "cat": "code", "url": "https://cursor.com", "score": 4.5, "use": "Trình soạn code tích hợp AI, hiểu toàn bộ repo.", "pro": "Sửa nhiều file nhanh, trải nghiệm quen thuộc như VS Code", "con": "Chi phí tăng khi dùng nhiều" },
+    { "name": "GitHub Copilot", "cat": "code", "url": "https://github.com/features/copilot", "score": 4.2, "use": "Gợi ý code ngay trong IDE và review pull request.", "pro": "Tích hợp sẵn GitHub/IDE phổ biến", "con": "Ít chủ động hơn các agent mới" },
+    { "name": "Midjourney", "cat": "image", "url": "https://www.midjourney.com", "score": 4.5, "use": "Tạo ảnh nghệ thuật, concept và poster chất lượng thẩm mỹ cao.", "pro": "Phong cách ảnh đẹp, nhất quán", "con": "Kiểm soát chữ/bố cục chính xác còn hạn chế" },
+    { "name": "Canva AI", "cat": "image", "url": "https://www.canva.com", "score": 4.1, "use": "Thiết kế nhanh poster, slide, mạng xã hội với công cụ AI tích hợp.", "pro": "Dễ dùng, nhiều mẫu", "con": "Ít tự do hơn phần mềm đồ họa chuyên sâu" },
+    { "name": "Runway", "cat": "media", "url": "https://runwayml.com", "score": 4.2, "use": "Tạo và chỉnh sửa video bằng AI, phù hợp ý tưởng và clip ngắn.", "pro": "Bộ công cụ video AI đầy đủ", "con": "Tốn tín dụng khi thử nhiều lần" },
+    { "name": "ElevenLabs", "cat": "media", "url": "https://elevenlabs.io", "score": 4.5, "use": "Giọng đọc và nhân bản giọng chất lượng cao, nhiều ngôn ngữ.", "pro": "Giọng tự nhiên, nhiều tùy chỉnh", "con": "Giới hạn ký tự ở gói miễn phí" },
+    { "name": "CIT Voice Studio", "cat": "media", "url": "https://github.com/nguyenthanhmrt/cit-voice-studio", "score": 4.2, "use": "Chuyển văn bản thành giọng tiếng Việt tự nhiên, chạy offline ngay trên máy.", "pro": "Miễn phí, riêng tư, nhiều giọng Việt", "con": "Cần máy cấu hình vừa đủ" },
+    { "name": "n8n", "cat": "auto", "url": "https://n8n.io", "score": 4.4, "top": 4, "use": "Nối ứng dụng và AI thành quy trình tự động, có thể tự host.", "pro": "Linh hoạt, tự host được, nhiều tích hợp", "con": "Cần chút kiến thức kỹ thuật" },
+    { "name": "Make", "cat": "auto", "url": "https://www.make.com", "score": 4.1, "use": "Dựng quy trình tự động bằng kéo thả, nhiều kết nối sẵn.", "pro": "Giao diện trực quan", "con": "Chi phí tăng theo số thao tác" }
+  ]
+}
