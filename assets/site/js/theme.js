@@ -23,6 +23,22 @@
     { n: 'Đen thuần', c1: '#000000', c2: '#05070d' },
   ];
 
+
+  var LANG = (document.documentElement.lang || 'vi').slice(0, 2);
+  var TR = {
+    en: { 'Tùy chỉnh giao diện kính lỏng': 'Customise the liquid-glass look', 'Tùy chỉnh kính': 'Glass settings', 'Tùy chỉnh kính lỏng': 'Liquid-glass settings', 'Mẫu nhanh': 'Quick presets', 'Mặc định': 'Default', 'Kính trong': 'Clear glass', 'Kính mờ đậm': 'Frosted glass', 'Tương phản cao': 'High contrast', 'Chất liệu kính': 'Glass material', 'Độ mờ': 'Blur', 'Độ đặc': 'Opacity', 'Viền sáng': 'Edge light', 'Bo góc': 'Corner radius', 'Ánh sáng nền': 'Background glow', 'Màu nhấn': 'Accent colour', 'Nền': 'Background', 'Đêm xanh': 'Blue night', 'Tím than': 'Deep violet', 'Đen thuần': 'Pure black', 'Giảm chuyển động': 'Reduce motion', 'Đặt lại': 'Reset', 'Tự lưu trên trình duyệt của bạn': 'Saved in your browser', 'Chọn màu riêng': 'Pick your own colour', 'Đóng': 'Close', 'Xanh dương · Tím': 'Blue · Violet', 'Lục · Xanh ngọc': 'Green · Teal', 'Cam · Hồng': 'Orange · Pink', 'Hồng · Tím': 'Pink · Violet', 'Vàng · Cam': 'Yellow · Orange', 'Đỏ · Cam': 'Red · Orange', 'Kính quá trong và mờ ít — chữ có thể khó đọc. Tăng “Độ đặc” hoặc “Độ mờ”.': 'The glass is very clear with little blur — text may be hard to read. Raise “Opacity” or “Blur”.' },
+    zh: { 'Tùy chỉnh giao diện kính lỏng': '自定义液态玻璃外观', 'Tùy chỉnh kính': '玻璃设置', 'Tùy chỉnh kính lỏng': '液态玻璃设置', 'Mẫu nhanh': '快速预设', 'Mặc định': '默认', 'Kính trong': '通透玻璃', 'Kính mờ đậm': '磨砂玻璃', 'Tương phản cao': '高对比度', 'Chất liệu kính': '玻璃质感', 'Độ mờ': '模糊度', 'Độ đặc': '不透明度', 'Viền sáng': '边缘光', 'Bo góc': '圆角', 'Ánh sáng nền': '背景光晕', 'Màu nhấn': '强调色', 'Nền': '背景', 'Đêm xanh': '蓝夜', 'Tím than': '深紫', 'Đen thuần': '纯黑', 'Giảm chuyển động': '减少动态效果', 'Đặt lại': '重置', 'Tự lưu trên trình duyệt của bạn': '自动保存在你的浏览器中', 'Chọn màu riêng': '自选颜色', 'Đóng': '关闭', 'Xanh dương · Tím': '蓝 · 紫', 'Lục · Xanh ngọc': '绿 · 青', 'Cam · Hồng': '橙 · 粉', 'Hồng · Tím': '粉 · 紫', 'Vàng · Cam': '黄 · 橙', 'Đỏ · Cam': '红 · 橙', 'Kính quá trong và mờ ít — chữ có thể khó đọc. Tăng “Độ đặc” hoặc “Độ mờ”.': '玻璃过于通透且模糊不足——文字可能难以阅读。请调高“不透明度”或“模糊度”。' },
+  };
+  function trText(root) {
+    var d = TR[LANG]; if (!d) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (x) { var k = x.nodeValue.trim(); if (d[k]) x.nodeValue = x.nodeValue.replace(k, d[k]); });
+    [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title]'))).forEach(function (el) {
+      ['aria-label', 'title'].forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v && d[v]) el.setAttribute(a, d[v]); });
+    });
+  }
+
   var st;
   try { st = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = Object.assign({}, DEF); }
 
@@ -69,6 +85,7 @@
       '<label class="gp-check"><input type="checkbox" id="gp-reduce"> Giảm chuyển động</label>' +
       '<p class="gp-warn" id="gp-warn" hidden>Kính quá trong và mờ ít — chữ có thể khó đọc. Tăng “Độ đặc” hoặc “Độ mờ”.</p>' +
       '<div class="gp-foot"><button type="button" class="btn sm" id="gp-reset">Đặt lại</button><span>Tự lưu trên trình duyệt của bạn</span></div>';
+    trText(btn); trText(p);
     document.body.appendChild(btn); document.body.appendChild(p);
 
     var q = function (s) { return p.querySelector(s); }, qa = function (s) { return Array.prototype.slice.call(p.querySelectorAll(s)); };
