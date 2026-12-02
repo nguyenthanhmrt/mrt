@@ -71,6 +71,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .preset:hover{background:rgba(56,189,248,.22)}
 .preset.free{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#a7f3d0}
 .preset.free:hover{background:rgba(52,211,153,.24)}
+.preset.oc{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.42);color:#fde68a}
+.preset.oc:hover{background:rgba(251,191,36,.24)}
 
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
@@ -89,6 +91,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .mname{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;border:1px solid var(--line);color:var(--ink2)}
 .pill.p-cf_ai,.pill.p-pollinations{color:#6ee7b7;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.14)}
+.pill.p-opencode{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.14)}
 .pill.p-gemini{color:#7dd3fc;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12)}
 .pill.p-openai{color:#86efac;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12)}
 .pill.p-anthropic{color:#fdba74;border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.12)}
@@ -177,6 +180,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 
           <div style="font-size:12px;color:#86efac;margin-bottom:6px;font-weight:600">Miễn phí · KHÔNG cần API key (chạy ngay):</div>
           <div class="presets" id="presets-free"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:12px;color:#fde68a;font-weight:600">OpenCode Zen Miễn Phí (tùy chọn key miễn phí từ opencode.ai/auth):</span>
+            <button type="button" class="btn sm" id="btn-sync-oc" style="padding:3px 8px;font-size:11px">↻ Cập nhật DS OpenCode</button>
+          </div>
+          <div class="presets" id="presets-oc"></div>
           <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">Model mới nhất (nhập API key của bạn):</div>
           <div class="presets" id="presets"></div>
 
@@ -191,6 +199,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
                 <label>Nhà cung cấp (Provider) *</label>
                 <select id="f-provider">
                   <option value="cf_ai">Cloudflare Workers AI (Miễn phí · Không cần key)</option>
+                  <option value="opencode">OpenCode Zen (Miễn phí · Key tùy chọn)</option>
                   <option value="pollinations">Pollinations AI (Miễn phí · Không cần key)</option>
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI (GPT)</option>
@@ -302,7 +311,21 @@ const STORAGE_KEY = 'mrt_admin_code';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
-const NO_KEY_PROVIDERS = new Set(['cf_ai', 'pollinations']);
+const NO_KEY_PROVIDERS = new Set(['cf_ai', 'pollinations', 'opencode']);
+const HIDE_KEY_PROVIDERS = new Set(['cf_ai', 'pollinations']);
+
+let OPENCODE_PRESETS = [
+  { label: 'Big Pickle (OC Free)', name: 'OpenCode Big Pickle', provider: 'opencode', model_id: 'big-pickle', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 6 },
+  { label: 'DeepSeek V4.1 Flash (OC Free)', name: 'DeepSeek V4.1 Flash (OC)', provider: 'opencode', model_id: 'deepseek-v4.1-flash-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 7 },
+  { label: 'MiMo V2.6 Flash (OC Free)', name: 'MiMo V2.6 Flash (OC)', provider: 'opencode', model_id: 'mimo-v2.6-flash-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 8 },
+  { label: 'Nemotron 3.5 Lightning (OC Free)', name: 'Nemotron 3.5 Lightning (OC)', provider: 'opencode', model_id: 'nemotron-3.5-lightning-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 9 },
+  { label: 'Nemotron 3.5 Super VL (OC Free)', name: 'Nemotron 3.5 Super VL (OC)', provider: 'opencode', model_id: 'nemotron-3.5-super-vl-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 10 },
+  { label: 'Flint 40B (OC Free)', name: 'Flint 40B (OC)', provider: 'opencode', model_id: 'flint-40b-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 11 },
+  { label: 'HY4 Flash (OC Free)', name: 'HY4 Flash (OC)', provider: 'opencode', model_id: 'hy4-flash-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 12 },
+  { label: 'Iceman (OC Free)', name: 'Iceman (OC)', provider: 'opencode', model_id: 'iceman-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 13 },
+  { label: 'JEV 1.13 (OC Free)', name: 'JEV 1.13 (OC)', provider: 'opencode', model_id: 'jev-1.13-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 14 },
+  { label: 'Seaglass Alpha (OC Free)', name: 'Seaglass Alpha (OC)', provider: 'opencode', model_id: 'seaglass-alpha-free', base_url: 'https://opencode.ai/zen/v1', badge: 'OpenCode Free', order: 15 },
+];
 
 const FREE_PRESETS = [
   { label: '⚡ Llama 4 Scout 17B (CF Free)', name: 'Llama 4 Scout 17B', provider: 'cf_ai', model_id: '@cf/meta/llama-4-scout-17b-16e-instruct', base_url: '', badge: 'Miễn phí · Mới nhất', order: 1 },
@@ -376,9 +399,17 @@ function showApp() {
 }
 
 function syncKeyField() {
-  const noKey = NO_KEY_PROVIDERS.has($('f-provider').value);
-  $('wrap-apikey').style.display = noKey ? 'none' : 'flex';
-  if (noKey) $('f-apikey').value = '';
+  const p = $('f-provider').value;
+  const hide = HIDE_KEY_PROVIDERS.has(p);
+  $('wrap-apikey').style.display = hide ? 'none' : 'flex';
+  if (hide) $('f-apikey').value = '';
+  if (p === 'opencode') {
+    $('f-apikey').placeholder = 'Để trống (dùng public) hoặc dán OpenCode API key miễn phí';
+    $('f-key-note').textContent = 'OpenCode Zen: có thể để trống, hoặc lấy key miễn phí tại opencode.ai/auth để tránh giới hạn 429.';
+  } else {
+    $('f-apikey').placeholder = 'Dán API key vào đây (được lưu kín trên server)';
+    $('f-key-note').textContent = 'Khi sửa model cũ: để trống ô này để giữ nguyên API key đã lưu.';
+  }
 }
 
 function applyPreset(p) {
@@ -398,6 +429,15 @@ function applyPreset(p) {
   if (!NO_KEY_PROVIDERS.has(p.provider)) $('f-apikey').focus();
 }
 
+function renderOpenCodePresets() {
+  $('presets-oc').innerHTML = OPENCODE_PRESETS.map((p, i) =>
+    '<button type="button" class="preset oc" data-oci="' + i + '">' + esc(p.label) + '</button>'
+  ).join('');
+  $('presets-oc').querySelectorAll('[data-oci]').forEach((b) => {
+    b.addEventListener('click', () => applyPreset(OPENCODE_PRESETS[+b.dataset.oci]));
+  });
+}
+
 function renderPresets() {
   $('presets-free').innerHTML = FREE_PRESETS.map((p, i) =>
     '<button type="button" class="preset free" data-fpi="' + i + '">' + esc(p.label) + '</button>'
@@ -405,6 +445,7 @@ function renderPresets() {
   $('presets-free').querySelectorAll('[data-fpi]').forEach((b) => {
     b.addEventListener('click', () => applyPreset(FREE_PRESETS[+b.dataset.fpi]));
   });
+  renderOpenCodePresets();
   $('presets').innerHTML = PRESETS.map((p, i) =>
     '<button type="button" class="preset" data-pi="' + i + '">' + esc(p.label) + '</button>'
   ).join('');
@@ -446,7 +487,7 @@ function editModel(m) {
 }
 
 function providerLabel(p) {
-  return { cf_ai: 'Cloudflare AI (Free)', pollinations: 'Pollinations (Free)', gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', openai_compat: 'OpenAI-Compat' }[p] || p;
+  return { cf_ai: 'Cloudflare AI (Free)', opencode: 'OpenCode Zen (Free)', pollinations: 'Pollinations (Free)', gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', openai_compat: 'OpenAI-Compat' }[p] || p;
 }
 
 function renderModels() {
@@ -623,6 +664,26 @@ $('btn-seed-free').addEventListener('click', async () => {
     await loadState();
   } catch (e) { toast(e.message, true); }
   finally { $('btn-seed-free').disabled = false; }
+});
+$('btn-sync-oc').addEventListener('click', async () => {
+  $('btn-sync-oc').disabled = true;
+  try {
+    const r = await api('/api/admin/opencode-free');
+    const list = r.models || [];
+    if (!list.length) { toast('Không tìm thấy model free trên OpenCode', true); return; }
+    OPENCODE_PRESETS = list.map((id, i) => ({
+      label: id + ' (OC)',
+      name: id.replace(/-free$/i, '').replace(/(^|-)([a-z])/g, (_, s, c) => (s ? ' ' : '') + c.toUpperCase()) + ' (OC)',
+      provider: 'opencode',
+      model_id: id,
+      base_url: 'https://opencode.ai/zen/v1',
+      badge: 'OpenCode Free',
+      order: 6 + i,
+    }));
+    renderOpenCodePresets();
+    toast('Đã cập nhật ' + list.length + ' model miễn phí mới nhất từ OpenCode Zen!');
+  } catch (e) { toast(e.message, true); }
+  finally { $('btn-sync-oc').disabled = false; }
 });
 
 $('model-form').addEventListener('submit', async (e) => {
