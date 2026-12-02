@@ -232,7 +232,7 @@
     'Chỉ nói về các dự án sau, không bịa thêm: (1) Multi-Agent AI Pipeline (MRT SOFT HUB): văn phòng 3D với nhiều AI Agent phân tích, thiết kế, viết code, QA và nghiệm thu để tạo ứng dụng Windows/Android/Web; demo /mrt-soft-hub/. ' +
     '(2) Trợ lý AI Desktop VoiceAI Assistant Ultra: điều khiển Windows bằng giọng nói tiếng Việt, Screen-Vision, Tauri + React + Gemini. (3) Trợ lý 3D Hologram J.A.R.V.I.S. (4) Công cụ tự động hóa sáng tạo nội dung & chỉnh sửa ảnh AI. (5) Cầu nối OriginOS (Đảo nguyên tử) và công cụ quản lý pin Android–PC. ' +
     'Khi khách đính kèm tệp hoặc hình ảnh, hãy phân tích chi tiết và trả lời trực tiếp nội dung tệp như một trợ lý AI chuyên nghiệp. ' +
-    'Nếu khách muốn thuê làm phần mềm/trợ lý AI may đo hoặc báo giá, hướng họ nhắn Zalo 0918 499 779.';
+    'Nếu khách muốn thuê làm phần mềm/trợ lý AI theo yêu cầu hoặc báo giá, hướng họ nhắn Zalo 0918 499 779.';
 
   /* ---------- Chế độ Server Multi-Model (quản lý bởi Admin) ---------- */
   var serverState = { loaded: false, models: [], defaultModelId: null, allowModelSwitch: true, allowByok: true };
