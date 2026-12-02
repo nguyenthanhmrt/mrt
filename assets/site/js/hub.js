@@ -52,6 +52,83 @@
     ['#tools-top', '#tools-full'].forEach(function (s) { var e = $(s); if (e) e.innerHTML = '<li class="stamp">' + L.fail + '</li>'; });
   });
 
+  /* ---------- Tin tức AI mới nhất (Việt Nam + Quốc tế từ Worker RSS) ---------- */
+  var latestEl = $('#ai-news-latest');
+  if (latestEl) {
+    var AI_API = ((window.SITE && (window.SITE.aiApi || window.SITE.analytics)) || '').replace(/\/+$/, '');
+    var NEWS_LS = 'nt_ai_news_v1', NEWS_TTL = 15 * 60 * 1000;
+    var newsRegion = 'all', newsItems = [];
+    var newsFilters = $('#ai-news-filters'), newsStamp = $('#ai-news-stamp'), newsRefresh = $('#ai-news-refresh');
+    var askBtnLabel = LANG === 'vi' ? 'Hỏi AI tóm tắt' : (LANG === 'zh' ? '让 AI 总结' : 'Ask AI to summarize');
+    var readLabel = LANG === 'vi' ? 'Đọc bài gốc →' : (LANG === 'zh' ? '阅读原文 →' : 'Read article →');
+
+    function renderLatestNews(at) {
+      if (newsStamp && at) newsStamp.textContent = (L.live || 'Cập nhật ') + ago(at);
+      var list = newsItems.filter(function (x) { return newsRegion === 'all' || x.region === newsRegion; });
+      if (!list.length) {
+        latestEl.innerHTML = '<p class="stamp">' + (L.none || 'Chưa có tin mới.') + '</p>';
+        return;
+      }
+      latestEl.innerHTML = list.slice(0, 12).map(function (n, idx) {
+        var rBadge = n.region === 'vi' ? 'VN' : 'Global';
+        return '<article class="news-card glass">' +
+          '<div class="news-meta"><span class="news-src">' + esc(n.source || rBadge) + '</span><span>' + (n.ts ? ago(n.ts) : '') + '</span></div>' +
+          '<h4><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a></h4>' +
+          (n.summary ? '<p>' + esc(trunc(n.summary, 140)) + '</p>' : '') +
+          '<div class="news-foot"><a class="btn sm" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + readLabel + '</a>' +
+          '<button type="button" class="btn sm news-ask" data-ni="' + idx + '">✨ ' + askBtnLabel + '</button></div>' +
+          '</article>';
+      }).join('');
+      latestEl.querySelectorAll('[data-ni]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var item = list[+b.getAttribute('data-ni')];
+          if (!item || typeof window.NT_ASK_AI !== 'function') return;
+          var q = LANG === 'vi'
+            ? 'Hãy tóm tắt và phân tích ngắn gọn ý nghĩa của tin AI này: "' + item.title + '"' + (item.summary ? ' — ' + item.summary : '')
+            : 'Please summarize and explain this AI news headline: "' + item.title + '"' + (item.summary ? ' — ' + item.summary : '');
+          window.NT_ASK_AI(q);
+        });
+      });
+    }
+
+    function loadLatestNews(force) {
+      if (!AI_API) return;
+      if (!force) {
+        try {
+          var c = JSON.parse(localStorage.getItem(NEWS_LS) || 'null');
+          if (c && Array.isArray(c.items) && Date.now() - c.at < NEWS_TTL) {
+            newsItems = c.items; renderLatestNews(c.at); return;
+          }
+        } catch (e) {}
+      }
+      latestEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+      fetch(AI_API + '/api/news/ai')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          if (d && d.ok && Array.isArray(d.items)) {
+            newsItems = d.items;
+            try { localStorage.setItem(NEWS_LS, JSON.stringify({ at: d.at || Date.now(), items: newsItems })); } catch (e) {}
+            renderLatestNews(d.at || Date.now());
+          }
+        })
+        .catch(function () {
+          latestEl.innerHTML = '<p class="stamp">' + (L.fail || 'Không tải được tin tức — thử tải lại.') + '</p>';
+        });
+    }
+
+    if (newsFilters) {
+      newsFilters.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-nr]');
+        if (!b) return;
+        newsRegion = b.getAttribute('data-nr');
+        newsFilters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        renderLatestNews();
+      });
+    }
+    if (newsRefresh) newsRefresh.addEventListener('click', function () { loadLatestNews(true); });
+    loadLatestNews(false);
+  }
+
   /* ---------- luồng GitHub + tin AI ---------- */
   var ghEl = $('#gh-feed'), nwEl = $('#news-feed');
   if (!ghEl && !nwEl) return;

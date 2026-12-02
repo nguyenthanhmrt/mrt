@@ -584,6 +584,10 @@
     drawer.classList.add('open');
     var i = drawer.querySelector('.ask input'); if (i) setTimeout(function () { i.focus(); }, 50);
   }
+  window.NT_ASK_AI = function (prompt) {
+    openDrawer();
+    if (dChat && prompt) dChat.ask(prompt);
+  };
   document.querySelectorAll('[data-open-chat]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openDrawer(); }); });
   var x = drawer && drawer.querySelector('.x'); if (x) x.addEventListener('click', function () { drawer.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer) drawer.classList.remove('open'); });
