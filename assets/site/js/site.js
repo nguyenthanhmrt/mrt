@@ -29,8 +29,15 @@
       ph.textContent = ' ' + S.phone;
       el.appendChild(ph);
     }
+    if (k === 'whatsapp' && S.whatsappPhone && !el.querySelector('[data-whatsapp-phone]')) {
+      var wph = document.createElement('span');
+      wph.className = 'zalo-ph';
+      wph.textContent = ' ' + S.whatsappPhone;
+      el.appendChild(wph);
+    }
   });
   $$('[data-phone]').forEach(function (el) { el.textContent = S.phone || ''; });
+  $$('[data-whatsapp-phone]').forEach(function (el) { el.textContent = S.whatsappPhone || ''; });
 
   // Menu ngôn ngữ: Esc hoặc bấm ra ngoài thì đóng
   document.addEventListener('keydown', function (e) {
