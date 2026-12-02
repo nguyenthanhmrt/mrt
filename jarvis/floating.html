@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRT SYSTEM // Floating AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/floating.css" />
+</head>
+<body class="mode-orb">
+  <!-- COLLAPSED VIEW: FLOATING GEMINI × STARK ORB -->
+  <div id="orb-view" class="orb-view" title="Nhấn 1 lần: Nghe lệnh ngay • Nhấn đúp / Chuột phải: Mở giao diện • Kéo: Di chuyển">
+    <div id="floating-orb" class="floating-orb standby">
+      <div class="orb-halo"></div>
+      <div class="orb-ring-spin"></div>
+      <div id="orb-icon-slot" class="orb-core">
+        <svg class="gemini-star" viewBox="0 0 44 44" width="42" height="42" fill="none">
+          <defs>
+            <linearGradient id="mrtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#80f8ff"/>
+              <stop offset="55%" stop-color="#00d8ff"/>
+              <stop offset="100%" stop-color="#3a86ff"/>
+            </linearGradient>
+          </defs>
+          <polygon points="22,3 38,12 38,32 22,41 6,32 6,12" stroke="url(#mrtGrad)" stroke-width="1.8" fill="rgba(0,240,255,0.1)"/>
+          <polygon points="22,7 34,14 34,30 22,37 10,30 10,14" stroke="rgba(128,248,255,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="22" y="25.5" text-anchor="middle" fill="#ffffff" font-family="Orbitron,Segoe UI,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1">MRT</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPANDED VIEW: GEMINI-STYLE FLOATING ASSISTANT CARD -->
+  <div id="panel-view" class="panel-view hidden">
+    <header id="panel-drag-bar" class="panel-header">
+      <div class="header-brand">
+        <span class="mini-star">✦</span>
+        <div>
+          <div class="header-title">MRT SYSTEM</div>
+          <div id="panel-status" class="header-sub">Sẵn sàng nghe lệnh • Alt+J</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-ui-theme" class="icon-btn" title="Đổi giao diện: Tối / Sáng / Kính lỏng">🌙</button>
+        <button id="btn-open-hud" class="chip-btn" title="Mở giao diện 3D Hologram đầy đủ">3D HUD</button>
+        <button id="btn-collapse" class="icon-btn" title="Thu gọn thành biểu tượng nổi">—</button>
+      </div>
+    </header>
+
+    <div class="model-bar">
+      <select id="floating-model" title="Chọn Gemini Model từ tài khoản của bạn">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+      </select>
+      <button id="btn-memory" class="icon-btn" title="Huấn luyện & Bộ nhớ thói quen của Anh Thanh">🧠</button>
+      <button id="btn-win-settings" class="icon-btn" title="Điều khiển & Cài đặt hệ thống Windows">🖥</button>
+      <button id="btn-wake-toggle" class="icon-btn" title="Bật/Tắt lệnh bắt đầu rảnh tay (gọi 'Hello' / 'Jarvis')">⚡</button>
+      <button id="btn-tts-toggle" class="icon-btn active" title="Bật/Tắt đọc phản hồi">🔊</button>
+      <button id="btn-voice-settings" class="icon-btn" title="Cài đặt giọng nói & biểu tượng nổi">⚙</button>
+    </div>
+
+    <!-- Habit Training & Long-Term Memory Panel -->
+    <div id="memory-sheet" class="settings-sheet hidden">
+      <div class="sheet-header">
+        <span>🧠 HUẤN LUYỆN & BỘ NHỚ THÓI QUEN</span>
+        <button id="btn-close-memory" class="icon-btn" title="Đóng">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="s-field">
+          <span>Dạy MRT SYSTEM thói quen hoặc quy tắc mới</span>
+          <div class="ai-icon-row">
+            <select id="mem-category" style="max-width: 105px;">
+              <option value="habit">Thói quen</option>
+              <option value="routine">Kịch bản</option>
+              <option value="preference">Sở thích</option>
+              <option value="fact">Thông tin</option>
+            </select>
+            <input id="mem-input" type="text" placeholder="VD: Khi nói 'làm việc' thì mở VS Code..." autocomplete="off" />
+          </div>
+          <button type="button" id="btn-add-memory" class="save-btn" style="margin-top:4px;">+ Lưu huấn luyện cho AI</button>
+        </div>
+
+        <div class="s-field">
+          <span>Mẫu huấn luyện nhanh (1 chạm)</span>
+          <div class="sys-pill-row">
+            <button type="button" class="tiny-pill" data-preset="Khi Sếp nói 'chế độ làm việc' thì mở VS Code, mở YouTube và đặt âm lượng 40%" data-cat="routine">💼 Làm việc</button>
+            <button type="button" class="tiny-pill" data-preset="Khi Sếp nói 'giải trí' thì mở YouTube và đặt âm lượng 75%" data-cat="routine">🎮 Giải trí</button>
+            <button type="button" class="tiny-pill" data-preset="Anh Thanh thích câu trả lời cực ngắn gọn, súc tích dưới 2 câu" data-cat="preference">⚡ Trả lời ngắn</button>
+          </div>
+        </div>
+
+        <div class="s-field" style="flex:1; min-height:0;">
+          <span>Bộ nhớ đã học (<strong id="mem-count">0</strong>) — hoặc nói "Nhớ giúp em..."</span>
+          <div id="memory-list" class="memory-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrated Windows System Control Panel inside MRT SYSTEM -->
+    <div id="win-settings-sheet" class="settings-sheet hidden">
+      <div class="sheet-header">
+        <span>🖥 CÀI ĐẶT HỆ THỐNG WINDOWS</span>
+        <button id="btn-close-win" class="icon-btn" title="Đóng">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="sys-stats-bar">
+          <span>CPU: <strong id="sys-cpu">--%</strong></span>
+          <span>RAM: <strong id="sys-ram">--%</strong></span>
+          <span>PIN: <strong id="sys-bat">--</strong></span>
+        </div>
+
+        <label class="s-field">
+          <div class="s-row-between">
+            <span>🔊 Âm lượng Windows: <strong id="lbl-win-vol">50%</strong></span>
+            <button type="button" id="btn-win-mute" class="tiny-pill">Tắt tiếng</button>
+          </div>
+          <input id="range-win-vol" type="range" min="0" max="100" step="2" value="50" />
+        </label>
+
+        <label class="s-field">
+          <span>🔆 Độ sáng màn hình: <strong id="lbl-win-bri">--%</strong></span>
+          <input id="range-win-bri" type="range" min="10" max="100" step="5" value="70" />
+        </label>
+
+        <div class="s-field">
+          <span>⏰ Hẹn giờ tắt máy Windows</span>
+          <div class="sys-pill-row">
+            <button type="button" class="tiny-pill" data-shut="15">15 phút</button>
+            <button type="button" class="tiny-pill" data-shut="30">30 phút</button>
+            <button type="button" class="tiny-pill" data-shut="60">1 tiếng</button>
+            <button type="button" class="tiny-pill danger" data-shut="cancel">Hủy</button>
+          </div>
+        </div>
+
+        <label class="s-check">
+          <input id="chk-win-autostart" type="checkbox" />
+          <span>🚀 Tự khởi động MRT SYSTEM cùng Windows</span>
+        </label>
+
+        <div class="s-field">
+          <span>⚡ Mở nhanh cài đặt & nguồn Windows</span>
+          <div class="sys-grid">
+            <button type="button" class="sys-tile" data-mspage="network-wifi">📶 Wi-Fi</button>
+            <button type="button" class="sys-tile" data-mspage="bluetooth">🔵 Bluetooth</button>
+            <button type="button" class="sys-tile" data-mspage="sound">🎵 Âm thanh</button>
+            <button type="button" class="sys-tile" data-mspage="display">🖥 Màn hình</button>
+            <button type="button" class="sys-tile" data-mspage="powersleep">🔋 Nguồn/Pin</button>
+            <button type="button" class="sys-tile" data-mspage="windowsupdate">🔄 Update</button>
+            <button type="button" class="sys-tile" data-winact="lock_pc">🔒 Khóa máy</button>
+            <button type="button" class="sys-tile" data-winact="sleep_pc">🌙 Ngủ</button>
+            <button type="button" class="sys-tile" data-winapp="taskmgr">📊 Task Mgr</button>
+          </div>
+        </div>
+
+        <div id="win-sys-msg" style="font-size:0.72rem; color:var(--cyan); min-height:16px;"></div>
+      </div>
+    </div>
+
+    <!-- Voice & System Settings Overlay inside Floating Card -->
+    <div id="floating-settings" class="settings-sheet hidden">
+      <div class="sheet-header">
+        <span>⚙ CÀI ĐẶT GIỌNG NÓI & HỆ THỐNG</span>
+        <button id="btn-close-sheet" class="icon-btn" title="Đóng">✕</button>
+      </div>
+      <div class="sheet-body">
+        <label class="s-field">
+          <span>Chế độ giao diện (Appearance)</span>
+          <select id="set-ui-theme">
+            <option value="dark">🌙 Tối (Dark Obsidian)</option>
+            <option value="light">☀ Sáng (Clean Frost)</option>
+            <option value="liquid">💧 Trong suốt Kính lỏng (Liquid Glass)</option>
+          </select>
+        </label>
+
+        <div class="s-row-2">
+          <label class="s-field">
+            <span>Biểu tượng nổi (Icon)</span>
+            <select id="set-orb-icon">
+              <option value="mrt">🔷 Logo MRT SYSTEM (Mặc định)</option>
+              <option value="arc">⚡ Lõi Arc Reactor</option>
+              <option value="ironman">🦾 Mặt nạ Iron Man</option>
+              <option value="brain">🧠 Não AI Nơ-ron</option>
+              <option value="robot">🤖 Trợ lý Robot AI</option>
+              <option value="mic">🎙 Micro Hologram</option>
+              <option value="gemini">✦ Ngôi sao Gemini</option>
+              <option value="custom">🖼 Ảnh tùy chỉnh từ máy</option>
+            </select>
+          </label>
+          <label class="s-field">
+            <span>Màu phát sáng biểu tượng</span>
+            <select id="set-orb-color">
+              <option value="cyan">Xanh Cyan (Stark)</option>
+              <option value="gold">Vàng Gold (Mark 85)</option>
+              <option value="crimson">Đỏ Crimson (Hulkbuster)</option>
+              <option value="emerald">Xanh Ngọc (Matrix)</option>
+              <option value="violet">Tím Quantum</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="custom-icon-row" class="s-field">
+          <span>Hoặc tải ảnh/GIF riêng làm biểu tượng nổi</span>
+          <input id="set-orb-file" type="file" accept="image/*" />
+        </label>
+
+        <div class="ai-icon-box">
+          <div class="s-row-between">
+            <span class="ai-icon-title">✨ Tạo biểu tượng nổi mới bằng AI</span>
+            <img id="ai-icon-preview" class="ai-preview-thumb hidden" alt="AI Icon Preview" />
+          </div>
+          <div class="ai-icon-row">
+            <input id="input-ai-icon-prompt" type="text" placeholder="VD: Rồng lửa vàng neon, Mặt nạ Iron Man, Logo MRT..." autocomplete="off" />
+            <button type="button" id="btn-gen-ai-icon" class="save-btn">✨ Tạo AI</button>
+          </div>
+          <div id="ai-icon-status" class="ai-icon-status"></div>
+        </div>
+
+        <label class="s-field">
+          <span>Ngôn ngữ nhận diện & phản hồi</span>
+          <select id="set-lang">
+            <option value="vi-VN">Tiếng Việt (vi-VN)</option>
+          </select>
+        </label>
+
+        <label class="s-field">
+          <span>Giọng Clone đang sử dụng</span>
+          <select id="set-voice"></select>
+        </label>
+
+        <!-- Offline Voice Cloning Box (100% Free Local VieNeu-TTS) -->
+        <div class="ai-icon-box">
+          <div class="s-row-between">
+            <span class="ai-icon-title">🧬 Clone Giọng Offline 100% (Miễn phí, không cần API)</span>
+          </div>
+          <input id="clone-name" type="text" placeholder="Tên giọng (VD: Giọng Anh Thanh)..." autocomplete="off" style="background:rgba(255,255,255,0.08); border:1px solid rgba(128,210,255,0.28); border-radius:9px; color:var(--text); padding:6px 9px; font-size:0.76rem; outline:none;" />
+          <input id="clone-ref-text" type="text" value="Xin chào, tôi là Nguyễn Thanh, đây là giọng nói của tôi để huấn luyện trợ lý ảo." placeholder="Nội dung câu đọc trong file mẫu (giúp clone chuẩn xác)..." autocomplete="off" style="background:rgba(255,255,255,0.06); border:1px solid rgba(128,210,255,0.22); border-radius:9px; color:var(--text); padding:6px 9px; font-size:0.72rem; outline:none;" />
+          <div class="sys-pill-row">
+            <button type="button" id="btn-clone-record" class="tiny-pill">🎙 Ghi âm mẫu (6s WAV)</button>
+            <label class="tiny-pill" style="text-align:center; cursor:pointer;">
+              📁 Chọn file WAV/MP3
+              <input id="clone-file" type="file" accept="audio/*" style="display:none;" />
+            </label>
+          </div>
+          <div class="s-row-between" style="gap:6px;">
+            <span id="clone-status" class="ai-icon-status" style="flex:1;">Đọc câu mẫu phía trên trong 6s rồi bấm Clone Giọng!</span>
+            <button type="button" id="btn-run-clone" class="save-btn" style="padding:6px 11px; font-size:0.74rem;">🧬 Clone Offline</button>
+          </div>
+          <div id="clone-list" class="memory-list" style="max-height:90px;"></div>
+        </div>
+
+        <div class="s-row-2">
+          <label class="s-field">
+            <span>Tốc độ đọc: <strong id="lbl-rate">1.05</strong>x</span>
+            <input id="set-rate" type="range" min="0.7" max="1.5" step="0.05" value="1.05" />
+          </label>
+          <label class="s-field">
+            <span>Cao độ giọng: <strong id="lbl-pitch">0.96</strong></span>
+            <input id="set-pitch" type="range" min="0.6" max="1.4" step="0.05" value="0.96" />
+          </label>
+        </div>
+
+        <label class="s-check">
+          <input id="set-mic-off" type="checkbox" />
+          <span>🔇 Không lắng nghe Micro (Tắt hoàn toàn Micro)</span>
+        </label>
+
+        <label class="s-check">
+          <input id="set-wake-enabled" type="checkbox" />
+          <span>Bật lệnh bắt đầu rảnh tay (gọi từ khóa là tự nghe ngay)</span>
+        </label>
+
+        <label class="s-field">
+          <span>Từ khóa bắt đầu nhận lệnh (phân cách bằng dấu phẩy)</span>
+          <input id="set-wake-phrases" type="text" placeholder="Jarvis, Hey Jarvis, Hello Jarvis" autocomplete="off" />
+        </label>
+
+        <label class="s-field">
+          <span>Gemini API Key (tuỳ chọn nếu đã có .env)</span>
+          <input id="set-apikey" type="password" placeholder="AIzaSy..." autocomplete="off" />
+        </label>
+
+        <div class="sheet-actions">
+          <button type="button" id="btn-test-voice" class="chip-btn">🔊 Nghe thử giọng</button>
+          <button type="button" id="btn-save-sheet" class="save-btn">Lưu cài đặt</button>
+        </div>
+        <div style="text-align:center; font-size:0.7rem; color:var(--muted); padding-top:6px; border-top:1px solid rgba(128,210,255,0.14);">
+          Phát triển bởi <strong style="color:var(--cyan);">Nguyễn Thanh • 0918499779</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Windows & Vision Chips -->
+    <div class="quick-chips">
+      <button class="q-chip" data-vision="true">📷 Quét màn hình</button>
+      <button class="q-chip" data-cmd="Kiểm tra tình trạng CPU và RAM máy tính">💻 Kiểm tra PC</button>
+      <button class="q-chip" data-cmd="Tăng độ sáng màn hình">🔆 Sáng +</button>
+      <button class="q-chip" data-cmd="Hẹn giờ tắt máy sau 30 phút">⏰ Tắt 30p</button>
+    </div>
+
+    <!-- Conversation Feed -->
+    <div id="floating-feed" class="floating-feed">
+      <div class="bubble assistant">
+        <div class="bubble-text">
+          Chào <strong>Anh Thanh</strong>! Em là <strong>MRT SYSTEM</strong>, đã sẵn sàng phục vụ. Sếp chỉ cần gọi <strong>"Hello" / "Start"</strong>, bấm <strong>Micro</strong> hoặc nhấn <strong>Alt+J</strong> để ra lệnh cho em nhé!
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Waveform Bar (Visible while listening/thinking) -->
+    <div id="voice-banner" class="voice-banner hidden">
+      <canvas id="mini-wave" width="240" height="28"></canvas>
+      <span id="voice-banner-text">Đang nghe...</span>
+    </div>
+
+    <!-- Bottom Gemini Input & Mic Dock -->
+    <form id="floating-form" class="input-dock">
+      <button type="button" id="btn-voice" class="voice-fab" title="Nhấn để nói lệnh giọng nói (tự dừng khi nói xong)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </button>
+      <button type="button" id="btn-mic-master" class="mic-toggle-fab active" title="Micro ĐANG BẬT (bấm để tắt hoàn toàn việc lắng nghe Micro)">🎙</button>
+      <input
+        id="floating-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Hỏi Gemini hoặc ra lệnh Windows..."
+      />
+      <button type="submit" class="send-fab" title="Gửi">➤</button>
+    </form>
+  </div>
+
+  <script type="module" src="/js/floating.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRT SYSTEM // 3D HOLOGRAM AI HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/jarvis.css" />
+</head>
+<body>
+  <!-- 3D WebGL Hologram Background Layer -->
+  <canvas id="hologram-canvas"></canvas>
+
+  <!-- Subtle CRT / Hologram Scanline & Vignette Overlay -->
+  <div class="holo-scanlines"></div>
+  <div class="holo-vignette"></div>
+
+  <!-- Main Stark Industries HUD Shell -->
+  <div class="hud-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="hud-header">
+      <div class="brand-cluster">
+        <div class="arc-badge">
+          <span class="arc-ring"></span>
+          <span class="arc-dot"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">MRT SYSTEM <span class="mark-tag">AI OS</span></div>
+          <div class="brand-sub">NGUYỄN THANH // HOLOGRAPHIC NEURAL INTERFACE</div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="clock-block">
+          <span id="hud-clock" class="clock-time">00:00:00</span>
+          <span id="hud-date" class="clock-date">LOADING...</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="shutdown-badge" class="status-pill alert hidden" title="Nhấn để hủy hẹn giờ tắt máy Windows">
+          <span class="pill-dot"></span>
+          <span id="shutdown-badge-text">SHUTDOWN 00:00</span>
+        </button>
+        <div id="gemini-badge" class="status-pill offline" title="Trạng thái kết nối Gemini API">
+          <span class="pill-dot"></span>
+          <span id="gemini-badge-text">LOCAL MODE</span>
+        </div>
+        <button id="btn-cycle-model" class="hud-icon-btn" title="Đổi nhanh mô hình 3D Hologram">3D: BRAIN</button>
+        <button id="btn-hud-ui-theme" class="hud-icon-btn" title="Đổi giao diện: Tối / Sáng / Kính lỏng">🌙 TỐI</button>
+        <button id="btn-hud-memory" class="hud-icon-btn" title="Huấn luyện & Bộ nhớ thói quen">🧠</button>
+        <button id="btn-contact" class="hud-icon-btn contact-btn" title="Liên hệ nhận thông tin qua Zalo / Telegram">📩 LIÊN HỆ</button>
+        <button id="btn-lang" class="hud-icon-btn" title="Chuyển ngôn ngữ VI / EN">VI</button>
+        <button id="btn-wake" class="hud-icon-btn" title="Chế độ gọi 'Jarvis' tự động">WAKE: OFF</button>
+        <button id="btn-tts" class="hud-icon-btn active" title="Bật/Tắt phản hồi giọng nói">VOICE: ON</button>
+        <button id="btn-settings" class="hud-icon-btn" title="Cài đặt Gemini API & Giọng nói">⚙</button>
+        <button id="btn-fullscreen" class="hud-icon-btn" title="Toàn màn hình">⛶</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN HUD GRID -->
+    <main class="hud-main">
+      <!-- LEFT PANEL: LIVE WINDOWS TELEMETRY & CONTROLS -->
+      <aside class="hud-panel left-panel">
+        <div class="panel-header">
+          <span class="panel-tag">SYS // 01</span>
+          <h2>WINDOWS TELEMETRY</h2>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">CPU CORE LOAD</span>
+              <span id="cpu-val" class="metric-value">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="cpu-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <canvas id="cpu-sparkline" width="240" height="36"></canvas>
+            <div id="cpu-model" class="metric-sub">Detecting processor...</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">MEMORY MATRIX</span>
+              <span id="ram-val" class="metric-value">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="ram-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div id="ram-sub" class="metric-sub">0.0 / 0.0 GB ALLOCATED</div>
+          </div>
+
+          <div class="metric-row">
+            <div class="mini-card">
+              <span class="metric-label">POWER CELL</span>
+              <span id="bat-val" class="mini-value">AC 100%</span>
+            </div>
+            <div class="mini-card">
+              <span class="metric-label">UPTIME</span>
+              <span id="uptime-val" class="mini-value">00h 00m</span>
+            </div>
+          </div>
+
+          <div class="host-meta">
+            <div><span>HOST:</span> <strong id="host-name">---</strong></div>
+            <div><span>LOCAL IP:</span> <strong id="host-ip">127.0.0.1</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-subheader">
+          <span>ACTIVE PROCESSES</span>
+          <span class="blink-dot"></span>
+        </div>
+        <div id="process-list" class="process-list">
+          <div class="proc-row"><span>Scanning...</span><span>-- MB</span></div>
+        </div>
+
+        <div class="panel-subheader">
+          <span>WINDOWS QUICK DECK</span>
+        </div>
+        <div class="quick-deck">
+          <button id="btn-scan-screen" class="deck-btn highlight-btn" title="Chụp màn hình gửi Gemini Vision phân tích">SCAN AI</button>
+          <button class="deck-btn" data-action="system" data-target="brightness_down">BRI -</button>
+          <button class="deck-btn" data-action="system" data-target="brightness_up">BRI +</button>
+          <button class="deck-btn" data-action="open_app" data-target="explorer">EXPLORER</button>
+          <button class="deck-btn" data-action="open_app" data-target="calculator">CALC</button>
+          <button class="deck-btn" data-action="open_app" data-target="vscode">VS CODE</button>
+          <button class="deck-btn" data-action="system" data-target="volume_down">VOL -</button>
+          <button class="deck-btn" data-action="system" data-target="volume_mute">MUTE</button>
+          <button class="deck-btn" data-action="system" data-target="volume_up">VOL +</button>
+        </div>
+      </aside>
+
+      <!-- CENTER VIEWPORT: 3D HOLOGRAM INTERACTIVE CORE -->
+      <section class="center-stage">
+        <div class="reticle-frame">
+          <div class="reticle-corner tl"></div>
+          <div class="reticle-corner tr"></div>
+          <div class="reticle-corner bl"></div>
+          <div class="reticle-corner br"></div>
+
+          <div class="core-status-top">
+            <span id="state-indicator" class="state-chip standby">STANDBY // AWAITING COMMAND</span>
+          </div>
+
+          <!-- Interactive clickable core trigger -->
+          <button id="core-mic-trigger" class="core-hit-area" title="Nhấn để nói với MRT SYSTEM (hoặc nhấn phím Space)">
+            <span class="sr-only">Activate Voice Input</span>
+          </button>
+
+          <!-- Audio Spectrum & Live Subtitle at bottom of center stage -->
+          <div class="center-bottom-hud">
+            <canvas id="audio-visualizer" width="420" height="54"></canvas>
+            <div id="live-transcript" class="live-transcript">
+              Nhấn vào lõi Hologram, bấm nút Mic hoặc nhấn phím Space để nói với MRT SYSTEM...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: NEURAL COMMS & COMMAND LOG -->
+      <aside class="hud-panel right-panel">
+        <div class="panel-header">
+          <span class="panel-tag">AI // 02</span>
+          <h2>NEURAL COMMS LOG</h2>
+          <button id="btn-clear-chat" class="tiny-btn" title="Xóa lịch sử hội thoại">CLR</button>
+        </div>
+
+        <div id="chat-feed" class="chat-feed">
+          <!-- Messages injected by app.js -->
+        </div>
+
+        <form id="chat-form" class="command-bar">
+          <button type="button" id="btn-mic" class="mic-btn" title="Nhận diện giọng nói (Space)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+          <input
+            id="chat-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Nhập lệnh cho MRT SYSTEM (VD: Mở máy tính, Kiểm tra CPU)..."
+          />
+          <button type="submit" id="btn-send" class="send-btn" title="Gửi lệnh">➤</button>
+        </form>
+      </aside>
+    </main>
+
+    <!-- FOOTER STATUS TICKER -->
+    <footer class="hud-footer">
+      <div class="footer-left">
+        <span>CREATED BY: <strong>NGUYỄN THANH • 0918499779</strong></span>
+        <span>HOLOGRAM ENGINE: <strong>WEBGL 3D</strong></span>
+      </div>
+      <div class="footer-right">
+        <span id="last-action-log">READY // PRESS [SPACE] TO SPEAK</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>MRT SYSTEM // CẤU HÌNH HỆ THỐNG</h3>
+        <button id="btn-close-settings" class="tiny-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>GEMINI API KEY</span>
+          <input id="input-api-key" type="password" placeholder="AIzaSy..." autocomplete="off" />
+          <small>Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>. Key được lưu cục bộ trên máy của bạn.</small>
+        </label>
+
+        <label class="field">
+          <div class="field-header-row">
+            <span>GEMINI MODEL (TỰ ĐỘNG THEO TÀI KHOẢN)</span>
+            <button type="button" id="btn-sync-models" class="tiny-btn">↻ ĐỒNG BỘ MODEL</button>
+          </div>
+          <select id="select-model">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Mặc định)</option>
+          </select>
+          <small id="model-sync-status">Đang chờ đồng bộ danh sách model từ Gemini API...</small>
+        </label>
+
+        <label class="field">
+          <span>NGÔN NGỮ NHẬN DIỆN & PHẢN HỒI</span>
+          <select id="select-lang">
+            <option value="vi-VN">Tiếng Việt (vi-VN)</option>
+            <option value="en-US">English - US (en-US)</option>
+            <option value="en-GB">English - UK British Jarvis (en-GB)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>GIỌNG ĐỌC PHẢN HỒI (TTS ENGINE)</span>
+          <select id="select-voice"></select>
+        </label>
+
+        <label class="field">
+          <span>CHẾ ĐỘ GIAO DIỆN (SÁNG / TỐI / KÍNH LỎNG)</span>
+          <select id="select-hud-ui-theme">
+            <option value="dark">🌙 Tối (Dark Obsidian)</option>
+            <option value="light">☀ Sáng (Clean Frost)</option>
+            <option value="liquid">💧 Trong suốt Kính lỏng (Liquid Glass)</option>
+          </select>
+        </label>
+
+        <div class="settings-row-2">
+          <label class="field">
+            <span>MÀU 3D HOLOGRAM</span>
+            <select id="select-theme">
+              <option value="cyan">Stark Cyan (Mặc định)</option>
+              <option value="gold">Mark 85 Gold (Vàng)</option>
+              <option value="crimson">Hulkbuster Crimson (Đỏ)</option>
+              <option value="emerald">Reactor Emerald (Xanh lá)</option>
+              <option value="violet">Quantum Violet (Tím)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>MÔ HÌNH 3D HOLOGRAM</span>
+            <select id="select-holo-mode">
+              <option value="cyber_brain">AI Neural Brain (Não Nơ-ron 3D - Mới)</option>
+              <option value="stark_earth">Stark Globe (Địa Cầu Hologram 3D)</option>
+              <option value="dna_helix">Quantum DNA Helix (Chuỗi Xoắn DNA)</option>
+              <option value="tesseract">4D Tesseract (Khối Lập Phương 4D)</option>
+              <option value="torus_reactor">Plasma Torus Reactor (Lò Năng Lượng)</option>
+              <option value="arc_reactor">Classic Arc Reactor (Cổ điển)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-row-2">
+          <label class="field">
+            <span>TỐC ĐỘ GIỌNG NÓI (<span id="val-voice-rate">1.04</span>x)</span>
+            <input id="range-voice-rate" type="range" min="0.7" max="1.5" step="0.05" value="1.04" />
+          </label>
+          <label class="field">
+            <span>CAO ĐỘ GIỌNG (<span id="val-voice-pitch">0.96</span>)</span>
+            <input id="range-voice-pitch" type="range" min="0.6" max="1.4" step="0.05" value="0.96" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>✨ TẠO BIỂU TƯỢNG NỔI BẰNG AI (Tự cập nhật icon MRT góc phải)</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input id="hud-ai-icon-prompt" type="text" placeholder="VD: Rồng lửa vàng neon, Mặt nạ Iron Man, Logo MRT..." style="flex:1;" />
+            <button type="button" id="btn-hud-gen-icon" class="primary-btn" style="padding:7px 12px; font-size:0.7rem;">✨ TẠO AI</button>
+          </div>
+          <small id="hud-ai-icon-status">Nhập mô tả và bấm "TẠO AI" để AI tự thiết kế biểu tượng nổi mới.</small>
+        </label>
+
+        <label class="field checkbox-field">
+          <input id="chk-windows-sapi" type="checkbox" />
+          <span>Dùng giọng nói Windows SAPI gốc (PowerShell SpeechSynthesizer) thay cho trình duyệt</span>
+        </label>
+
+        <label class="field checkbox-field">
+          <input id="chk-sfx" type="checkbox" checked />
+          <span>Bật hiệu ứng âm thanh Stark HUD (SFX)</span>
+        </label>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; align-items: center;">
+        <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">
+          Phát triển bởi <strong style="color: var(--cyan);">Nguyễn Thanh • 0918499779</strong>
+        </span>
+        <button id="btn-save-settings" class="primary-btn">LƯU CẤU HÌNH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY / HABIT TRAINING MODAL -->
+  <div id="hud-memory-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🧠 MRT SYSTEM // HUẤN LUYỆN THÓI QUEN</h3>
+        <button id="btn-close-hud-memory" class="tiny-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:6px;">
+          <input id="hud-mem-input" type="text" placeholder="VD: Khi Sếp nói 'làm việc' thì mở VS Code và đặt âm lượng 40%..." style="flex:1; background:rgba(0,10,22,0.9); border:1px solid rgba(0,240,255,0.35); color:#fff; padding:8px 10px; font-size:0.82rem;" />
+          <button type="button" id="btn-hud-add-mem" class="primary-btn" style="padding:7px 12px; font-size:0.7rem;">+ DẠY AI</button>
+        </div>
+        <div id="hud-mem-list" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL (ZALO & TELEGRAM) -->
+  <div id="contact-modal" class="modal-backdrop hidden">
+    <div class="modal-card contact-card">
+      <div class="modal-header">
+        <h3>📩 LIÊN HỆ // ZALO & TELEGRAM</h3>
+        <button id="btn-close-contact" class="tiny-btn">✕</button>
+      </div>
+      <form id="contact-form" class="modal-body" autocomplete="off">
+        <div class="contact-quick-bar">
+          <span>📞 Hotline / Zalo: <strong>0918499779</strong> (Nguyễn Thanh)</span>
+        </div>
+
+        <label class="field">
+          <span>HỌ VÀ TÊN *</span>
+          <input id="contact-name" type="text" placeholder="Nhập họ tên của bạn..." required />
+        </label>
+
+        <label class="field">
+          <span>SỐ ĐIỆN THOẠI / ZALO / TELEGRAM *</span>
+          <input id="contact-phone" type="text" placeholder="VD: 0912345678 hoặc @username" required />
+        </label>
+
+        <label class="field">
+          <span>CHỦ ĐỀ LIÊN HỆ</span>
+          <select id="contact-topic">
+            <option value="Tư vấn cài đặt J.A.R.V.I.S. / MRT SYSTEM">Tư vấn cài đặt J.A.R.V.I.S. / MRT SYSTEM</option>
+            <option value="Đặt làm trợ lý AI / Tự động hóa theo yêu cầu">Đặt làm trợ lý AI / Tự động hóa theo yêu cầu</option>
+            <option value="Hỗ trợ kỹ thuật / Báo lỗi">Hỗ trợ kỹ thuật / Báo lỗi</option>
+            <option value="Hợp tác & Liên hệ khác">Hợp tác & Liên hệ khác</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>NỘI DUNG TIN NHẮN *</span>
+          <textarea id="contact-message" rows="3" placeholder="Nhập nhu cầu hoặc câu hỏi của bạn..." required></textarea>
+        </label>
+
+        <div id="contact-status" class="contact-status"></div>
+
+        <div class="contact-actions">
+          <button type="button" id="btn-send-zalo" class="primary-btn zalo-btn">💬 GỬI QUA ZALO</button>
+          <button type="button" id="btn-send-telegram" class="primary-btn tele-btn">✈️ GỬI QUA TELEGRAM</button>
+        </div>
+
+        <details class="contact-admin-cfg">
+          <summary>⚙ Cấu hình nhận tin tự động về Telegram / Zalo (Dành cho chủ web)</summary>
+          <div class="contact-admin-fields">
+            <label class="field">
+              <span>SỐ ZALO NHẬN TIN</span>
+              <input id="cfg-zalo-phone" type="text" placeholder="0918499779" />
+            </label>
+            <label class="field">
+              <span>TELEGRAM USERNAME (Tùy chọn, không gồm @)</span>
+              <input id="cfg-tele-user" type="text" placeholder="VD: nguyenthanhmrt" />
+            </label>
+            <label class="field">
+              <span>TELEGRAM BOT TOKEN (Nhận form tự động từ @BotFather)</span>
+              <input id="cfg-tele-token" type="password" placeholder="123456789:AAH..." />
+            </label>
+            <label class="field">
+              <span>TELEGRAM CHAT ID (Lấy từ @userinfobot)</span>
+              <input id="cfg-tele-chatid" type="text" placeholder="VD: 987654321" />
+            </label>
+            <button type="button" id="btn-save-contact-cfg" class="tiny-btn" style="align-self:flex-end; padding:6px 12px;">💾 LƯU CẤU HÌNH NHẬN TIN</button>
+          </div>
+        </details>
+      </form>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
