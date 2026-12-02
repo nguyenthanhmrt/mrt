@@ -8,5 +8,6 @@ window.SITE = {
   linkedin: '',   // ví dụ: 'https://www.linkedin.com/in/ten-cua-ban'
   email: '',      // ví dụ: 'ban@example.com'
   hubDemo: '/mrt-soft-hub/',
-  analytics: 'https://mrt-analytics.nguyenthanhblu.workers.dev',   // bộ đếm lượt xem ẩn danh (Cloudflare Worker)
+  analytics: 'https://mrt-analytics.nguyenthanhblu.workers.dev',   // bộ đếm lượt xem ẩn danh & AI Multi-Model API (Cloudflare Worker)
+  aiApi: 'https://mrt-analytics.nguyenthanhblu.workers.dev',       // endpoint Trợ lý AI đa model
 };

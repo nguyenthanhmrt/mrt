@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Trợ Lý AI — MRT SYSTEM</title>
+<style>
+:root{
+  --bg:#060a14; --panel:rgba(10,16,32,.76); --panel2:rgba(15,23,42,.82);
+  --ink:#e9efff; --ink2:#b4c0dd; --ink3:#8391b3; --line:rgba(255,255,255,.13);
+  --a:#38bdf8; --b:#8b5cf6; --ok:#34d399; --warn:#fbbf24; --err:#f87171;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; color:var(--ink); min-height:100vh;
+  background:
+    radial-gradient(900px 520px at 8% -10%,rgba(56,189,248,.18),transparent 60%),
+    radial-gradient(820px 520px at 94% 0,rgba(139,92,246,.22),transparent 60%),
+    var(--bg);
+}
+a{color:var(--a);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 72px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-style:normal;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b));color:#04121f}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink3);font-size:13px;margin-top:2px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+input,select,textarea,button{font:inherit;color:var(--ink);border-radius:11px;border:1px solid var(--line);background:rgba(2,6,16,.72);padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
+button{cursor:pointer;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn{background:rgba(255,255,255,.06);color:var(--ink)}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.btn.primary{background:linear-gradient(135deg,var(--a),#a5f3fc);color:#04121f;font-weight:700;border:0}
+.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn.danger{background:rgba(248,113,113,.14);color:#fecaca;border-color:rgba(248,113,113,.35)}
+.btn.danger:hover:not(:disabled){background:rgba(248,113,113,.26)}
+.btn.ok{background:rgba(52,211,153,.14);color:#a7f3d0;border-color:rgba(52,211,153,.35)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+
+.gate{max-width:440px;margin:64px auto;text-align:center}
+.gate h2{margin:0 0 8px;font-size:20px}
+.gate p{color:var(--ink3);font-size:13.5px;margin:0 0 18px;line-height:1.5}
+.gate form{display:flex;flex-direction:column;gap:10px}
+.gate input{text-align:center;letter-spacing:2px;font-size:15px}
+.msg-err{color:var(--err);font-size:13px;min-height:18px;margin-top:8px}
+.msg-ok{color:var(--ok);font-size:13px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:9px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink2);font-weight:600;font-size:13.5px}
+.tab.active{background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(139,92,246,.22));border-color:rgba(56,189,248,.5);color:var(--ink)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink3);font-size:12.5px}
+
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
+
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sec-h h2{margin:0;font-size:16.5px}
+
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.preset{padding:5px 10px;border-radius:999px;font-size:12px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:#bae6fd}
+.preset:hover{background:rgba(56,189,248,.22)}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:12px;color:var(--ink2);font-weight:600}
+.field small{font-size:11.5px;color:var(--ink3)}
+.check-row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 14px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);cursor:pointer}
+.chk input{width:16px;height:16px;margin:0;accent-color:var(--a)}
+
+.mlist{display:flex;flex-direction:column;gap:10px}
+.mcard{background:rgba(2,6,16,.55);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mcard.off{opacity:.6}
+.mcard.def{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 1px rgba(56,189,248,.2) inset}
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mname{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;border:1px solid var(--line);color:var(--ink2)}
+.pill.p-gemini{color:#7dd3fc;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12)}
+.pill.p-openai{color:#86efac;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12)}
+.pill.p-anthropic{color:#fdba74;border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.12)}
+.pill.p-openai_compat{color:#c4b5fd;border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.14)}
+.pill.def{color:#04121f;background:linear-gradient(135deg,var(--a),#a5f3fc);border:0}
+.pill.nokey{color:#fecaca;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.14)}
+.mmeta{font-size:12px;color:var(--ink3);display:flex;gap:12px;flex-wrap:wrap;font-family:ui-monospace,Consolas,monospace}
+.mact{display:flex;gap:6px;flex-wrap:wrap}
+.mtest{font-size:12.5px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:none;white-space:pre-wrap}
+.mtest.show{display:block}
+.mtest.ok{border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.mtest.err{border-color:rgba(248,113,113,.45);color:#fecaca}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--ink3);font-size:11.5px;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;right:18px;bottom:18px;z-index:99;padding:11px 16px;border-radius:12px;background:#0f172a;border:1px solid var(--a);color:var(--ink);font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+.toast.show{display:block}
+.empty{color:var(--ink3);font-size:13.5px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <i>AI</i>
+      <div>
+        <h1>Quản trị Trợ lý AI Đa Model</h1>
+        <div class="sub">MRT SYSTEM · nguyenthanhazt.tech · API key lưu an toàn trên server (Cloudflare D1)</div>
+      </div>
+    </div>
+    <div class="top-actions" id="top-actions" hidden>
+      <a class="btn sm" href="https://nguyenthanhazt.tech/" target="_blank" rel="noopener">Mở Website</a>
+      <a class="btn sm" id="link-report" href="/report" target="_blank" rel="noopener">Báo cáo truy cập</a>
+      <button class="btn sm" id="btn-reload" type="button">Làm mới</button>
+      <button class="btn sm danger" id="btn-logout" type="button">Đăng xuất</button>
+    </div>
+  </div>
+
+  <!-- CỔNG MÃ BẢO MẬT -->
+  <div id="gate" class="glass gate">
+    <h2>Xác thực Mã Bảo Mật</h2>
+    <p>Nhập mã bảo mật quản trị (<code>ADMIN_CODE</code> / <code>STATS_KEY</code>) để quản lý các model AI, API key và cấu hình trợ lý trên web.</p>
+    <form id="login-form">
+      <input id="code-input" type="password" placeholder="Nhập mã bảo mật…" autocomplete="current-password" required>
+      <button class="btn primary" type="submit" id="btn-login">Mở khóa trang Admin</button>
+    </form>
+    <div id="gate-err" class="msg-err"></div>
+  </div>
+
+  <!-- BẢNG ĐIỀU KHIỂN CHÍNH -->
+  <div id="app" hidden>
+    <div class="cards">
+      <div class="glass stat"><b id="st-enabled">0</b><span>Model đang bật</span></div>
+      <div class="glass stat"><b id="st-total">0</b><span>Tổng model cấu hình</span></div>
+      <div class="glass stat"><b id="st-calls">0</b><span>Lượt chat (30 ngày)</span></div>
+      <div class="glass stat"><b id="st-rate">–</b><span>Tỉ lệ thành công</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="models" type="button">Quản lý Model AI</button>
+      <button class="tab" data-tab="settings" type="button">Cấu hình Trợ lý & Bảo vệ Quota</button>
+      <button class="tab" data-tab="logs" type="button">Thống kê & Nhật ký AI</button>
+    </div>
+
+    <!-- TAB 1: MODELS -->
+    <section id="tab-models">
+      <div class="layout">
+        <div class="glass">
+          <div class="sec-h">
+            <h2>Danh sách Model AI (<span id="m-count">0</span>)</h2>
+            <button class="btn sm primary" id="btn-new" type="button">+ Thêm model mới</button>
+          </div>
+          <div id="mlist" class="mlist"></div>
+        </div>
+
+        <div class="glass">
+          <div class="sec-h">
+            <h2 id="form-title">Thêm Model AI mới</h2>
+            <button class="btn sm" id="btn-reset" type="button">Xóa form</button>
+          </div>
+
+          <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">Chọn nhanh mẫu có sẵn:</div>
+          <div class="presets" id="presets"></div>
+
+          <form id="model-form">
+            <input type="hidden" id="f-id">
+            <div class="fgrid">
+              <div class="field">
+                <label>Tên hiển thị trên web *</label>
+                <input id="f-name" placeholder="VD: Gemini 2.5 Flash" required>
+              </div>
+              <div class="field">
+                <label>Nhà cung cấp (Provider) *</label>
+                <select id="f-provider">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai">OpenAI (GPT)</option>
+                  <option value="anthropic">Anthropic (Claude)</option>
+                  <option value="openai_compat">OpenAI-Compatible (DeepSeek / Groq / OpenRouter / Grok / Custom)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fgrid">
+              <div class="field">
+                <label>Model ID (tên API) *</label>
+                <input id="f-model-id" placeholder="VD: gemini-2.5-flash" required>
+              </div>
+              <div class="field">
+                <label>Nhãn ngắn (Badge)</label>
+                <input id="f-badge" placeholder="VD: Nhanh, Mạnh, Miễn phí">
+              </div>
+            </div>
+
+            <div class="field" id="wrap-baseurl">
+              <label>Base URL (tùy chọn với Gemini/OpenAI/Claude, bắt buộc với OpenAI-Compatible)</label>
+              <input id="f-baseurl" placeholder="VD: https://api.groq.com/openai/v1">
+            </div>
+
+            <div class="field">
+              <label>API Key <span id="f-key-hint" style="color:var(--ink3);font-weight:400"></span></label>
+              <input id="f-apikey" type="password" placeholder="Dán API key vào đây (được lưu kín trên server)" autocomplete="new-password">
+              <small>Khi sửa model cũ: để trống ô này để giữ nguyên API key đã lưu.</small>
+            </div>
+
+            <div class="fgrid">
+              <div class="field">
+                <label>Temperature (0 – 2)</label>
+                <input id="f-temp" type="number" step="0.1" min="0" max="2" value="0.6">
+              </div>
+              <div class="field">
+                <label>Max Tokens</label>
+                <input id="f-tokens" type="number" step="50" min="64" max="4096" value="700">
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Thứ tự ưu tiên (số nhỏ xếp trước & ưu tiên fallback)</label>
+              <input id="f-order" type="number" value="10">
+            </div>
+
+            <div class="check-row">
+              <label class="chk"><input type="checkbox" id="f-enabled" checked> Đang bật</label>
+              <label class="chk"><input type="checkbox" id="f-default"> Đặt làm Model mặc định</label>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary" type="submit" id="btn-save-model">Lưu Model</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SETTINGS -->
+    <section id="tab-settings" hidden>
+      <div class="glass" style="max-width:780px">
+        <div class="sec-h"><h2>Cấu hình chung cho Trợ lý AI trên Website</h2></div>
+        <form id="settings-form">
+          <div class="field">
+            <label>System Prompt (vai trò & kiến thức nền của trợ lý)</label>
+            <textarea id="s-prompt" rows="6"></textarea>
+            <small>Hệ thống sẽ tự động thêm hướng dẫn trả lời theo ngôn ngữ khách đang xem (vi/en/zh/ja/ko…).</small>
+          </div>
+          <div class="fgrid">
+            <div class="field">
+              <label>Giới hạn lượt hỏi / khách / ngày (0 = không giới hạn)</label>
+              <input id="s-limit" type="number" min="0" max="1000" value="40">
+              <small>Giúp bảo vệ hạn mức API key của bạn khỏi spam.</small>
+            </div>
+          </div>
+          <div class="check-row">
+            <label class="chk"><input type="checkbox" id="s-switch" checked> Cho phép khách tự chọn model AI trên web</label>
+            <label class="chk"><input type="checkbox" id="s-fallback" checked> Tự động chuyển model dự phòng khi gặp lỗi / hết hạn mức</label>
+            <label class="chk"><input type="checkbox" id="s-byok" checked> Giữ tùy chọn khách tự nhập Gemini key cá nhân</label>
+          </div>
+          <button class="btn primary" type="submit" id="btn-save-settings">Lưu cấu hình</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: LOGS -->
+    <section id="tab-logs" hidden>
+      <div class="layout">
+        <div class="glass">
+          <div class="sec-h"><h2>Thống kê theo Model (30 ngày)</h2></div>
+          <table id="tbl-by-model"></table>
+        </div>
+        <div class="glass">
+          <div class="sec-h"><h2>25 yêu cầu gần nhất</h2></div>
+          <table id="tbl-recent"></table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const API = "https://mrt-analytics.nguyenthanhblu.workers.dev";
+const STORAGE_KEY = 'mrt_admin_code';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+const PRESETS = [
+  { label: 'Gemini 2.5 Flash', name: 'Gemini 2.5 Flash', provider: 'gemini', model_id: 'gemini-2.5-flash', base_url: '', badge: 'Nhanh', order: 1 },
+  { label: 'Gemini 2.5 Pro', name: 'Gemini 2.5 Pro', provider: 'gemini', model_id: 'gemini-2.5-pro', base_url: '', badge: 'Thông minh', order: 2 },
+  { label: 'GPT-4o Mini', name: 'GPT-4o Mini', provider: 'openai', model_id: 'gpt-4o-mini', base_url: 'https://api.openai.com/v1', badge: 'Ổn định', order: 3 },
+  { label: 'GPT-4.1', name: 'GPT-4.1', provider: 'openai', model_id: 'gpt-4.1', base_url: 'https://api.openai.com/v1', badge: 'Cao cấp', order: 4 },
+  { label: 'Claude Sonnet 4.5', name: 'Claude Sonnet 4.5', provider: 'anthropic', model_id: 'claude-sonnet-4-5', base_url: 'https://api.anthropic.com/v1', badge: 'Viết hay', order: 5 },
+  { label: 'DeepSeek V3', name: 'DeepSeek V3', provider: 'openai_compat', model_id: 'deepseek-chat', base_url: 'https://api.deepseek.com/v1', badge: 'Tiết kiệm', order: 6 },
+  { label: 'Groq Llama 3.3', name: 'Llama 3.3 70B (Groq)', provider: 'openai_compat', model_id: 'llama-3.3-70b-versatile', base_url: 'https://api.groq.com/openai/v1', badge: 'Siêu nhanh', order: 7 },
+  { label: 'OpenRouter', name: 'OpenRouter Free/Auto', provider: 'openai_compat', model_id: 'google/gemini-2.5-flash', base_url: 'https://openrouter.ai/api/v1', badge: 'Đa model', order: 8 },
+  { label: 'xAI Grok', name: 'Grok 3 Mini', provider: 'openai_compat', model_id: 'grok-3-mini', base_url: 'https://api.x.ai/v1', badge: 'xAI', order: 9 },
+];
+
+let state = { models: [], settings: {}, stats: {} };
+
+if (API) $('link-report').href = API + '/report';
+
+function toast(msg, isErr) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.style.borderColor = isErr ? 'var(--err)' : 'var(--a)';
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function getCode() {
+  return sessionStorage.getItem(STORAGE_KEY) || '';
+}
+
+async function api(path, opts = {}) {
+  const code = getCode();
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (code) headers.Authorization = 'Bearer ' + code;
+  const res = await fetch(API + path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    sessionStorage.removeItem(STORAGE_KEY);
+    showGate('Phiên hết hạn hoặc mã bảo mật không đúng.');
+    throw new Error('Unauthorized');
+  }
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || ('HTTP ' + res.status));
+  }
+  return data;
+}
+
+function showGate(errMsg) {
+  $('gate').hidden = false;
+  $('app').hidden = true;
+  $('top-actions').hidden = true;
+  $('gate-err').textContent = errMsg || '';
+  setTimeout(() => $('code-input').focus(), 40);
+}
+
+function showApp() {
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  $('top-actions').hidden = false;
+}
+
+function renderPresets() {
+  $('presets').innerHTML = PRESETS.map((p, i) =>
+    '<button type="button" class="preset" data-pi="' + i + '">' + esc(p.label) + '</button>'
+  ).join('');
+  $('presets').querySelectorAll('[data-pi]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = PRESETS[+b.dataset.pi];
+      $('f-id').value = '';
+      $('form-title').textContent = 'Thêm Model: ' + p.name;
+      $('f-name').value = p.name;
+      $('f-provider').value = p.provider;
+      $('f-model-id').value = p.model_id;
+      $('f-baseurl').value = p.base_url;
+      $('f-badge').value = p.badge;
+      $('f-order').value = p.order;
+      $('f-apikey').value = '';
+      $('f-key-hint').textContent = '(bắt buộc cho model mới)';
+      $('f-enabled').checked = true;
+      $('f-default').checked = state.models.length === 0;
+      $('f-apikey').focus();
+    });
+  });
+}
+
+function resetForm() {
+  $('f-id').value = '';
+  $('form-title').textContent = 'Thêm Model AI mới';
+  $('model-form').reset();
+  $('f-temp').value = '0.6';
+  $('f-tokens').value = '700';
+  $('f-order').value = String((state.models.length + 1) * 10);
+  $('f-enabled').checked = true;
+  $('f-default').checked = state.models.length === 0;
+  $('f-key-hint').textContent = '';
+}
+
+function editModel(m) {
+  $('f-id').value = m.id;
+  $('form-title').textContent = 'Chỉnh sửa: ' + m.name;
+  $('f-name').value = m.name;
+  $('f-provider').value = m.provider;
+  $('f-model-id').value = m.model_id;
+  $('f-baseurl').value = m.base_url || '';
+  $('f-badge').value = m.badge || '';
+  $('f-temp').value = m.temperature ?? 0.6;
+  $('f-tokens').value = m.max_tokens ?? 700;
+  $('f-order').value = m.sort_order ?? 10;
+  $('f-enabled').checked = !!m.enabled;
+  $('f-default').checked = !!m.is_default;
+  $('f-apikey').value = '';
+  $('f-key-hint').textContent = m.has_key ? '(đã lưu: ' + m.api_key_masked + ')' : '(chưa có key!)';
+  $('f-name').focus();
+}
+
+function providerLabel(p) {
+  return { gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', openai_compat: 'OpenAI-Compat' }[p] || p;
+}
+
+function renderModels() {
+  const list = state.models || [];
+  $('m-count').textContent = list.length;
+  $('st-total').textContent = list.length;
+  $('st-enabled').textContent = list.filter((m) => m.enabled && m.has_key).length;
+
+  if (!list.length) {
+    $('mlist').innerHTML = '<div class="empty">Chưa có model AI nào. Chọn một mẫu bên phải, dán API key và bấm <b>Lưu Model</b> để kích hoạt Trợ lý AI đa model trên web!</div>';
+    return;
+  }
+
+  $('mlist').innerHTML = list.map((m) => {
+    const cls = 'mcard' + (m.enabled ? '' : ' off') + (m.is_default ? ' def' : '');
+    return '<div class="' + cls + '" data-mid="' + esc(m.id) + '">' +
+      '<div class="mtop">' +
+        '<div>' +
+          '<div class="mname">' +
+            esc(m.name) +
+            ' <span class="pill p-' + esc(m.provider) + '">' + esc(providerLabel(m.provider)) + '</span>' +
+            (m.badge ? ' <span class="pill">' + esc(m.badge) + '</span>' : '') +
+            (m.is_default ? ' <span class="pill def">Mặc định</span>' : '') +
+            (!m.has_key ? ' <span class="pill nokey">Thiếu API key</span>' : '') +
+            (!m.enabled ? ' <span class="pill">Đang tắt</span>' : '') +
+          '</div>' +
+          '<div class="mmeta" style="margin-top:6px">' +
+            '<span>ID: ' + esc(m.model_id) + '</span>' +
+            '<span>Key: ' + esc(m.api_key_masked || 'chưa nhập') + '</span>' +
+            '<span>Thứ tự: ' + esc(m.sort_order) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mact">' +
+          '<button type="button" class="btn sm ok" data-act="test">Thử ngay</button>' +
+          (!m.is_default ? '<button type="button" class="btn sm" data-act="default">Đặt mặc định</button>' : '') +
+          '<button type="button" class="btn sm" data-act="toggle">' + (m.enabled ? 'Tắt' : 'Bật') + '</button>' +
+          '<button type="button" class="btn sm" data-act="edit">Sửa</button>' +
+          '<button type="button" class="btn sm danger" data-act="del">Xóa</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mtest" data-testbox></div>' +
+    '</div>';
+  }).join('');
+
+  $('mlist').querySelectorAll('.mcard').forEach((card) => {
+    const id = card.dataset.mid;
+    const m = list.find((x) => x.id === id);
+    if (!m) return;
+    card.querySelectorAll('[data-act]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const act = btn.dataset.act;
+        if (act === 'edit') return editModel(m);
+        if (act === 'del') {
+          if (!confirm('Xóa model "' + m.name + '"?')) return;
+          try {
+            await api('/api/admin/models/' + encodeURIComponent(id), { method: 'DELETE' });
+            toast('Đã xóa model ' + m.name);
+            await loadState();
+          } catch (e) { toast(e.message, true); }
+          return;
+        }
+        if (act === 'toggle' || act === 'default') {
+          btn.disabled = true;
+          try {
+            await api('/api/admin/models', {
+              method: 'POST',
+              body: JSON.stringify({
+                ...m,
+                api_key: '', // giữ nguyên key cũ
+                enabled: act === 'toggle' ? !m.enabled : true,
+                is_default: act === 'default' ? true : !!m.is_default,
+              }),
+            });
+            toast(act === 'default' ? 'Đã đặt làm mặc định' : (m.enabled ? 'Đã tắt model' : 'Đã bật model'));
+            await loadState();
+          } catch (e) { toast(e.message, true); }
+          finally { btn.disabled = false; }
+          return;
+        }
+        if (act === 'test') {
+          const box = card.querySelector('[data-testbox]');
+          box.className = 'mtest show';
+          box.textContent = 'Đang gửi thử yêu cầu tới ' + m.name + '…';
+          btn.disabled = true;
+          try {
+            const res = await api('/api/admin/models/' + encodeURIComponent(id) + '/test', { method: 'POST', body: '{}' });
+            box.className = 'mtest show ok';
+            box.textContent = '✓ Thành công (' + res.latency_ms + ' ms): ' + res.reply;
+          } catch (e) {
+            box.className = 'mtest show err';
+            box.textContent = '✗ Lỗi: ' + e.message;
+          } finally { btn.disabled = false; }
+        }
+      });
+    });
+  });
+}
+
+function renderSettings() {
+  const s = state.settings || {};
+  $('s-prompt').value = s.system_prompt || '';
+  $('s-limit').value = s.daily_limit ?? '40';
+  $('s-switch').checked = s.allow_model_switch !== '0';
+  $('s-fallback').checked = s.auto_fallback !== '0';
+  $('s-byok').checked = s.allow_byok !== '0';
+}
+
+function renderStats() {
+  const st = state.stats || {};
+  const total = Number(st.total_calls || 0);
+  const ok = Number(st.ok_calls || 0);
+  $('st-calls').textContent = total.toLocaleString('vi-VN');
+  $('st-rate').textContent = total ? Math.round((ok * 100) / total) + '%' : '–';
+
+  const byModel = st.by_model || [];
+  $('tbl-by-model').innerHTML =
+    '<tr><th>Model</th><th style="text-align:right">Lượt gọi</th><th style="text-align:right">OK</th><th style="text-align:right">TB (ms)</th></tr>' +
+    (byModel.length
+      ? byModel.map((r) => '<tr><td>' + esc(r.model_name) + '</td><td class="n">' + r.calls + '</td><td class="n">' + r.ok_calls + '</td><td class="n">' + Math.round(r.avg_ms || 0) + '</td></tr>').join('')
+      : '<tr><td colspan="4" style="color:var(--ink3)">Chưa có dữ liệu</td></tr>');
+
+  const recent = st.recent || [];
+  $('tbl-recent').innerHTML =
+    '<tr><th>Thời gian</th><th>Model</th><th>Trạng thái</th><th style="text-align:right">ms</th></tr>' +
+    (recent.length
+      ? recent.map((r) => '<tr><td>' + new Date(r.ts).toLocaleString('vi-VN') + '</td><td>' + esc(r.model_name) + '</td><td style="color:' + (r.ok ? 'var(--ok)' : 'var(--err)') + '">' + (r.ok ? 'OK' : esc(r.err || 'Lỗi').slice(0, 60)) + '</td><td class="n">' + (r.latency_ms || 0) + '</td></tr>').join('')
+      : '<tr><td colspan="4" style="color:var(--ink3)">Chưa có nhật ký</td></tr>');
+}
+
+async function loadState() {
+  const data = await api('/api/admin/state');
+  state = data;
+  renderModels();
+  renderSettings();
+  renderStats();
+}
+
+// Events
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = $('code-input').value.trim();
+  if (!code) return;
+  $('btn-login').disabled = true;
+  $('gate-err').textContent = '';
+  try {
+    sessionStorage.setItem(STORAGE_KEY, code);
+    await api('/api/admin/auth', { method: 'POST', body: '{}' });
+    $('code-input').value = '';
+    showApp();
+    await loadState();
+    resetForm();
+  } catch (err) {
+    sessionStorage.removeItem(STORAGE_KEY);
+    $('gate-err').textContent = err.message === 'Unauthorized' ? 'Mã bảo mật không chính xác.' : err.message;
+  } finally {
+    $('btn-login').disabled = false;
+  }
+});
+
+$('btn-logout').addEventListener('click', () => {
+  sessionStorage.removeItem(STORAGE_KEY);
+  showGate('');
+});
+
+$('btn-reload').addEventListener('click', () => loadState().then(() => toast('Đã làm mới dữ liệu')).catch((e) => toast(e.message, true)));
+$('btn-new').addEventListener('click', resetForm);
+$('btn-reset').addEventListener('click', resetForm);
+
+$('model-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    id: $('f-id').value.trim() || undefined,
+    name: $('f-name').value.trim(),
+    provider: $('f-provider').value,
+    model_id: $('f-model-id').value.trim(),
+    base_url: $('f-baseurl').value.trim(),
+    api_key: $('f-apikey').value.trim(),
+    badge: $('f-badge').value.trim(),
+    temperature: parseFloat($('f-temp').value) || 0.6,
+    max_tokens: parseInt($('f-tokens').value, 10) || 700,
+    sort_order: parseInt($('f-order').value, 10) || 10,
+    enabled: $('f-enabled').checked,
+    is_default: $('f-default').checked,
+  };
+  $('btn-save-model').disabled = true;
+  try {
+    await api('/api/admin/models', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Đã lưu model ' + payload.name);
+    await loadState();
+    resetForm();
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    $('btn-save-model').disabled = false;
+  }
+});
+
+$('settings-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('btn-save-settings').disabled = true;
+  try {
+    await api('/api/admin/settings', {
+      method: 'PUT',
+      body: JSON.stringify({
+        system_prompt: $('s-prompt').value.trim(),
+        daily_limit: String(Math.max(0, parseInt($('s-limit').value, 10) || 0)),
+        allow_model_switch: $('s-switch').checked ? '1' : '0',
+        auto_fallback: $('s-fallback').checked ? '1' : '0',
+        allow_byok: $('s-byok').checked ? '1' : '0',
+      }),
+    });
+    toast('Đã lưu cấu hình trợ lý AI');
+    await loadState();
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    $('btn-save-settings').disabled = false;
+  }
+});
+
+document.querySelectorAll('.tab').forEach((t) => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+    t.classList.add('active');
+    ['models', 'settings', 'logs'].forEach((k) => {
+      $('tab-' + k).hidden = k !== t.dataset.tab;
+    });
+  });
+});
+
+renderPresets();
+if (getCode()) {
+  api('/api/admin/auth', { method: 'POST', body: '{}' })
+    .then(() => { showApp(); return loadState(); })
+    .then(() => resetForm())
+    .catch(() => showGate(''));
+} else {
+  showGate('');
+}
+</script>
+</body>
+</html>
