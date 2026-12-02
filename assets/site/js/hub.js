@@ -53,8 +53,8 @@
   });
 
   /* ---------- Tin tức AI mới nhất (Việt Nam + Quốc tế từ Worker RSS) ---------- */
-  var latestEl = $('#ai-news-latest');
-  if (latestEl) {
+  var latestEl = $('#ai-news-latest'), homeNewsEl = $('#home-news-feed');
+  if (latestEl || homeNewsEl) {
     var AI_API = ((window.SITE && (window.SITE.aiApi || window.SITE.analytics)) || '').replace(/\/+$/, '');
     var NEWS_LS = 'nt_ai_news_v1', NEWS_TTL = 15 * 60 * 1000;
     var newsRegion = 'all', newsItems = [];
@@ -62,7 +62,24 @@
     var askBtnLabel = LANG === 'vi' ? 'Hỏi AI tóm tắt' : (LANG === 'zh' ? '让 AI 总结' : 'Ask AI to summarize');
     var readLabel = LANG === 'vi' ? 'Đọc bài gốc →' : (LANG === 'zh' ? '阅读原文 →' : 'Read article →');
 
+    function renderHomeNews(at) {
+      if (!homeNewsEl) return;
+      var max = +(homeNewsEl.dataset.max || 5);
+      // Ưu tiên tin tiếng Việt trên trang chủ tiếng Việt
+      var sorted = newsItems.slice().sort(function (a, b) {
+        if (LANG === 'vi' && a.region !== b.region) return a.region === 'vi' ? -1 : 1;
+        return (b.ts || 0) - (a.ts || 0);
+      });
+      homeNewsEl.innerHTML = sorted.slice(0, max).map(function (n) {
+        return '<li class="feed-card"><a class="feed-title" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' +
+          '<div class="feed-meta"><span class="feed-pill">' + esc(n.source || 'AI News') + '</span><span>' + (n.ts ? ago(n.ts) : '') + '</span></div></li>';
+      }).join('') || '<li class="stamp">' + (L.none || 'Chưa có tin mới.') + '</li>';
+      if (at) document.querySelectorAll('[data-feed-stamp]').forEach(function (e) { e.innerHTML = '<span class="stamp">' + (L.live || 'Cập nhật ') + ago(at) + '</span>'; });
+    }
+
     function renderLatestNews(at) {
+      renderHomeNews(at);
+      if (!latestEl) return;
       if (newsStamp && at) newsStamp.textContent = (L.live || 'Cập nhật ') + ago(at);
       var list = newsItems.filter(function (x) { return newsRegion === 'all' || x.region === newsRegion; });
       if (!list.length) {
@@ -101,7 +118,8 @@
           }
         } catch (e) {}
       }
-      latestEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+      if (latestEl) latestEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+      if (homeNewsEl) homeNewsEl.innerHTML = '<li class="skel" style="margin-bottom:10px"></li><li class="skel" style="margin-bottom:10px"></li><li class="skel"></li>';
       fetch(AI_API + '/api/news/ai')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) {
@@ -112,7 +130,8 @@
           }
         })
         .catch(function () {
-          latestEl.innerHTML = '<p class="stamp">' + (L.fail || 'Không tải được tin tức — thử tải lại.') + '</p>';
+          if (latestEl) latestEl.innerHTML = '<p class="stamp">' + (L.fail || 'Không tải được tin tức — thử tải lại.') + '</p>';
+          if (homeNewsEl) homeNewsEl.innerHTML = '<li class="stamp">' + (L.fail || 'Không tải được tin tức.') + '</li>';
         });
     }
 
@@ -140,12 +159,71 @@
     var at = data.at || Date.now();
     var stamp = '<span class="stamp">' + (live ? L.live : L.snap) + ago(at) + '</span>';
     document.querySelectorAll('[data-feed-stamp]').forEach(function (e) { e.innerHTML = stamp; });
-    if (ghEl) ghEl.innerHTML = (data.gh || []).slice(0, ghMax).map(function (r) {
-      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><span style="color:var(--ink2);font-size:14px">' + esc(trunc(r.desc, 120)) + '</span><small><span>★ ' + (r.stars || 0).toLocaleString(L.loc) + '</span>' + (r.lang ? '<span>' + esc(r.lang) + '</span>' : '') + '<span>' + L.made + esc((r.created || '').slice(0, 10)) + '</span></small></li>';
-    }).join('') || '<li class="stamp">' + L.none + '</li>';
-    if (nwEl) nwEl.innerHTML = (data.news || []).slice(0, nwMax).map(function (n) {
-      return '<li><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a><small><span>▲ ' + (n.points || 0) + '</span><span>' + esc(n.host || '') + '</span><span>' + (n.ts ? ago(n.ts) : '') + '</span></small></li>';
-    }).join('') || '<li class="stamp">' + L.none + '</li>';
+    var explainLbl = LANG === 'vi' ? '✨ AI giải thích' : (LANG === 'zh' ? '✨ AI 解释' : '✨ AI explain');
+    var sumLbl = LANG === 'vi' ? '✨ AI dịch & tóm tắt' : (LANG === 'zh' ? '✨ AI 翻译总结' : '✨ AI summarize');
+    var starUnit = LANG === 'vi' ? ' sao' : '';
+    var voteUnit = LANG === 'vi' ? ' bình chọn' : ' pts';
+    var openRepoLbl = LANG === 'vi' ? 'Xem GitHub →' : 'GitHub →';
+    var openArtLbl = LANG === 'vi' ? 'Đọc bài →' : 'Read →';
+
+    if (ghEl) {
+      var ghList = (data.gh || []).slice(0, ghMax);
+      ghEl.innerHTML = ghList.map(function (r, idx) {
+        var parts = String(r.name || '').split('/');
+        var owner = parts.length > 1 ? parts[0] : '';
+        var repo = parts.length > 1 ? parts[1] : r.name;
+        return '<li class="feed-card">' +
+          '<div class="feed-head"><a class="feed-title" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(repo) + '</a>' +
+          (owner ? '<span class="feed-owner">by ' + esc(owner) + '</span>' : '') + '</div>' +
+          (r.desc ? '<p class="feed-desc">' + esc(trunc(r.desc, 145)) + '</p>' : '') +
+          '<div class="feed-meta">' +
+            '<span class="feed-pill star">★ ' + (r.stars || 0).toLocaleString(L.loc) + starUnit + '</span>' +
+            (r.lang ? '<span class="feed-pill">' + esc(r.lang) + '</span>' : '') +
+            '<span>' + L.made + esc((r.created || '').slice(0, 10)) + '</span>' +
+          '</div>' +
+          '<div class="feed-act"><a class="btn sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + openRepoLbl + '</a>' +
+          '<button type="button" class="btn sm news-ask" data-gh-ai="' + idx + '">' + explainLbl + '</button></div>' +
+        '</li>';
+      }).join('') || '<li class="stamp">' + L.none + '</li>';
+
+      ghEl.querySelectorAll('[data-gh-ai]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var r = ghList[+b.getAttribute('data-gh-ai')];
+          if (!r || typeof window.NT_ASK_AI !== 'function') return;
+          var q = LANG === 'vi'
+            ? 'Hãy giải thích thật dễ hiểu bằng tiếng Việt dự án GitHub "' + r.name + '" (' + (r.desc || 'dự án AI mã nguồn mở') + ') dùng để làm gì, phù hợp với ai và có điểm gì nổi bật?'
+            : 'Explain in plain terms what the GitHub repository "' + r.name + '" (' + (r.desc || '') + ') does and why it is useful.';
+          window.NT_ASK_AI(q);
+        });
+      });
+    }
+
+    if (nwEl) {
+      var nwList = (data.news || []).slice(0, nwMax);
+      nwEl.innerHTML = nwList.map(function (n, idx) {
+        return '<li class="feed-card">' +
+          '<a class="feed-title" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a>' +
+          '<div class="feed-meta">' +
+            '<span class="feed-pill">▲ ' + (n.points || 0) + voteUnit + '</span>' +
+            (n.host ? '<span class="feed-pill">' + esc(n.host) + '</span>' : '') +
+            '<span>' + (n.ts ? ago(n.ts) : '') + '</span>' +
+          '</div>' +
+          '<div class="feed-act"><a class="btn sm" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + openArtLbl + '</a>' +
+          '<button type="button" class="btn sm news-ask" data-hn-ai="' + idx + '">' + sumLbl + '</button></div>' +
+        '</li>';
+      }).join('') || '<li class="stamp">' + L.none + '</li>';
+
+      nwEl.querySelectorAll('[data-hn-ai]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var n = nwList[+b.getAttribute('data-hn-ai')];
+          if (!n || typeof window.NT_ASK_AI !== 'function') return;
+          var q = LANG === 'vi'
+            ? 'Hãy dịch tiêu đề sang tiếng Việt và giải thích ngắn gọn chủ đề công nghệ AI này đang nói về điều gì: "' + n.title + '" (nguồn: ' + (n.host || 'Hacker News') + ')'
+            : 'Summarize and explain the key idea behind this AI tech topic: "' + n.title + '" (' + (n.host || '') + ')';
+          window.NT_ASK_AI(q);
+        });
+      });
+    }
   }
 
   function live() {
