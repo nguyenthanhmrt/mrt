@@ -69,6 +69,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .preset{padding:5px 10px;border-radius:999px;font-size:12px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:#bae6fd}
 .preset:hover{background:rgba(56,189,248,.22)}
+.preset.free{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+.preset.free:hover{background:rgba(52,211,153,.24)}
 
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
@@ -86,6 +88,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .mname{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;border:1px solid var(--line);color:var(--ink2)}
+.pill.p-cf_ai,.pill.p-pollinations{color:#6ee7b7;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.14)}
 .pill.p-gemini{color:#7dd3fc;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.12)}
 .pill.p-openai{color:#86efac;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.12)}
 .pill.p-anthropic{color:#fdba74;border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.12)}
@@ -158,7 +161,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
         <div class="glass">
           <div class="sec-h">
             <h2>Danh sách Model AI (<span id="m-count">0</span>)</h2>
-            <button class="btn sm primary" id="btn-new" type="button">+ Thêm model mới</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn sm ok" id="btn-seed-free" type="button">+ Nạp gói Miễn Phí (0đ)</button>
+              <button class="btn sm primary" id="btn-new" type="button">+ Thêm model mới</button>
+            </div>
           </div>
           <div id="mlist" class="mlist"></div>
         </div>
@@ -169,7 +175,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
             <button class="btn sm" id="btn-reset" type="button">Xóa form</button>
           </div>
 
-          <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">Chọn nhanh mẫu có sẵn:</div>
+          <div style="font-size:12px;color:#86efac;margin-bottom:6px;font-weight:600">Miễn phí · KHÔNG cần API key (chạy ngay):</div>
+          <div class="presets" id="presets-free"></div>
+          <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">Model mới nhất (nhập API key của bạn):</div>
           <div class="presets" id="presets"></div>
 
           <form id="model-form">
@@ -182,6 +190,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
               <div class="field">
                 <label>Nhà cung cấp (Provider) *</label>
                 <select id="f-provider">
+                  <option value="cf_ai">Cloudflare Workers AI (Miễn phí · Không cần key)</option>
+                  <option value="pollinations">Pollinations AI (Miễn phí · Không cần key)</option>
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI (GPT)</option>
                   <option value="anthropic">Anthropic (Claude)</option>
@@ -206,10 +216,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
               <input id="f-baseurl" placeholder="VD: https://api.groq.com/openai/v1">
             </div>
 
-            <div class="field">
+            <div class="field" id="wrap-apikey">
               <label>API Key <span id="f-key-hint" style="color:var(--ink3);font-weight:400"></span></label>
               <input id="f-apikey" type="password" placeholder="Dán API key vào đây (được lưu kín trên server)" autocomplete="new-password">
-              <small>Khi sửa model cũ: để trống ô này để giữ nguyên API key đã lưu.</small>
+              <small id="f-key-note">Khi sửa model cũ: để trống ô này để giữ nguyên API key đã lưu.</small>
             </div>
 
             <div class="fgrid">
@@ -292,16 +302,29 @@ const STORAGE_KEY = 'mrt_admin_code';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
+const NO_KEY_PROVIDERS = new Set(['cf_ai', 'pollinations']);
+
+const FREE_PRESETS = [
+  { label: '⚡ Llama 4 Scout 17B (CF Free)', name: 'Llama 4 Scout 17B', provider: 'cf_ai', model_id: '@cf/meta/llama-4-scout-17b-16e-instruct', base_url: '', badge: 'Miễn phí · Mới nhất', order: 1 },
+  { label: '⚡ Llama 3.3 70B (CF Free)', name: 'Llama 3.3 70B Fast', provider: 'cf_ai', model_id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', base_url: '', badge: 'Miễn phí · Nhanh', order: 2 },
+  { label: '⚡ Mistral Small 3.1 (CF Free)', name: 'Mistral Small 3.1 24B', provider: 'cf_ai', model_id: '@cf/mistralai/mistral-small-3.1-24b-instruct', base_url: '', badge: 'Miễn phí · Đa năng', order: 3 },
+  { label: '⚡ Qwen 2.5 Coder 32B (CF Free)', name: 'Qwen 2.5 Coder 32B', provider: 'cf_ai', model_id: '@cf/qwen/qwen2.5-coder-32b-instruct', base_url: '', badge: 'Miễn phí · Code', order: 4 },
+  { label: '🌐 Pollinations Fast (Free)', name: 'Pollinations AI Fast', provider: 'pollinations', model_id: 'openai-fast', base_url: 'https://text.pollinations.ai/openai', badge: 'Miễn phí · Dự phòng', order: 5 },
+];
+
 const PRESETS = [
-  { label: 'Gemini 2.5 Flash', name: 'Gemini 2.5 Flash', provider: 'gemini', model_id: 'gemini-2.5-flash', base_url: '', badge: 'Nhanh', order: 1 },
-  { label: 'Gemini 2.5 Pro', name: 'Gemini 2.5 Pro', provider: 'gemini', model_id: 'gemini-2.5-pro', base_url: '', badge: 'Thông minh', order: 2 },
-  { label: 'GPT-4o Mini', name: 'GPT-4o Mini', provider: 'openai', model_id: 'gpt-4o-mini', base_url: 'https://api.openai.com/v1', badge: 'Ổn định', order: 3 },
-  { label: 'GPT-4.1', name: 'GPT-4.1', provider: 'openai', model_id: 'gpt-4.1', base_url: 'https://api.openai.com/v1', badge: 'Cao cấp', order: 4 },
-  { label: 'Claude Sonnet 4.5', name: 'Claude Sonnet 4.5', provider: 'anthropic', model_id: 'claude-sonnet-4-5', base_url: 'https://api.anthropic.com/v1', badge: 'Viết hay', order: 5 },
-  { label: 'DeepSeek V3', name: 'DeepSeek V3', provider: 'openai_compat', model_id: 'deepseek-chat', base_url: 'https://api.deepseek.com/v1', badge: 'Tiết kiệm', order: 6 },
-  { label: 'Groq Llama 3.3', name: 'Llama 3.3 70B (Groq)', provider: 'openai_compat', model_id: 'llama-3.3-70b-versatile', base_url: 'https://api.groq.com/openai/v1', badge: 'Siêu nhanh', order: 7 },
-  { label: 'OpenRouter', name: 'OpenRouter Free/Auto', provider: 'openai_compat', model_id: 'google/gemini-2.5-flash', base_url: 'https://openrouter.ai/api/v1', badge: 'Đa model', order: 8 },
-  { label: 'xAI Grok', name: 'Grok 3 Mini', provider: 'openai_compat', model_id: 'grok-3-mini', base_url: 'https://api.x.ai/v1', badge: 'xAI', order: 9 },
+  { label: 'Gemini 2.5 Flash', name: 'Gemini 2.5 Flash', provider: 'gemini', model_id: 'gemini-2.5-flash', base_url: '', badge: 'Google · Nhanh', order: 10 },
+  { label: 'Gemini 2.5 Pro', name: 'Gemini 2.5 Pro', provider: 'gemini', model_id: 'gemini-2.5-pro', base_url: '', badge: 'Google · Mạnh', order: 11 },
+  { label: 'GPT-4.1 Mini', name: 'GPT-4.1 Mini', provider: 'openai', model_id: 'gpt-4.1-mini', base_url: 'https://api.openai.com/v1', badge: 'OpenAI · Nhanh', order: 12 },
+  { label: 'GPT-4.1', name: 'GPT-4.1', provider: 'openai', model_id: 'gpt-4.1', base_url: 'https://api.openai.com/v1', badge: 'OpenAI · Cao cấp', order: 13 },
+  { label: 'OpenAI o4-mini', name: 'OpenAI o4-mini', provider: 'openai', model_id: 'o4-mini', base_url: 'https://api.openai.com/v1', badge: 'Suy luận', order: 14 },
+  { label: 'Claude Sonnet 4.5', name: 'Claude Sonnet 4.5', provider: 'anthropic', model_id: 'claude-sonnet-4-5', base_url: 'https://api.anthropic.com/v1', badge: 'Viết hay', order: 15 },
+  { label: 'Claude 3.5 Haiku', name: 'Claude 3.5 Haiku', provider: 'anthropic', model_id: 'claude-3-5-haiku-latest', base_url: 'https://api.anthropic.com/v1', badge: 'Nhanh', order: 16 },
+  { label: 'DeepSeek V3', name: 'DeepSeek V3', provider: 'openai_compat', model_id: 'deepseek-chat', base_url: 'https://api.deepseek.com/v1', badge: 'Tiết kiệm', order: 17 },
+  { label: 'DeepSeek R1', name: 'DeepSeek R1', provider: 'openai_compat', model_id: 'deepseek-reasoner', base_url: 'https://api.deepseek.com/v1', badge: 'Suy luận', order: 18 },
+  { label: 'Groq Llama 4 Scout', name: 'Llama 4 Scout (Groq)', provider: 'openai_compat', model_id: 'meta-llama/llama-4-scout-17b-16e-instruct', base_url: 'https://api.groq.com/openai/v1', badge: 'Siêu nhanh', order: 19 },
+  { label: 'OpenRouter Free', name: 'Gemini 2.5 Flash (OR Free)', provider: 'openai_compat', model_id: 'google/gemini-2.5-flash:free', base_url: 'https://openrouter.ai/api/v1', badge: 'OR Free', order: 20 },
+  { label: 'xAI Grok 3 Mini', name: 'Grok 3 Mini', provider: 'openai_compat', model_id: 'grok-3-mini', base_url: 'https://api.x.ai/v1', badge: 'xAI', order: 21 },
 ];
 
 let state = { models: [], settings: {}, stats: {} };
@@ -352,27 +375,41 @@ function showApp() {
   $('top-actions').hidden = false;
 }
 
+function syncKeyField() {
+  const noKey = NO_KEY_PROVIDERS.has($('f-provider').value);
+  $('wrap-apikey').style.display = noKey ? 'none' : 'flex';
+  if (noKey) $('f-apikey').value = '';
+}
+
+function applyPreset(p) {
+  $('f-id').value = '';
+  $('form-title').textContent = 'Thêm Model: ' + p.name;
+  $('f-name').value = p.name;
+  $('f-provider').value = p.provider;
+  $('f-model-id').value = p.model_id;
+  $('f-baseurl').value = p.base_url;
+  $('f-badge').value = p.badge;
+  $('f-order').value = p.order;
+  $('f-apikey').value = '';
+  $('f-key-hint').textContent = NO_KEY_PROVIDERS.has(p.provider) ? '(không cần API key)' : '(bắt buộc cho model mới)';
+  $('f-enabled').checked = true;
+  $('f-default').checked = state.models.length === 0;
+  syncKeyField();
+  if (!NO_KEY_PROVIDERS.has(p.provider)) $('f-apikey').focus();
+}
+
 function renderPresets() {
+  $('presets-free').innerHTML = FREE_PRESETS.map((p, i) =>
+    '<button type="button" class="preset free" data-fpi="' + i + '">' + esc(p.label) + '</button>'
+  ).join('');
+  $('presets-free').querySelectorAll('[data-fpi]').forEach((b) => {
+    b.addEventListener('click', () => applyPreset(FREE_PRESETS[+b.dataset.fpi]));
+  });
   $('presets').innerHTML = PRESETS.map((p, i) =>
     '<button type="button" class="preset" data-pi="' + i + '">' + esc(p.label) + '</button>'
   ).join('');
   $('presets').querySelectorAll('[data-pi]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const p = PRESETS[+b.dataset.pi];
-      $('f-id').value = '';
-      $('form-title').textContent = 'Thêm Model: ' + p.name;
-      $('f-name').value = p.name;
-      $('f-provider').value = p.provider;
-      $('f-model-id').value = p.model_id;
-      $('f-baseurl').value = p.base_url;
-      $('f-badge').value = p.badge;
-      $('f-order').value = p.order;
-      $('f-apikey').value = '';
-      $('f-key-hint').textContent = '(bắt buộc cho model mới)';
-      $('f-enabled').checked = true;
-      $('f-default').checked = state.models.length === 0;
-      $('f-apikey').focus();
-    });
+    b.addEventListener('click', () => applyPreset(PRESETS[+b.dataset.pi]));
   });
 }
 
@@ -386,6 +423,7 @@ function resetForm() {
   $('f-enabled').checked = true;
   $('f-default').checked = state.models.length === 0;
   $('f-key-hint').textContent = '';
+  syncKeyField();
 }
 
 function editModel(m) {
@@ -402,12 +440,13 @@ function editModel(m) {
   $('f-enabled').checked = !!m.enabled;
   $('f-default').checked = !!m.is_default;
   $('f-apikey').value = '';
-  $('f-key-hint').textContent = m.has_key ? '(đã lưu: ' + m.api_key_masked + ')' : '(chưa có key!)';
+  $('f-key-hint').textContent = m.no_key_needed ? '(miễn phí · không cần key)' : (m.has_key ? '(đã lưu: ' + m.api_key_masked + ')' : '(chưa có key!)');
+  syncKeyField();
   $('f-name').focus();
 }
 
 function providerLabel(p) {
-  return { gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', openai_compat: 'OpenAI-Compat' }[p] || p;
+  return { cf_ai: 'Cloudflare AI (Free)', pollinations: 'Pollinations (Free)', gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', openai_compat: 'OpenAI-Compat' }[p] || p;
 }
 
 function renderModels() {
@@ -575,6 +614,16 @@ $('btn-logout').addEventListener('click', () => {
 $('btn-reload').addEventListener('click', () => loadState().then(() => toast('Đã làm mới dữ liệu')).catch((e) => toast(e.message, true)));
 $('btn-new').addEventListener('click', resetForm);
 $('btn-reset').addEventListener('click', resetForm);
+$('f-provider').addEventListener('change', syncKeyField);
+$('btn-seed-free').addEventListener('click', async () => {
+  $('btn-seed-free').disabled = true;
+  try {
+    const r = await api('/api/admin/seed-free', { method: 'POST', body: '{}' });
+    toast(r.added ? ('Đã thêm ' + r.added + ' model miễn phí (không cần API key)') : 'Gói model miễn phí đã có sẵn!');
+    await loadState();
+  } catch (e) { toast(e.message, true); }
+  finally { $('btn-seed-free').disabled = false; }
+});
 
 $('model-form').addEventListener('submit', async (e) => {
   e.preventDefault();
