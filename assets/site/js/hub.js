@@ -61,6 +61,157 @@
     var newsFilters = $('#ai-news-filters'), newsStamp = $('#ai-news-stamp'), newsRefresh = $('#ai-news-refresh');
     var askBtnLabel = LANG === 'vi' ? 'Hỏi AI tóm tắt' : (LANG === 'zh' ? '让 AI 总结' : 'Ask AI to summarize');
     var readLabel = LANG === 'vi' ? 'Đọc bài gốc →' : (LANG === 'zh' ? '阅读原文 →' : 'Read article →');
+    var listenLabel = LANG === 'vi' ? 'Nghe tin' : (LANG === 'zh' ? '朗读' : 'Listen');
+    var playingLabel = LANG === 'vi' ? 'Đang đọc' : (LANG === 'zh' ? '播报中' : 'Playing');
+
+    /* --- Trình đọc tin tức bằng giọng AI (Cloudflare Worker TTS + dự phòng Web Speech) --- */
+    var playerEl = $('#ai-news-player'), npMeta = $('#np-meta'), npTitle = $('#np-title');
+    var npPrev = $('#np-prev'), npToggle = $('#np-toggle'), npNext = $('#np-next'), npStop = $('#np-stop'), npRate = $('#np-rate');
+    var playAllBtn = $('#ai-news-play-all');
+    var audio = new Audio();
+    var tts = { list: [], idx: -1, chunks: [], cIdx: 0, paused: false, active: false, autoNext: false, rate: 1, token: 0 };
+
+    function splitChunks(text) {
+      var clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      var sents = clean.split(/(?<=[.!?…;:\n])\s+/);
+      var out = [], cur = '';
+      for (var i = 0; i < sents.length; i++) {
+        var s = sents[i];
+        if ((cur + ' ' + s).trim().length <= 170) {
+          cur = (cur ? cur + ' ' : '') + s;
+        } else {
+          if (cur) out.push(cur);
+          if (s.length <= 170) cur = s;
+          else {
+            var words = s.split(' '), part = '';
+            for (var w = 0; w < words.length; w++) {
+              if ((part + ' ' + words[w]).trim().length <= 170) part = (part ? part + ' ' : '') + words[w];
+              else { if (part) out.push(part); part = words[w]; }
+            }
+            cur = part;
+          }
+        }
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+
+    function updatePlayingUI() {
+      if (playerEl) {
+        playerEl.hidden = !tts.active;
+        playerEl.classList.toggle('paused', tts.paused);
+      }
+      if (npToggle) npToggle.textContent = tts.paused ? '▶' : '⏸';
+      if (latestEl) {
+        latestEl.querySelectorAll('.news-card').forEach(function (card, i) {
+          var isCur = tts.active && tts.list === currentVisibleNews && i === tts.idx;
+          card.classList.toggle('playing', isCur);
+          var btn = card.querySelector('[data-speak]');
+          if (btn) btn.textContent = isCur ? ('🔊 ' + playingLabel) : ('🔊 ' + listenLabel);
+        });
+      }
+    }
+
+    function stopSpeech() {
+      tts.token++;
+      tts.active = false;
+      tts.paused = false;
+      tts.idx = -1;
+      try { audio.pause(); audio.removeAttribute('src'); } catch (e) {}
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      updatePlayingUI();
+    }
+
+    function fallbackWebSpeech(text, langCode, myToken, onDone) {
+      if (!window.speechSynthesis) return onDone();
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = langCode === 'vi' ? 'vi-VN' : 'en-US';
+        u.rate = tts.rate;
+        u.onend = function () { if (tts.token === myToken) onDone(); };
+        u.onerror = function () { if (tts.token === myToken) onDone(); };
+        window.speechSynthesis.speak(u);
+      } catch (e) { onDone(); }
+    }
+
+    function playNextChunk(myToken) {
+      if (tts.token !== myToken || !tts.active) return;
+      if (tts.cIdx >= tts.chunks.length) {
+        if (tts.autoNext && tts.idx + 1 < tts.list.length) {
+          playArticle(tts.list, tts.idx + 1, true);
+        } else {
+          stopSpeech();
+        }
+        return;
+      }
+      var item = tts.list[tts.idx];
+      var langCode = item && item.region === 'vi' ? 'vi' : 'en';
+      var chunk = tts.chunks[tts.cIdx++];
+      if (!AI_API) {
+        return fallbackWebSpeech(chunk, langCode, myToken, function () { playNextChunk(myToken); });
+      }
+      audio.src = AI_API + '/api/tts?lang=' + encodeURIComponent(langCode) + '&text=' + encodeURIComponent(chunk);
+      audio.playbackRate = tts.rate;
+      audio.onended = function () { if (tts.token === myToken) playNextChunk(myToken); };
+      audio.onerror = function () {
+        if (tts.token !== myToken) return;
+        fallbackWebSpeech(chunk, langCode, myToken, function () { playNextChunk(myToken); });
+      };
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {
+        if (tts.token === myToken) fallbackWebSpeech(chunk, langCode, myToken, function () { playNextChunk(myToken); });
+      });
+    }
+
+    function playArticle(list, index, autoNext) {
+      if (!list || !list.length || index < 0 || index >= list.length) { stopSpeech(); return; }
+      stopSpeech();
+      var myToken = ++tts.token;
+      var item = list[index];
+      tts.list = list;
+      tts.idx = index;
+      tts.active = true;
+      tts.paused = false;
+      tts.autoNext = !!autoNext;
+      var prefix = autoNext
+        ? (item.region === 'vi' ? ('Tin số ' + (index + 1) + '. ') : ('News item ' + (index + 1) + '. '))
+        : '';
+      var fullText = prefix + item.title + (item.summary ? '. ' + item.summary : '');
+      tts.chunks = splitChunks(fullText);
+      tts.cIdx = 0;
+      if (npMeta) npMeta.textContent = (LANG === 'vi' ? 'Đang đọc tin ' : 'Reading ') + (index + 1) + ' / ' + list.length + ' · ' + (item.source || '');
+      if (npTitle) npTitle.textContent = item.title;
+      updatePlayingUI();
+      playNextChunk(myToken);
+    }
+
+    if (npToggle) npToggle.addEventListener('click', function () {
+      if (!tts.active) return;
+      tts.paused = !tts.paused;
+      if (tts.paused) {
+        try { audio.pause(); } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.pause(); } catch (e) {}
+      } else {
+        try { audio.play(); } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.resume(); } catch (e) {}
+      }
+      updatePlayingUI();
+    });
+    if (npPrev) npPrev.addEventListener('click', function () { if (tts.idx > 0) playArticle(tts.list, tts.idx - 1, tts.autoNext); });
+    if (npNext) npNext.addEventListener('click', function () { if (tts.idx + 1 < tts.list.length) playArticle(tts.list, tts.idx + 1, tts.autoNext); });
+    if (npStop) npStop.addEventListener('click', stopSpeech);
+    if (npRate) npRate.addEventListener('change', function () {
+      tts.rate = parseFloat(npRate.value) || 1;
+      try { audio.playbackRate = tts.rate; } catch (e) {}
+    });
+
+    var currentVisibleNews = [];
+    if (playAllBtn) playAllBtn.addEventListener('click', function () {
+      if (!currentVisibleNews.length) return;
+      playArticle(currentVisibleNews, 0, true);
+    });
 
     function renderHomeNews(at) {
       if (!homeNewsEl) return;
@@ -81,21 +232,31 @@
       renderHomeNews(at);
       if (!latestEl) return;
       if (newsStamp && at) newsStamp.textContent = (L.live || 'Cập nhật ') + ago(at);
-      var list = newsItems.filter(function (x) { return newsRegion === 'all' || x.region === newsRegion; });
+      var list = newsItems.filter(function (x) { return newsRegion === 'all' || x.region === newsRegion; }).slice(0, 12);
+      currentVisibleNews = list;
       if (!list.length) {
         latestEl.innerHTML = '<p class="stamp">' + (L.none || 'Chưa có tin mới.') + '</p>';
         return;
       }
-      latestEl.innerHTML = list.slice(0, 12).map(function (n, idx) {
+      latestEl.innerHTML = list.map(function (n, idx) {
         var rBadge = n.region === 'vi' ? 'VN' : 'Global';
         return '<article class="news-card glass">' +
           '<div class="news-meta"><span class="news-src">' + esc(n.source || rBadge) + '</span><span>' + (n.ts ? ago(n.ts) : '') + '</span></div>' +
           '<h4><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a></h4>' +
           (n.summary ? '<p>' + esc(trunc(n.summary, 140)) + '</p>' : '') +
-          '<div class="news-foot"><a class="btn sm" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + readLabel + '</a>' +
-          '<button type="button" class="btn sm news-ask" data-ni="' + idx + '">✨ ' + askBtnLabel + '</button></div>' +
-          '</article>';
+          '<div class="news-foot">' +
+          '<button type="button" class="btn sm news-speak" data-speak="' + idx + '">🔊 ' + listenLabel + '</button>' +
+          '<button type="button" class="btn sm news-ask" data-ni="' + idx + '">✨ ' + askBtnLabel + '</button>' +
+          '<a class="btn sm" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + readLabel + '</a>' +
+          '</div></article>';
       }).join('');
+      latestEl.querySelectorAll('[data-speak]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = +b.getAttribute('data-speak');
+          if (tts.active && tts.list === currentVisibleNews && tts.idx === i) stopSpeech();
+          else playArticle(currentVisibleNews, i, false);
+        });
+      });
       latestEl.querySelectorAll('[data-ni]').forEach(function (b) {
         b.addEventListener('click', function () {
           var item = list[+b.getAttribute('data-ni')];
@@ -106,6 +267,7 @@
           window.NT_ASK_AI(q);
         });
       });
+      updatePlayingUI();
     }
 
     function loadLatestNews(force) {
