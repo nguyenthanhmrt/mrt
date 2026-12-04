@@ -28,10 +28,10 @@
       #mrt-boot-splash .b-bar i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#38bdf8,#8b5cf6);border-radius:99px;animation:mrtBoot 1.1s ease-in-out infinite alternate}
       @keyframes mrtBoot{from{transform:translateX(-15%)}to{transform:translateX(140%)}}
     </style>
-    <script type="module" crossorigin src="./assets/main-B5WIH-mS.js"></script>
+    <script type="module" crossorigin src="./assets/main-D1NQpFOS.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/webEngine-tRA6OJyC.js">
     <link rel="modulepreload" crossorigin href="./assets/three-vendor-BxyiMLOn.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-kpywoVuv.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-rGCcgILP.css">
   </head>
   <body>
     <div id="mrt-boot-splash" role="status" aria-live="polite">
@@ -1366,6 +1366,7 @@
           <div class="fs-toolbar">
             <div class="fs-tool-group">
               <button type="button" id="btn-fs-view-preview" class="mini-ctrl-btn send-btn active" title="Màn hình hiển thị giao diện hoàn chỉnh sau khi phân tích">👁 Giao diện hoàn chỉnh</button>
+              <button type="button" id="btn-fs-view-livecode" class="mini-ctrl-btn" title="Giai đoạn Code: 1 màn hình Code đồng bộ Antigravity + 1 màn hình Ứng dụng tự cập nhật theo code thực tế">⚡ Code Antigravity + App Live</button>
               <button type="button" id="btn-fs-view-code" class="mini-ctrl-btn">&lt;/&gt; Mã nguồn thật</button>
               <button type="button" id="btn-fs-view-tri" class="mini-ctrl-btn" title="Xem đồng thời 3 màn hình: Code + Giao diện HTML + APK trên MuMu">🧩 3 Màn hình (Code + HTML + MuMu)</button>
               <button type="button" id="btn-fs-view-design" class="mini-ctrl-btn ds-open-btn" title="Màn hình mô phỏng giao diện của AI Agent thiết kế">🎨 Thiết kế Demo</button>
@@ -1452,6 +1453,39 @@
           <div id="fs-code-wrap" class="fs-code-wrap hidden">
             <div id="fs-code-files" class="fs-code-files"></div>
             <pre id="fs-code-viewer" class="fs-code-viewer">// Chưa có mã nguồn.</pre>
+          </div>
+
+          <!-- 2-Screen Live Code (Antigravity) + Real-Time App Preview -->
+          <div id="fs-livecode-wrap" class="fs-livecode-wrap hidden">
+            <div class="fs-tri-col">
+              <div class="fs-tri-head">
+                <strong>&lt;/&gt; 1. Code bên Antigravity</strong>
+                <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+                  <button type="button" id="btn-lc-open-agy" class="mini-ctrl-btn send-btn" title="Mở thư mục dự án trên Antigravity IDE để sửa code trực tiếp">🚀 Mở Antigravity</button>
+                  <label class="fs-tri-live-chk" title="Tự phát hiện thay đổi code từ Antigravity mỗi 2 giây và tải lại ứng dụng"><input type="checkbox" id="chk-lc-sync" checked /> Tự đồng bộ</label>
+                  <span id="lc-sync-stamp" class="lc-sync-stamp">Sẵn sàng</span>
+                </div>
+              </div>
+              <div id="fs-lc-files" class="fs-tri-tabs" style="padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.08)"></div>
+              <pre id="fs-lc-viewer" class="fs-tri-code">// Đang nạp mã nguồn dự án…</pre>
+            </div>
+            <div class="fs-tri-col">
+              <div class="fs-tri-head">
+                <strong>⚡ 2. Ứng dụng thay đổi theo Code thực tế</strong>
+                <div style="display:flex;gap:4px;align-items:center">
+                  <button type="button" id="btn-lc-mode-html" class="mini-ctrl-btn active">🌐 HTML Live</button>
+                  <button type="button" id="btn-lc-mode-mumu" class="mini-ctrl-btn">📱 APK MuMu</button>
+                  <button type="button" id="btn-lc-reload" class="mini-ctrl-btn" title="Tải lại ứng dụng">🔄</button>
+                </div>
+              </div>
+              <iframe id="fs-lc-iframe" class="fs-tri-iframe" title="Live App Preview"></iframe>
+              <div id="fs-lc-mumu-wrap" class="fs-tri-mumu-body hidden">
+                <div class="fs-tri-phone">
+                  <img id="fs-lc-mumu-img" class="fs-tri-mumu-img hidden" alt="MuMu APK Live" />
+                  <div id="fs-lc-mumu-status" class="fs-tri-mumu-status">Bấm <b>🔄</b> hoặc chạy build APK để xem trên MuMu Player.</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- 3-Screen Unified Workspace: Code + HTML Preview + MuMu APK -->
