@@ -1,4 +1,4 @@
-import{p as h,f}from"./fs-BiSZ7AkU.js";import{designSpecFromGemini as Zt,chatGemini as te}from"./geminiStudio-YcGZfgQ8.js";import{geminiConfigured as yn,generateGeminiBrief as wn,generateGeminiImage as xn,listGeminiModels as Cn,probeGeminiModelsQuota as kn,testGemini as Tn}from"./geminiStudio-YcGZfgQ8.js";function Mt(t){const e=new Error(`Không thể chạy "${t}" trong trình duyệt — bản web chỉ tạo mã nguồn & giao diện.`);return e.code="ENOENT",e}function ee(t,e,n,o){const i=typeof n=="function"?n:o;return setTimeout(()=>i==null?void 0:i(Mt(t),{stdout:"",stderr:""}),0),{on(){},kill(){}}}function dt(t){const e={};return setTimeout(()=>{var n;return(n=e.error)==null?void 0:n.call(e,Mt(t))},0),{pid:0,on(n,o){return e[n]=o,this},unref(){},kill(){},stdout:null,stderr:null}}function ne(t){return(...e)=>new Promise((n,o)=>{t(...e,(i,r)=>i?o(i):n(r))})}const ae={435:`<!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
+import{p as h,f as b}from"./fs-CC7hDTvM.js";import{designSpecFromGemini as $t,chatGemini as Ot}from"./geminiStudio-B2mhL-ok.js";import{geminiConfigured as sn,generateGeminiBrief as ln,generateGeminiImage as cn,listGeminiModels as dn,probeGeminiModelsQuota as un,testGemini as pn}from"./geminiStudio-B2mhL-ok.js";function xt(t){const e=new Error(`Không thể chạy "${t}" trong trình duyệt — bản web chỉ tạo mã nguồn & giao diện.`);return e.code="ENOENT",e}function Rt(t,e,n,i){const a=typeof n=="function"?n:i;return setTimeout(()=>a?.(xt(t),{stdout:"",stderr:""}),0),{on(){},kill(){}}}function nt(t){const e={};return setTimeout(()=>e.error?.(xt(t)),0),{pid:0,on(n,i){return e[n]=i,this},unref(){},kill(){},stdout:null,stderr:null}}function Gt(t){return(...e)=>new Promise((n,i)=>{t(...e,(a,s)=>a?i(a):n(s))})}const Ht={435:`<!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <!--
 Element: Toast notifications
 ID: 435 · Category: Alerts & Feedback · Tags: toast, notification, stack, swipe, undo, spring, auto-dismiss
@@ -370,7 +370,7 @@ Live demo: https://lucianlabs.dev/uxui-prompt/#039
   movePill(false);
 })();
 <\/script>
-`},ie=t=>ae[t];function F(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function Lt(t){const e=ie(t),n=(e.match(/<!-- Lucian UX\/UI Prompt[^>]*-->/)||[""])[0],o=(e.match(/<style>([\s\S]*?)<\/style>/)||[,""])[1],i=(e.match(/<\/style>\s*([\s\S]*?)\s*<script>/)||[,""])[1],r=(e.match(/<script>([\s\S]*?)<\/script>/)||[,""])[1];return{license:n,css:o,html:i,js:r}}const oe=`
+`},jt=t=>Ht[t];function F(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function gt(t){const e=jt(t),n=(e.match(/<!-- Lucian UX\/UI Prompt[^>]*-->/)||[""])[0],i=(e.match(/<style>([\s\S]*?)<\/style>/)||[,""])[1],a=(e.match(/<\/style>\s*([\s\S]*?)\s*<script>/)||[,""])[1],s=(e.match(/<script>([\s\S]*?)<\/script>/)||[,""])[1];return{license:n,css:i,html:a,js:s}}const Vt=`
 /* Lucian --ux-* tokens mapped onto the project's theme variables */
 :root{
   --ux-page:var(--bg); --ux-surface:var(--card); --ux-surface-2:var(--sub);
@@ -387,7 +387,7 @@ Live demo: https://lucianlabs.dev/uxui-prompt/#039
 .ux{color:var(--ux-ink);-webkit-tap-highlight-color:transparent}
 .ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
-`,re=`
+`,zt=`
 :root{
   --bg:#0b1220; --card:#121c31; --sub:#1a2740; --text:#f1f5f9; --line:rgba(148,163,184,.16);
   --shadow:rgba(2,6,23,.35); --shadow-strong:rgba(2,6,23,.6);
@@ -542,8 +542,8 @@ main{flex:1;min-height:0}
 .toasts{position:fixed;left:0;right:0;bottom:88px;height:96px;z-index:60;pointer-events:none;display:flex;justify-content:center}
 .toasts .u435{position:relative;width:min(380px,calc(100% - 32px));height:96px;pointer-events:none}
 .toasts .u435 *{pointer-events:auto}
-`;function se(t){return t.map((e,n)=>`<button class="u039-tab" type="button" role="tab" aria-selected="${n===0}" data-pane="${e.id}"><i class="ti">${e.icon}</i> ${F(e.label)}</button>`).join(`
-        `)}const le=String.raw`
+`;function Ut(t){return t.map((e,n)=>`<button class="u039-tab" type="button" role="tab" aria-selected="${n===0}" data-pane="${e.id}"><i class="ti">${e.icon}</i> ${F(e.label)}</button>`).join(`
+        `)}const Wt=String.raw`
 (function () {
   var root = document.getElementById('dock-tabs');
   var tabs = Array.prototype.slice.call(root.querySelectorAll('.u039-tab'));
@@ -588,9 +588,9 @@ main{flex:1;min-height:0}
   movePill(false);
   window.addEventListener('resize', function () { movePill(false); });
 })();
-`;function ce(){const t=Lt("435");let e=t.js.replace("var root = document.currentScript.previousElementSibling;","var root = document.getElementById('toast-root');").replace("var tr = root.querySelector('.u435-tr'), rg = root.querySelector('.u435-rg');","var tr = document.body, rg = root.querySelector('.u435-rg');").replace("var T = { saved: 'Changes saved', undone: 'Undone', undo: 'Undo', close: 'Dismiss' };","var T = { saved: 'Đã lưu', undone: 'Đã hoàn tác', undo: 'Hoàn tác', close: 'Đóng' };").replace("function make(animate) {","function make(animate, msg) {").replace("bs[0].textContent = T.saved; bs[1].textContent = T.undone;","bs[0].textContent = msg || T.saved; bs[1].textContent = T.undone;").replace(`  tr.addEventListener('click', function () { make(true); });
-  make(false);`,"  window.mrtToast = function (msg) { make(true, msg); };");return{css:t.css,js:e,license:t.license}}function de(){const t=Lt("021"),e=t.js.replace("var root = document.currentScript.previousElementSibling;","var root = document.getElementById('sky-root');").replace("    sw.setAttribute('aria-checked', String(night));",`    sw.setAttribute('aria-checked', String(night));
-    if (window.mrtSetTheme) window.mrtSetTheme(night ? 'dark' : 'light', true);`),n=t.html.replace('<div class="ux u021">','<div class="ux u021" id="sky-root">').replace('aria-label="Night sky mode"','aria-label="Chế độ ban đêm (chủ đề Tối)"').replace("Clear day<small>2:30 PM</small>","Chủ đề Sáng<small>Ban ngày</small>").replace("Quiet night<small>9:30 PM</small>","Chủ đề Tối<small>Ban đêm</small>");return{css:t.css,html:n,js:e,license:t.license}}function ue(t){return`
+`;function qt(){const t=gt("435");let e=t.js.replace("var root = document.currentScript.previousElementSibling;","var root = document.getElementById('toast-root');").replace("var tr = root.querySelector('.u435-tr'), rg = root.querySelector('.u435-rg');","var tr = document.body, rg = root.querySelector('.u435-rg');").replace("var T = { saved: 'Changes saved', undone: 'Undone', undo: 'Undo', close: 'Dismiss' };","var T = { saved: 'Đã lưu', undone: 'Đã hoàn tác', undo: 'Hoàn tác', close: 'Đóng' };").replace("function make(animate) {","function make(animate, msg) {").replace("bs[0].textContent = T.saved; bs[1].textContent = T.undone;","bs[0].textContent = msg || T.saved; bs[1].textContent = T.undone;").replace(`  tr.addEventListener('click', function () { make(true); });
+  make(false);`,"  window.mrtToast = function (msg) { make(true, msg); };");return{css:t.css,js:e,license:t.license}}function Kt(){const t=gt("021"),e=t.js.replace("var root = document.currentScript.previousElementSibling;","var root = document.getElementById('sky-root');").replace("    sw.setAttribute('aria-checked', String(night));",`    sw.setAttribute('aria-checked', String(night));
+    if (window.mrtSetTheme) window.mrtSetTheme(night ? 'dark' : 'light', true);`),n=t.html.replace('<div class="ux u021">','<div class="ux u021" id="sky-root">').replace('aria-label="Night sky mode"','aria-label="Chế độ ban đêm (chủ đề Tối)"').replace("Clear day<small>2:30 PM</small>","Chủ đề Sáng<small>Ban ngày</small>").replace("Quiet night<small>9:30 PM</small>","Chủ đề Tối<small>Ban đêm</small>");return{css:t.css,html:n,js:e,license:t.license}}function Jt(t){return`
   <section class="pane" data-pane="calc" aria-label="Máy tính">
     <div class="calc-top">
       <div>
@@ -619,7 +619,7 @@ main{flex:1;min-height:0}
         <div id="recent-calc"></div>
       </div>
     </div>
-  </section>`}function pe(t){return`
+  </section>`}function Xt(t){return`
   <section class="pane" data-pane="dial" aria-label="Bàn phím quay số">
     <div class="num">
       <div style="min-width:0">
@@ -638,7 +638,7 @@ main{flex:1;min-height:0}
       <p class="sec">Gọi lại nhanh</p>
       <div class="row" id="dial-recent"></div>
     </div>
-  </section>`}function he(){return`
+  </section>`}function Qt(){return`
   <section class="pane" data-pane="contacts" aria-label="Danh bạ">
     <div class="card">
       <input class="field" id="ct-search" type="search" placeholder="Tìm tên hoặc số điện thoại..." aria-label="Tìm liên hệ" />
@@ -652,7 +652,7 @@ main{flex:1;min-height:0}
       </div>
       <button class="btn primary" id="ct-add" style="width:100%">+ Lưu vào danh bạ</button>
     </div>
-  </section>`}function $t(t){return`
+  </section>`}function wt(t){return`
   <section class="pane" data-pane="custom" aria-label="Tùy chỉnh giao diện">
     <div class="card">
       <p class="sec">Chủ đề ngày / đêm</p>
@@ -670,12 +670,12 @@ main{flex:1;min-height:0}
       <div class="row" style="margin-top:8px"><span class="preview-key">7</span><span class="preview-key" style="background:var(--sub);color:var(--text)">+</span>
         <button class="btn" id="reset-ui" style="margin-left:auto">↺ Mặc định</button></div>
     </div>
-  </section>`}function ge(){return`
+  </section>`}function Yt(){return`
   <section class="pane" data-pane="hist" aria-label="Lịch sử">
     <div class="card"><p class="sec">Phép tính</p><div id="h-calc"></div></div>
     <div class="card"><p class="sec">Nhật ký cuộc gọi</p><div id="h-calls"></div></div>
     <button class="btn" id="h-clear" style="width:100%;margin-bottom:16px">🗑 Xóa toàn bộ lịch sử</button>
-  </section>`}const me=`
+  </section>`}const Zt=`
 <div class="call-ov" id="call-ov" role="dialog" aria-modal="true" aria-label="Cuộc gọi">
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><div class="avatar" id="co-av">📞</div></div>
   <div><div style="font-size:var(--fs-l);font-weight:700" id="co-name">0901234567</div>
@@ -688,7 +688,7 @@ main{flex:1;min-height:0}
   </div>
   <div class="sum" id="co-sum"><b>Cuộc gọi đã kết thúc</b><div class="st" id="co-sum-t"></div>
     <button class="btn primary" id="co-close" style="margin-top:12px">Xong</button></div>
-</div>`;function be(t){return String.raw`
+</div>`;function te(t){return String.raw`
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
@@ -894,10 +894,10 @@ main{flex:1;min-height:0}
     });
   });
 })();
-`}const ve={finance_expense:{tab1:{icon:"💰",label:"Thu / Chi"},tab2:{icon:"📊",label:"Ngân sách"},kpis:[{label:"Tổng thu",val:"18.5M"},{label:"Tổng chi",val:"7.2M"},{label:"Số dư",val:"11.3M"}],secTitle:"Sổ giao dịch thu chi",placeholder:"VD: Chi ăn trưa 65.000đ hoặc Thu lương...",btnLabel:"+ Ghi sổ"},booking_schedule:{tab1:{icon:"📅",label:"Lịch hẹn"},tab2:{icon:"👥",label:"Khách hàng"},kpis:[{label:"Hôm nay",val:"8 lịch"},{label:"Đã xác nhận",val:"6"},{label:"Còn trống",val:"4 slot"}],secTitle:"Danh sách lịch hẹn",placeholder:"VD: 14:30 - Anh Minh (Tư vấn)...",btnLabel:"+ Đặt lịch"},device_bridge:{tab1:{icon:"🔗",label:"Kết nối"},tab2:{icon:"⌨",label:"Điều khiển"},kpis:[{label:"Thiết bị",val:"Online"},{label:"Độ trễ",val:"12 ms"},{label:"Kênh",val:"LAN/ADB"}],secTitle:"Hàng đợi lệnh & Phím tắt PC ↔ Mobile",placeholder:"VD: Gửi Ctrl+V hoặc mở ứng dụng...",btnLabel:"▶ Gửi lệnh"},ai_assistant:{tab1:{icon:"🤖",label:"Trợ lý AI"},tab2:{icon:"⚡",label:"Tác vụ"},kpis:[{label:"Trạng thái",val:"Sẵn sàng"},{label:"Tác vụ",val:"Đa bước"},{label:"Phản hồi",val:"< 1s"}],secTitle:"Phiên hội thoại & Tác vụ AI",placeholder:"Nhập lệnh hoặc câu hỏi cho AI...",btnLabel:"✨ Chạy AI"},web_landing:{tab1:{icon:"🌐",label:"Trang chủ"},tab2:{icon:"✨",label:"Tính năng"},kpis:[{label:"Bố cục",val:"Responsive"},{label:"Tốc độ",val:"99/100"},{label:"Giao diện",val:"Hiện đại"}],secTitle:"Các khối nội dung & Thành phần trang",placeholder:"Thêm section hoặc CTA mới...",btnLabel:"+ Thêm khối"},pos_sales:{tab1:{icon:"🛒",label:"Thu ngân"},tab2:{icon:"📦",label:"Kho hàng"},kpis:[{label:"Đơn hôm nay",val:"24"},{label:"Doanh thu",val:"4.8M"},{label:"Tồn kho",val:"Ổn định"}],secTitle:"Đơn hàng & Sản phẩm bán chạy",placeholder:"Thêm sản phẩm hoặc mã đơn...",btnLabel:"+ Tạo đơn"}};function fe(t,e){const n=ve[t.domain]||{tab1:{icon:"🏠",label:"Chính"},tab2:{icon:"📋",label:"Nghiệp vụ"},kpis:[{label:"Màn hình",val:String((t.screens||[]).length||3)},{label:"Tính năng",val:String((t.bullets||[]).length||3)},{label:"Phiên bản",val:`v${t.revisionNumber||1}`}],secTitle:`Nghiệp vụ: ${t.name||"Ứng dụng"}`,placeholder:"Thêm mục hoặc tác vụ mới...",btnLabel:"+ Thêm"},o=(t.presetItems||t.screens||[]).slice(0,5).map((r,c)=>({t:r,done:c===0})),i=(t.screens||[]).map((r,c)=>`<div class="item"><b>${c+1}. ${F(r)}</b><span class="badge">Sẵn sàng</span></div>`).join("");return{tabs:[{id:"main",icon:n.tab1.icon,label:n.tab1.label},{id:"manage",icon:n.tab2.icon,label:n.tab2.label},{id:"custom",icon:"🎨",label:"Giao diện"}],html:`
+`}const ee={finance_expense:{tab1:{icon:"💰",label:"Thu / Chi"},tab2:{icon:"📊",label:"Ngân sách"},kpis:[{label:"Tổng thu",val:"18.5M"},{label:"Tổng chi",val:"7.2M"},{label:"Số dư",val:"11.3M"}],secTitle:"Sổ giao dịch thu chi",placeholder:"VD: Chi ăn trưa 65.000đ hoặc Thu lương...",btnLabel:"+ Ghi sổ"},booking_schedule:{tab1:{icon:"📅",label:"Lịch hẹn"},tab2:{icon:"👥",label:"Khách hàng"},kpis:[{label:"Hôm nay",val:"8 lịch"},{label:"Đã xác nhận",val:"6"},{label:"Còn trống",val:"4 slot"}],secTitle:"Danh sách lịch hẹn",placeholder:"VD: 14:30 - Anh Minh (Tư vấn)...",btnLabel:"+ Đặt lịch"},device_bridge:{tab1:{icon:"🔗",label:"Kết nối"},tab2:{icon:"⌨",label:"Điều khiển"},kpis:[{label:"Thiết bị",val:"Online"},{label:"Độ trễ",val:"12 ms"},{label:"Kênh",val:"LAN/ADB"}],secTitle:"Hàng đợi lệnh & Phím tắt PC ↔ Mobile",placeholder:"VD: Gửi Ctrl+V hoặc mở ứng dụng...",btnLabel:"▶ Gửi lệnh"},ai_assistant:{tab1:{icon:"🤖",label:"Trợ lý AI"},tab2:{icon:"⚡",label:"Tác vụ"},kpis:[{label:"Trạng thái",val:"Sẵn sàng"},{label:"Tác vụ",val:"Đa bước"},{label:"Phản hồi",val:"< 1s"}],secTitle:"Phiên hội thoại & Tác vụ AI",placeholder:"Nhập lệnh hoặc câu hỏi cho AI...",btnLabel:"✨ Chạy AI"},web_landing:{tab1:{icon:"🌐",label:"Trang chủ"},tab2:{icon:"✨",label:"Tính năng"},kpis:[{label:"Bố cục",val:"Responsive"},{label:"Tốc độ",val:"99/100"},{label:"Giao diện",val:"Hiện đại"}],secTitle:"Các khối nội dung & Thành phần trang",placeholder:"Thêm section hoặc CTA mới...",btnLabel:"+ Thêm khối"},pos_sales:{tab1:{icon:"🛒",label:"Thu ngân"},tab2:{icon:"📦",label:"Kho hàng"},kpis:[{label:"Đơn hôm nay",val:"24"},{label:"Doanh thu",val:"4.8M"},{label:"Tồn kho",val:"Ổn định"}],secTitle:"Đơn hàng & Sản phẩm bán chạy",placeholder:"Thêm sản phẩm hoặc mã đơn...",btnLabel:"+ Tạo đơn"}};function ne(t,e){const n=ee[t.domain]||{tab1:{icon:"🏠",label:"Chính"},tab2:{icon:"📋",label:"Nghiệp vụ"},kpis:[{label:"Màn hình",val:String((t.screens||[]).length||3)},{label:"Tính năng",val:String((t.bullets||[]).length||3)},{label:"Phiên bản",val:`v${t.revisionNumber||1}`}],secTitle:`Nghiệp vụ: ${t.name||"Ứng dụng"}`,placeholder:"Thêm mục hoặc tác vụ mới...",btnLabel:"+ Thêm"},i=(t.presetItems||t.screens||[]).slice(0,5).map((s,c)=>({t:s,done:c===0})),a=(t.screens||[]).map((s,c)=>`<div class="item"><b>${c+1}. ${F(s)}</b><span class="badge">Sẵn sàng</span></div>`).join("");return{tabs:[{id:"main",icon:n.tab1.icon,label:n.tab1.label},{id:"manage",icon:n.tab2.icon,label:n.tab2.label},{id:"custom",icon:"🎨",label:"Giao diện"}],html:`
   <section class="pane" data-pane="main" aria-label="${F(n.tab1.label)}">
     <div class="kpis">
-      ${n.kpis.map(r=>`<div class="kpi"><span>${F(r.label)}</span><b>${F(r.val)}</b></div>`).join("")}
+      ${n.kpis.map(s=>`<div class="kpi"><span>${F(s.label)}</span><b>${F(s.val)}</b></div>`).join("")}
     </div>
     <div class="card">
       <p class="sec">${F(n.secTitle)}</p>
@@ -912,12 +912,12 @@ main{flex:1;min-height:0}
   <section class="pane" data-pane="manage" aria-label="${F(n.tab2.label)}">
     <div class="card">
       <p class="sec">Màn hình &amp; Chức năng theo phân tích</p>
-      ${i||'<div class="empty">Chưa có danh sách màn hình</div>'}
+      ${a||'<div class="empty">Chưa có danh sách màn hình</div>'}
     </div>
   </section>
-  ${$t(e)}`,js:String.raw`
+  ${wt(e)}`,js:String.raw`
 (function () {
-  var items = ${JSON.stringify(o)};
+  var items = ${JSON.stringify(i)};
   var list = document.getElementById('ws-list');
   var search = document.getElementById('ws-search');
   function render() {
@@ -952,7 +952,7 @@ main{flex:1;min-height:0}
   window.mrtSetTheme(DEF.theme, false);
   render();
 })();
-`}}function ye(){return{html:`
+`}}function ae(){return{html:`
   <section class="pane" data-pane="main" aria-label="Giả lập vị trí GPS">
     <div class="card">
       <p class="sec">Địa điểm nhanh</p>
@@ -978,69 +978,69 @@ main{flex:1;min-height:0}
     if (window.mrtToast) window.mrtToast('Đã bật giả lập vị trí');
   });
 })();
-`}}function we(t,e=null){var Z,lt;const n=(e==null?void 0:e.uiSpec)||{},o=(t.theme||n.theme)==="light"?"light":"dark",i=t.accentColor||n.accentColor||"#38bdf8",r=t.layoutMode||n.layoutMode||"standard",c=n.glassStyle||t.glassStyle||"none",a=n.radius||"soft",l=a==="round"?{s:24,l:32}:a==="square"?{s:6,l:10}:{s:16,l:24},s=Math.max(14,Math.min(26,Number(n.keySize)||18)),d=/^assets\/icon-[a-z0-9]+\.(png|jpg|webp)$/.test(String(n.appIcon||""))?n.appIcon:"",u=JSON.stringify({theme:o,accent:i,radiusKind:a,keySize:s,glassStyle:c}),m=Number((e==null?void 0:e.revisionNumber)||t.revisionNumber||1),g=t.requirementFlags||{},p=(Z=t.extraFeatures)!=null&&Z.length?t.extraFeatures:n.extraFeatures||[],v=(lt=t.extraControls)!=null&&lt.length?t.extraControls:n.extraControls||[],w=(t.platforms||[]).map(L=>L.toUpperCase()).join(" • "),y=Lt("039"),b=ce(),C=de();let x,k,_;if(t.domain==="calculator_dialer")x=[{id:"calc",icon:"🧮",label:"Tính"},{id:"dial",icon:"📞",label:"Gọi"},...g.contacts?[{id:"contacts",icon:"👥",label:"Danh bạ"}]:[],...g.customizable?[{id:"custom",icon:"🎨",label:"Giao diện"}]:[],{id:"hist",icon:"🕘",label:"Lịch sử"}],k=[ue(),pe(),g.contacts?he():"",g.customizable?$t(C):"",ge()].join(`
-`),_=be();else if(t.domain==="gps_mock"){const L=ye();x=[{id:"main",icon:"📍",label:"Vị trí"}],k=L.html,_=L.js}else{const L=fe(t,C);x=L.tabs,k=L.html,_=L.js}const B=p.length?`<div class="chips">${p.map(L=>`<span class="chip">✓ ${F(L)}</span>`).join("")}</div>`:"",T=v.filter(L=>L&&L.action!=="custom_note"),D=T.length?`<div class="chips">${T.map(L=>`<button type="button" class="btn soft" data-extra-act="${F(L.action||"")}">${F(L.label)}</button>`).join("")}</div>`:"",A=r==="compact"?".app{padding-top:8px}.card{padding:12px}":"",H=!!n.hideHeader,U=!!n.hideTitle,O=!!n.hideSubtitle,Y=n.customTitle||t.name,j=n.customSubtitle||`${w} • Thiết kế: Quốc Anh (UX/UI)`,st=H?"":`<header class="hdr">
+`}}function ie(t,e=null){const n=e?.uiSpec||{},i=(t.theme||n.theme)==="light"?"light":"dark",a=t.accentColor||n.accentColor||"#38bdf8",s=t.layoutMode||n.layoutMode||"standard",c=n.glassStyle||t.glassStyle||"none",r=n.radius||"soft",l=r==="round"?{s:24,l:32}:r==="square"?{s:6,l:10}:{s:16,l:24},o=Math.max(14,Math.min(26,Number(n.keySize)||18)),d=/^assets\/icon-[a-z0-9]+\.(png|jpg|webp)$/.test(String(n.appIcon||""))?n.appIcon:"",u=JSON.stringify({theme:i,accent:a,radiusKind:r,keySize:o,glassStyle:c}),m=Number(e?.revisionNumber||t.revisionNumber||1),g=t.requirementFlags||{},p=t.extraFeatures?.length?t.extraFeatures:n.extraFeatures||[],x=t.extraControls?.length?t.extraControls:n.extraControls||[],w=(t.platforms||[]).map(B=>B.toUpperCase()).join(" • "),v=gt("039"),f=qt(),k=Kt();let A,S,P;if(t.domain==="calculator_dialer")A=[{id:"calc",icon:"🧮",label:"Tính"},{id:"dial",icon:"📞",label:"Gọi"},...g.contacts?[{id:"contacts",icon:"👥",label:"Danh bạ"}]:[],...g.customizable?[{id:"custom",icon:"🎨",label:"Giao diện"}]:[],{id:"hist",icon:"🕘",label:"Lịch sử"}],S=[Jt(),Xt(),g.contacts?Qt():"",g.customizable?wt(k):"",Yt()].join(`
+`),P=te();else if(t.domain==="gps_mock"){const B=ae();A=[{id:"main",icon:"📍",label:"Vị trí"}],S=B.html,P=B.js}else{const B=ne(t,k);A=B.tabs,S=B.html,P=B.js}const _=p.length?`<div class="chips">${p.map(B=>`<span class="chip">✓ ${F(B)}</span>`).join("")}</div>`:"",$=x.filter(B=>B&&B.action!=="custom_note"),y=$.length?`<div class="chips">${$.map(B=>`<button type="button" class="btn soft" data-extra-act="${F(B.action||"")}">${F(B.label)}</button>`).join("")}</div>`:"",H=s==="compact"?".app{padding-top:8px}.card{padding:12px}":"",j=!!n.hideHeader,W=!!n.hideTitle,V=!!n.hideSubtitle,E=n.customTitle||t.name,I=n.customSubtitle||`${w} • Thiết kế: Quốc Anh (UX/UI)`,z=j?"":`<header class="hdr">
     <div class="hdr-id">
       ${d?`<img class="app-ico" src="${F(d)}" alt="" />`:""}
       <div>
-        ${U?"":`<h1>${F(Y)}</h1>`}
-        ${O?"":`<small>${F(j)}</small>`}
+        ${W?"":`<h1>${F(E)}</h1>`}
+        ${V?"":`<small>${F(I)}</small>`}
       </div>
     </div>
     <span class="badge">v${m}</span>
   </header>`;return`<!DOCTYPE html>
-<html lang="vi" data-theme="${o}" data-glass="${F(c)}" style="--accent:${F(i)};--rad:${l.s}px;--rad-l:${l.l}px;--key-size:${s}px">
+<html lang="vi" data-theme="${i}" data-glass="${F(c)}" style="--accent:${F(a)};--rad:${l.s}px;--rad-l:${l.l}px;--key-size:${o}px">
 <head>
 <meta charset="UTF-8" />
 ${d?`<base href="/preview/${F(t.slug)}/" />`:""}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${F(t.name)} — Preview v${m}</title>
-${y.license}
-${b.license}
-${C.license}
+${v.license}
+${f.license}
+${k.license}
 <style>
-${re}
-${oe}
+${zt}
+${Vt}
 /* ---- Lucian #039 Sliding pill tabs (verbatim) ---- */
-${y.css}
+${v.css}
 /* ---- Lucian #435 Toast notifications (verbatim) ---- */
-${b.css}
+${f.css}
 /* ---- Lucian #021 Day-night sky switch (verbatim) ---- */
-${C.css}
+${k.css}
 /* adaptations */
 .u021{width:100%;height:auto}
-${A}
+${H}
 </style>
 </head>
 <body>
 <div class="app">
-  ${st}
-  ${B}
-  ${D}
+  ${z}
+  ${_}
+  ${y}
   <main>
-${k}
+${S}
   </main>
   <nav class="dock" aria-label="Điều hướng chính">
     <div class="ux u039" id="dock-tabs">
       <div class="u039-tabs" role="tablist" aria-label="Chức năng">
         <span class="u039-pill" aria-hidden="true"></span>
-        ${se(x)}
+        ${Ut(A)}
       </div>
     </div>
   </nav>
 </div>
-${t.domain==="calculator_dialer"?me:""}
+${t.domain==="calculator_dialer"?Zt:""}
 <div class="toasts"><div class="ux u435" id="toast-root"><section class="u435-rg" aria-label="Thông báo"></section></div></div>
-<script>window.__DEFAULTS__ = ${JSON.stringify({theme:o,accent:i,keySize:s,stamp:u})};<\/script>
-<script>${le}<\/script>
-<script>${b.js}<\/script>
-<script>${C.js}<\/script>
-<script>${_}<\/script>
+<script>window.__DEFAULTS__ = ${JSON.stringify({theme:i,accent:a,keySize:o,stamp:u})};<\/script>
+<script>${Wt}<\/script>
+<script>${f.js}<\/script>
+<script>${k.js}<\/script>
+<script>${P}<\/script>
 </body>
 </html>
-`}var Ot={};const xe=[{id:"gps_mock",label:"GPS Mock & Location Utility",keywords:["gps","mock location","gia lap vi tri","gia lap gps","toa do gps","latitude","longitude","fake gps","geofence","gpx"]},{id:"pos_sales",label:"POS & Retail Sales",keywords:["pos","ban hang","hoa don","thu ngan","tinh tien","retail","kho hang","ton kho","cafe","quan an","nha hang","sieu thi"]},{id:"finance_expense",label:"Tài chính & Quản lý Thu Chi",keywords:["thu chi","chi tieu","tai chinh","ngan sach","cong no","ke toan","so quy","expense","budget","finance","wallet","dong tien"]},{id:"booking_schedule",label:"Đặt lịch & Quản lý Lịch hẹn",keywords:["dat lich","lich hen","booking","appointment","thoi khoa bieu","lich lam viec","phong kham","spa","san bong","lich trinh"]},{id:"device_bridge",label:"Kết nối & Điều khiển Thiết bị (PC ↔ Mobile)",keywords:["android pc","pc android","dieu khien windows","dieu khien may tinh","ket noi dien thoai","truyen file","adb","remote desktop","mirror","screen share","ban phim ao","chuot ao"]},{id:"ai_assistant",label:"Trợ lý AI & Tự động hóa",keywords:["tro ly ai","tro ly ao","ai agent","chatbot","giong noi","voice assistant","tu dong hoa","automation","ocr","gemini","llm"]},{id:"web_landing",label:"Website & Giao diện Trực tuyến",keywords:["website","landing page","trang web","portfolio","kinh long","liquid glass","glassmorphism","gioi thieu san pham","blog","web app"]},{id:"notes_tasks",label:"Notes, Tasks & Checklist",keywords:["ghi chu","note","todo","checklist","nhac viec","cong viec","task","kanban","nhat ky","diary","reminder"]},{id:"calculator_dialer",label:"Máy tính & Gọi điện (Calculator & Dialer)",keywords:["calculator","phep tinh","may tinh bo tui","may tinh cam tay","goi dien","cuoc goi","dialer","quay so","nghe goi","phone call","bam so","danh ba"]},{id:"records_crm",label:"Quản lý Hồ sơ & Vận hành (CRM/Operations)",keywords:["quan ly","nhan khau","nhan su","khach hang","ho so","cu dan","sinh vien","hoc sinh","benh nhan","phong tro","crm","erp","hr","member","resident","patient"]}];function tt(t){return String(t||"").replace(/[đĐ]/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}function wt(t){return` ${tt(t).replace(/[^a-z0-9]+/g," ").trim()} `}function Ft(t,e){return e.length<=4?t.includes(` ${e} `):t.includes(e)}function Rt(t="",e=""){const n=wt(t),o=wt(e);let i=null;for(const r of xe){let c=0;for(const a of r.keywords)Ft(n,a)&&(c+=3),Ft(o,a)&&(c+=2);c>0&&(!i||c>i.score)&&(i={def:r,score:c})}return i?{domain:i.def.id,domainLabel:i.def.label}:{domain:"smart_workspace",domainLabel:"Smart Business Workspace"}}const Ce=[{id:"contacts",label:"Danh bạ / xem liên hệ",re:/danh ba|contact|lien he|so dien thoai da luu/},{id:"customizable",label:"Giao diện tùy chỉnh (màu / chủ đề)",re:/tuy chinh|tuy bien|customi[sz]|theme|doi mau|doi giao dien|ca nhan hoa/},{id:"dialer",label:"Bàn phím quay số / gọi điện",re:/quay so|ban phim|goi dien|cuoc goi|dialer|keypad/},{id:"calculator",label:"Máy tính cơ bản (+ − × ÷)",re:/may tinh|calculator|phep tinh|tinh toan/},{id:"history",label:"Lịch sử / nhật ký",re:/lich su|nhat ky|history|log/},{id:"export",label:"Xuất dữ liệu / báo cáo",re:/xuat|export|bao cao|report|csv/},{id:"search",label:"Tìm kiếm nhanh",re:/tim kiem|search|loc nhanh/},{id:"offline",label:"Lưu cục bộ / offline",re:/offline|luu cuc bo|khong can mang/}],ke=/(?:^| )(?:khong|dung|bo|loai tru)(?: (?:can|co|lam|dung|bao gom|ho tro|muon|them|chuc nang|tinh nang|man hinh)){0,3} ?$/;function Te(t,e){return ke.test(t.slice(Math.max(0,e-40),e))}function Se(t,e){const n=new RegExp(t.re.source,"g");let o;for(;o=n.exec(e);){if(!Te(e,o.index))return!0;o[0].length===0&&(n.lastIndex+=1)}return!1}function Gt(t="",e=""){const n=wt(`${t} ${e}`),o={},i=[];for(const r of Ce){const c=Se(r,n);o[r.id]=c,c&&i.push({id:r.id,label:r.label})}return{flags:o,matched:i}}function Ht(t="",e=""){const n=String(e||t||"").trim();if(!n)return[];const o=n.split(/[\n.;•+|]+|\s*[-–—]\s+|,\s+|\s+(?:và|gồm|bao gồm|kèm|hỗ trợ|với)\s+/i).map(c=>c.trim()).filter(c=>c.length>=4&&c.length<=120),i=new Set,r=[];for(const c of o){const a=tt(c);if(!(!a||i.has(a))&&(i.add(a),r.push(c),r.length>=6))break}return r}function I(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")}function Q(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\$/g,"\\$").replace(/\r?\n/g," ")}function et(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function Le(t){const e=String(t||"").split(/[;.\n,]+/).map(n=>n.trim()).filter(n=>n.length>=4);return e.length>0?e.slice(0,8):["Quản lý dữ liệu cục bộ an toàn","Xử lý nghiệp vụ theo thời gian thực","Xuất báo cáo & bảo hành SLA"]}async function Ae({name:t,description:e,domain:n,geminiApiKey:o=""}){var r,c,a,l,s;const i=String(o||Ot.GEMINI_API_KEY||"").trim();if(!i)return null;try{const d=new AbortController,u=setTimeout(()=>d.abort(),7e3),m=[`App Name: ${t}`,`Domain: ${n}`,`Requirements: ${e||t}`,"Return strict JSON with keys:",'{"tagline":"short 1-line summary","guideSteps":["step 1","step 2","step 3","step 4"],"presetItems":["item 1","item 2","item 3","item 4"]}'].join(`
-`),g=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(i)}`,{method:"POST",headers:{"Content-Type":"application/json"},signal:d.signal,body:JSON.stringify({contents:[{parts:[{text:m}]}],generationConfig:{responseMimeType:"application/json",temperature:.3}})});if(clearTimeout(u),!g.ok)return null;const p=await g.json(),v=((s=(l=(a=(c=(r=p==null?void 0:p.candidates)==null?void 0:r[0])==null?void 0:c.content)==null?void 0:a.parts)==null?void 0:l[0])==null?void 0:s.text)||"",w=JSON.parse(v);return{tagline:typeof w.tagline=="string"?w.tagline.slice(0,120):"",guideSteps:Array.isArray(w.guideSteps)?w.guideSteps.map(y=>String(y||"").trim()).filter(Boolean).slice(0,6):[],presetItems:Array.isArray(w.presetItems)?w.presetItems.map(y=>String(y||"").trim()).filter(Boolean).slice(0,6):[]}}catch{return null}}function xt({name:t,slug:e,safeId:n,pkgSlug:o,description:i="",platforms:r=["windows","android"],warrantyMonths:c=24,aiSpec:a=null,blueprint:l=null}){var C,x,k,_;const s=String(t||"MRT Smart App").trim(),d=String(i||s).trim(),u=Rt(s,d),m=(l==null?void 0:l.domain)||u.domain,g=(l==null?void 0:l.domainLabel)||u.domainLabel,p=Le(d),v=Array.isArray((C=l==null?void 0:l.uiSpec)==null?void 0:C.screens)?l.uiSpec.screens:[],w=Array.isArray(l==null?void 0:l.requirementTrace)?l.requirementTrace.map(B=>B==null?void 0:B.label).filter(Boolean):[],y=m==="gps_mock"?['Bước 1: Mở Cài đặt Điện thoại -> Giới thiệu điện thoại -> Chạm 7 lần vào "Số bản dựng" để bật Tùy chọn nhà phát triển.',"Bước 2: Vào Tùy chọn nhà phát triển -> Ứng dụng vị trí mô phỏng (Mock Location App) -> Chọn ứng dụng này.","Bước 3: Cấp quyền Vị trí chính xác (ACCESS_FINE_LOCATION) và bật GPS trên thiết bị.","Bước 4: Chọn thành phố mẫu hoặc nhập Lat/Lng rồi nhấn Bắt đầu Giả lập GPS; trên Windows dùng ADB để điều khiển thiết bị qua USB."]:m==="calculator_dialer"?["Bước 1: Sử dụng bàn phím số 0-9 và các phép tính (+, -, ×, ÷, %) để tính toán nhanh với lịch sử tự động lưu.","Bước 2: Chuyển sang tab Gọi điện (Dialer) hoặc bấm nút Gọi nhanh để quay số trực tiếp trên Android (Intent ACTION_DIAL) / Windows.","Bước 3: Lưu danh bạ thường dùng để gọi 1 chạm và đồng bộ nhật ký cuộc gọi cục bộ."]:(x=l==null?void 0:l.programmingDirection)!=null&&x.length?l.programmingDirection.slice(0,6):p,b=(l==null?void 0:l.uiSpec)||{};return{name:s,slug:e,safeId:n,pkgSlug:o||e.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:d,platforms:Array.isArray(r)&&r.length>0?r:["windows"],warrantyMonths:Number(c)||24,domain:m,domainLabel:g,bullets:w.length?w:p,tagline:(a==null?void 0:a.tagline)||(l==null?void 0:l.problemSummary)||d.slice(0,110),guideSteps:(k=a==null?void 0:a.guideSteps)!=null&&k.length?a.guideSteps:y,presetItems:(_=a==null?void 0:a.presetItems)!=null&&_.length?a.presetItems:v.length?v:w.length?w:p,theme:b.theme==="light"?"light":"dark",accentColor:b.accentColor||"#38bdf8",layoutMode:b.layoutMode||"standard",glassStyle:b.glassStyle||"none",extraFeatures:Array.isArray(b.extraFeatures)?b.extraFeatures:[],extraControls:Array.isArray(b.extraControls)?b.extraControls:[],screens:Array.isArray(b.screens)?b.screens:[],revisionNumber:Number(l==null?void 0:l.revisionNumber)||1,requirementFlags:(l==null?void 0:l.requirementFlags)||Gt(s,d).flags,revisionSummary:(l==null?void 0:l.revisionSummary)||"",programmingDirection:Array.isArray(l==null?void 0:l.programmingDirection)?l.programmingDirection:[]}}function Pe(t,e,n,o){const i=o.map(l=>l.toUpperCase()).join(" + ");if(t==="calculator_dialer")return{problemSummary:`Xây dựng ứng dụng "${e}" kết hợp Máy tính cá nhân chính xác và module Quay số / Thực hiện cuộc gọi (${i}).`,programmingDirection:["Tách Engine tính toán biểu thức (ArithmeticState + History Stack) độc lập khỏi lớp UI để dùng chung giữa Desktop & Mobile.","Thiết kế màn hình chính 2 phân khu / 2 tab rõ ràng: Máy tính bấm số lớn dễ thao tác & Bàn phím gọi điện (Dialer + Danh bạ gọi nhanh).","Trên Android: tích hợp Intent.ACTION_DIAL mở trình gọi hệ thống không cần xin quyền nguy hiểm, kèm lưu nhật ký cuộc gọi cục bộ bằng SharedPreferences/JSON.","Trên Windows: dựng WinForms Split UI gồm Bàn phím Máy tính + Bộ quay số & Nhật ký cuộc gọi + hỗ trợ tel: URI / ADB Dial.","Lưu trữ lịch sử phép tính và danh bạ gọi nhanh cục bộ (JSON / LocalStorage) để mở lại không mất dữ liệu."],modules:[{name:"CalculatorEngine",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Bộ xử lý phép tính, bộ nhớ lịch sử và kiểm tra chia cho 0"},{name:"Dialer & QuickCall",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Quay số, danh bạ gọi nhanh, đồng hồ đếm thời lượng cuộc gọi"},{name:"Adaptive UI Shell",owner:"AGENT-UX-03 Quốc Anh",detail:"Giao diện 2 tab Máy tính / Cuộc gọi tương thích cảm ứng & desktop"},{name:"Local Persistence",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu lịch sử phép tính, danh bạ & log cuộc gọi offline-first"}],screens:["Màn hình Máy tính (Calculator + History)","Màn hình Gọi điện (Dialer + Quick Contacts)","Nhật ký Cuộc gọi & Cài đặt"]};if(t==="gps_mock")return{problemSummary:`Xây dựng công cụ giả lập vị trí GPS & điều khiển tọa độ đa nền tảng (${i}) cho "${e}".`,programmingDirection:["Tách lớp MockLocationController quản lý tọa độ Lat/Lng, tốc độ di chuyển và lộ trình GPX.","Tích hợp bản đồ trực quan, danh sách thành phố mẫu và lưu tọa độ yêu thích cục bộ.","Android dùng LocationManager.setTestProviderLocation + quyền ACCESS_MOCK_LOCATION; Windows hỗ trợ xuất lệnh ADB điều khiển nhanh."],modules:[{name:"Coordinate & Map Core",owner:"AGENT-ARC-04 Huy Hoàng",detail:"Xử lý Lat/Lng, preset tọa độ và xuất GPX"},{name:"Mock Provider Service",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Cấu hình Test Provider & Developer Options trên Android"},{name:"ADB Desktop Bridge",owner:"AGENT-WIN-11 Bảo Long",detail:"Đồng bộ tọa độ từ Windows PC xuống thiết bị qua ADB"}],screens:["Bảng điều khiển Tọa độ & Bản đồ","Danh sách Tọa độ đã lưu","Hướng dẫn Developer Options & ADB"]};if(t==="pos_sales")return{problemSummary:`Xây dựng phần mềm bán hàng POS & quản lý kho cho "${e}" trên ${i}.`,programmingDirection:["Thiết kế mô hình Sản phẩm - Giỏ hàng - Hóa đơn - Tồn kho đồng bộ theo thời gian thực.","Hỗ trợ tìm nhanh sản phẩm, tính tổng tiền tự động, xuất hóa đơn/CSV và lưu dữ liệu offline-first.","Tối ưu thao tác thu ngân 1 chạm trên màn hình cảm ứng Android và bàn phím/chuột trên Windows."],modules:[{name:"POS Checkout & Cart",owner:"AGENT-WIN-11 Bảo Long",detail:"Chọn món, tính tiền, chiết khấu & thanh toán"},{name:"Inventory & Sync",owner:"AGENT-BE-12 Linh Trần",detail:"Trừ tồn kho tức thời và lưu sổ bán hàng"},{name:"Mobile POS UI",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Màn hình bán hàng gọn nhẹ trên Android"}],screens:["Quầy Thu ngân (POS)","Kho hàng & Doanh thu","Lịch sử Hóa đơn"]};if(t==="notes_tasks")return{problemSummary:`Xây dựng ứng dụng ghi chú, danh sách công việc & nhắc việc "${e}" (${i}).`,programmingDirection:["Xây dựng cấu trúc TaskItem (Tiêu đề, Nhóm, Ưu tiên, Trạng thái hoàn thành, Thời hạn).","Cung cấp bộ lọc nhanh (Tất cả / Đang làm / Hoàn tất), tìm kiếm tức thì và lưu cục bộ."],modules:[{name:"Task Store & Filter",owner:"AGENT-BE-12 Linh Trần",detail:"CRUD công việc, tìm kiếm và xuất CSV"},{name:"Checklist UX",owner:"AGENT-UX-03 Quốc Anh",detail:"Thao tác đánh dấu hoàn thành 1 chạm"}],screens:["Danh sách Công việc & Ghi chú","Thống kê Tiến độ"]};if(t==="finance_expense")return{problemSummary:`Xây dựng ứng dụng Tài chính & Thu chi "${e}" theo dõi dòng tiền, ngân sách và báo cáo (${i}).`,programmingDirection:["Thiết kế TransactionEntity (Khoản thu/chi, Danh mục, Ví/Tài khoản, Số tiền, Ngày giao dịch, Ghi chú).","Tạo màn hình Tổng quan số dư, biểu đồ thu/chi theo danh mục và bộ lọc theo tháng/tuần.","Hỗ trợ nhập nhanh giao dịch trong 3 giây, cảnh báo vượt ngân sách và xuất bảng kê CSV."],modules:[{name:"Ledger & Budget Core",owner:"AGENT-BE-12 Linh Trần",detail:"Sổ cái thu chi, tính số dư và cảnh báo hạn mức"},{name:"Analytics & Charts",owner:"AGENT-UX-03 Quốc Anh",detail:"Biểu đồ cơ cấu chi tiêu & báo cáo tháng"},{name:"Local Vault & CSV",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Lưu cục bộ an toàn & xuất file CSV"}],screens:["Tổng quan Số dư & Thu/Chi","Sổ Giao dịch & Nhập nhanh","Ngân sách & Báo cáo"]};if(t==="booking_schedule")return{problemSummary:`Xây dựng hệ thống Đặt lịch & Quản lý Lịch hẹn "${e}" (${i}) trực quan, tránh trùng giờ.`,programmingDirection:["Xây dựng BookingSlot (Khách hàng/Tiêu đề, Khung giờ bắt đầu–kết thúc, Trạng thái: Chờ / Xác nhận / Hoàn tất).","Kiểm tra xung đột khung giờ tự động khi tạo hoặc dời lịch hẹn.","Hiển thị lịch theo ngày/tuần, tìm kiếm nhanh và nhắc lịch sắp tới."],modules:[{name:"Schedule Conflict Engine",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Kiểm tra trùng lịch & quản lý khung giờ"},{name:"Calendar & Slot UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Lịch ngày/tuần & đặt lịch 1 chạm"},{name:"Customer & Reminder",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu hồ sơ khách & trạng thái lịch hẹn"}],screens:["Lịch hẹn Hôm nay & Tuần","Đặt lịch mới & Kiểm tra trống","Danh sách Khách & Trạng thái"]};if(t==="device_bridge")return{problemSummary:`Xây dựng công cụ kết nối & điều khiển thiết bị "${e}" giữa Android và Windows PC (${i}).`,programmingDirection:["Tách lớp DeviceTransport (ADB / WebSocket / LAN HTTP) để phát hiện thiết bị và truyền lệnh độ trễ thấp.","Xây dựng bảng điều khiển 2 chiều: gửi phím/chuột/lệnh nhanh, đồng bộ clipboard và truyền file.","Hiển thị trạng thái kết nối thời gian thực, nhật ký lệnh và cơ chế tự kết nối lại khi rớt mạng."],modules:[{name:"Device Bridge Transport",owner:"AGENT-WIN-11 Bảo Long",detail:"Kết nối ADB/LAN, gửi lệnh & truyền file"},{name:"Remote Control Panel",owner:"AGENT-UX-03 Quốc Anh",detail:"Bàn phím điều khiển, phím tắt & clipboard"},{name:"Android Companion",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Dịch vụ nhận lệnh & phản hồi trạng thái trên Android"}],screens:["Kết nối Thiết bị & Trạng thái","Bảng Điều khiển & Phím tắt","Truyền File & Nhật ký Lệnh"]};if(t==="ai_assistant")return{problemSummary:`Xây dựng Trợ lý AI & Tự động hóa "${e}" (${i}) bám sát yêu cầu: ${n||e}.`,programmingDirection:["Thiết kế Prompt/Intent Router tách biệt giữa hội thoại tự nhiên và thực thi tác vụ có cấu trúc.","Hỗ trợ ngữ cảnh đa lượt, phản hồi nhanh (streaming/voice) và lưu lịch sử phiên làm việc.","Cung cấp cấu hình API Key / mô hình AI, nhật ký thực thi và nút chạy lại tác vụ 1 chạm."],modules:[{name:"AI Orchestrator",owner:"AGENT-ARC-04 Huy Hoàng",detail:"Điều phối prompt, ngữ cảnh và gọi công cụ"},{name:"Assistant Chat & Voice UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Khung chat/giọng nói & thẻ kết quả trực quan"},{name:"Session History Store",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu hội thoại, cấu hình model & log tác vụ"}],screens:["Trợ lý Hội thoại & Tác vụ","Quy trình Tự động hóa","Cấu hình Model & API"]};if(t==="web_landing")return{problemSummary:`Xây dựng Website / Giao diện trực tuyến "${e}" (${i}) theo đúng nội dung: ${n||e}.`,programmingDirection:["Tổ chức bố cục rõ ràng: Hero đúng chủ đề, khu vực tính năng/sản phẩm cốt lõi, bảng giá/thông tin và CTA.","Thiết kế responsive chuẩn Desktop & Mobile, hỗ trợ chuyển chủ đề (Sáng/Tối/Kính lỏng) mượt mà.","Tối ưu tốc độ tải, điều hướng mượt và form liên hệ/tương tác hoạt động ngay."],modules:[{name:"Visual Layout & Theme",owner:"AGENT-UX-03 Quốc Anh",detail:"Bố cục Hero, thẻ nội dung & hiệu ứng hiện đại"},{name:"Interactive Sections",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Bộ lọc, tab, form tương tác & đa thiết bị"},{name:"SEO & Export Bundle",owner:"AGENT-BE-12 Linh Trần",detail:"Tối ưu metadata & đóng gói HTML/CSS/JS sạch"}],screens:["Trang chủ & Hero đúng chủ đề","Khu vực Tính năng / Sản phẩm","Liên hệ & Cấu hình Giao diện"]};if(t==="records_crm")return{problemSummary:`Xây dựng hệ thống Quản lý "${e}" (${i}) theo sát nghiệp vụ: ${n||e}.`,programmingDirection:[`Chuẩn hóa thực thể dữ liệu cho "${e}" (Mã, Tên/Tiêu đề, Phân nhóm, Trạng thái xử lý, Ghi chú, Ngày cập nhật).`,"Xây dựng bảng/danh sách quản lý kèm tìm kiếm tức thì, lọc theo trạng thái và thao tác Thêm/Sửa/Xóa 1 chạm.","Tích hợp thẻ thống kê tổng quan theo trạng thái, lưu cục bộ an toàn và xuất báo cáo CSV."],modules:[{name:"Records CRUD & Filter",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu trữ hồ sơ, tìm kiếm & lọc theo trạng thái"},{name:"Management Dashboard UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Bảng quản lý, thẻ KPI & form nhập liệu nhanh"},{name:"Export & Packaging",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Xuất CSV & đóng gói đa nền tảng"}],screens:[`Danh sách & Quản lý ${e}`,"Thêm / Cập nhật Hồ sơ","Thống kê & Xuất CSV"]};const r=Ht(e,n),c=r.length>=2?r.slice(0,4).map((l,s)=>`${s+1}. ${l.slice(0,48)}`):[`Không gian chính: ${e}`,"Quản lý Dữ liệu & Tác vụ","Cấu hình & Báo cáo"],a=r.length>0?[`Xây dựng đúng trọng tâm "${e}" với ${r.length} đầu mục từ mô tả: ${r.join(" • ")}.`,"Tổ chức mô hình dữ liệu và luồng thao tác bám sát từng chức năng người dùng nêu, tránh thêm màn hình thừa.","Hỗ trợ tìm kiếm, lưu cục bộ offline-first và đồng bộ giao diện Desktop + Mobile."]:[`Chuẩn hóa mô hình dữ liệu & nghiệp vụ cốt lõi cho "${e}".`,"Xây dựng giao diện trực quan gồm thao tác chính, tìm kiếm tức thì, thêm/sửa/xóa và xuất dữ liệu.","Đảm bảo lưu trữ cục bộ an toàn và chạy mượt trên các nền tảng đã chọn."];return{problemSummary:`Phân tích & xây dựng "${e}" (${i}) bám sát yêu cầu: ${n||e}.`,programmingDirection:a,modules:[{name:"Core Domain & Storage",owner:"AGENT-BE-12 Linh Trần",detail:`Xử lý nghiệp vụ "${e}" & lưu dữ liệu cục bộ`},{name:"Interactive UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Giao diện chính, bộ lọc và thẻ trạng thái trực quan"},{name:"Platform Builders",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Đóng gói bản chạy Windows/Android/Web chuẩn phát hành"}],screens:c}}function _e(t,e){const n=[];return t.includes("android")&&n.push({platform:"android",stack:"Kotlin + Android SDK 35 + SharedPreferences/JSON",strategy:e==="calculator_dialer"?"Activity 2 tab (Máy tính + Quay số), dùng Intent.ACTION_DIAL gọi điện an toàn & lưu lịch sử cục bộ.":"Native Android Activity tốc độ cao, giao diện tối ưu cảm ứng và lưu trữ dữ liệu cục bộ."}),t.includes("windows")&&n.push({platform:"windows",stack:"C# .NET 10 WinForms Single-File (.EXE)",strategy:e==="calculator_dialer"?"WinForms TabControl (Máy tính bấm số + Bộ quay số & Danh bạ gọi nhanh) đóng gói 1 file .EXE.":"WinForms giao diện tối/sáng hiện đại, DataGridView/Controls thao tác nhanh và lưu JSON tại AppData."}),t.includes("web")&&n.push({platform:"web",stack:"HTML5 + CSS3 + ES Modules (Zero-Dependency)",strategy:"Ứng dụng Web phản hồi tức thì, chạy trực tiếp tại /preview/<slug>/ và lưu trạng thái trên LocalStorage."}),t.includes("ios")&&n.push({platform:"ios",stack:"SwiftUI Starter",strategy:"Khởi tạo cấu trúc SwiftUI WindowGroup đồng bộ tên gói và luồng màn hình chính."}),n}function N(t,e){return e.some(n=>t.includes(` ${n} `))}const De="AGENT-UX-03 Quốc Anh (UX/UI)";function jt(t,e,n){const o=String(t||"").trim(),i=wt(o),r=i.replace(/ toi uu /g," "),c=(e==null?void 0:e.uiSpec)||{},a={theme:c.theme||"dark",accentColor:c.accentColor||"#38bdf8",layoutMode:c.layoutMode||"standard",glassStyle:c.glassStyle||"none",hideHeader:!!c.hideHeader,hideTitle:!!c.hideTitle,hideSubtitle:!!c.hideSubtitle,customTitle:c.customTitle||"",customSubtitle:c.customSubtitle||"",radius:c.radius||"soft",keySize:Number(c.keySize)||18,appIcon:c.appIcon||"",screens:[...c.screens||[]],extraFeatures:[...c.extraFeatures||[]],extraControls:[...c.extraControls||[]]},l=[],s=new Set,d=g=>{l.push(g),s.add(De)};N(i,["tat kinh long","bo kinh long","giao dien phang","flat"])?(a.glassStyle="none",d("Tắt hiệu ứng Kính Lỏng, chuyển về giao diện phẳng tiêu chuẩn")):N(i,["kinh long","liquid glass","glassmorphism","hieu ung kinh","trong suot","frosted"])&&(a.glassStyle="liquid",a.radius==="square"&&(a.radius="soft"),d("Áp dụng phong cách Kính Lỏng (Liquid Glass: nền mờ đa tầng, viền sáng specular & độ tương phản cao)")),N(r,["sang","trang","light","white","nen sang","che do sang","giao dien sang"])?(a.theme="light",d("Chuyển giao diện sang chế độ Nền Sáng (Light Mode) độ tương phản cao")):N(r,["toi","dem","dark","black","nen toi","che do toi","ban dem","giao dien toi"])&&(a.theme="dark",d("Chuyển giao diện sang chế độ Nền Tối (Dark Mode)")),N(i,["xanh la","xanh luc","mau luc","green","emerald","xanh ngoc"])?(a.accentColor="#10b981",d("Đổi màu chủ đạo sang Xanh Ngọc / Emerald (#10b981)")):N(i,["mau do","nut do","do tuoi","red","mau do tuoi"])?(a.accentColor="#ef4444",d("Đổi màu chủ đạo sang Đỏ Nổi Bật (#ef4444)")):N(i,["hong","mau hong","pink","rose"])?(a.accentColor="#ec4899",d("Đổi màu chủ đạo sang Hồng (#ec4899)")):N(i,["vang","mau cam","gold","amber","orange","cam sang"])?(a.accentColor="#f59e0b",d("Đổi màu chủ đạo sang Vàng Cam (#f59e0b)")):N(i,["mau tim","tim than","purple","violet","indigo"])?(a.accentColor="#8b5cf6",d("Đổi màu chủ đạo sang Tím Công Nghệ (#8b5cf6)")):N(i,["xanh duong","xanh bien","xanh da troi","blue","cyan"])&&(a.accentColor="#38bdf8",d("Đổi màu chủ đạo sang Xanh Cyan (#38bdf8)"));const u=o.match(/#([0-9a-fA-F]{6})\b/);u&&(a.accentColor=`#${u[1].toLowerCase()}`,d(`Đặt màu nhấn theo mã màu ${a.accentColor}`)),N(i,["bo tron","bo goc tron","goc tron","tron hon","rounded","mem mai"])?(a.radius="round",d("Bo tròn góc nút, thẻ và ô nhập (phong cách mềm mại)")):N(i,["bo vua","bo mac dinh","goc mac dinh","bo mem vua"])?(a.radius="soft",d("Đặt bo góc mặc định (vừa phải)")):N(i,["goc vuong","vuong","sac canh","square","bo goc nho"])&&(a.radius="square",d("Chuyển sang góc vuông / bo nhỏ (phong cách sắc nét)"));const m=o.match(/(\d{2})\s*(px|pt)/i);if(m?(a.keySize=Math.max(14,Math.min(26,Number(m[1]))),d(`Đặt cỡ chữ phím ${a.keySize}px`)):N(i,["chu to","phim to","chu lon","phim lon","to hon","lon hon"])?(a.keySize=Math.min(26,a.keySize+2),d(`Tăng cỡ chữ phím lên ${a.keySize}px`)):N(i,["chu nho","phim nho","nho hon"])&&(a.keySize=Math.max(14,a.keySize-2),d(`Giảm cỡ chữ phím xuống ${a.keySize}px`)),N(i,["gon","gon gang","compact","toi gian","nho gon"])?(a.layoutMode="compact",d("Thu gọn khoảng cách & bố cục màn hình theo hướng tối giản")):N(i,["rong","rong rai","wide","nhieu cot","dashboard"])&&(a.layoutMode="expanded",d("Mở rộng bố cục đa cột & tăng diện tích hiển thị thông tin")),N(i,["goi nhanh","danh ba","contact","sos","hotline","speed dial"])){const g="Danh bạ Gọi nhanh 1 chạm (VIP / Khẩn cấp)";a.extraFeatures.includes(g)||a.extraFeatures.push(g),a.extraControls.some(p=>p.id==="quick-call-bar")||a.extraControls.push({id:"quick-call-bar",label:"📞 Gọi nhanh Hotline / VIP",action:"quick_call"}),l.push("Bổ sung thanh Gọi nhanh 1 chạm & danh bạ khẩn cấp"),s.add("AGENT-ARC-04 Huy Hoàng (Kiến trúc)")}if(N(i,["lich su","history","thong ke","bao cao","report","xuat","export","tim kiem","search"])){const g="Thanh Tìm kiếm, Thống kê & Xuất dữ liệu nhanh";a.extraFeatures.includes(g)||a.extraFeatures.push(g),a.extraControls.some(p=>p.id==="quick-export-bar")||a.extraControls.push({id:"quick-export-bar",label:"📊 Thống kê & Xuất Log nhanh",action:"export_log"}),l.push("Bổ sung cụm Tìm kiếm, Thống kê & Xuất báo cáo nhanh"),s.add("AGENT-BE-12 Linh Trần (Backend/Core)")}if(N(i,["hien tieu de","hien header","hien dong chu","bat tieu de"]))a.hideHeader=!1,a.hideTitle=!1,a.hideSubtitle=!1,d("Hiển thị lại phần tiêu đề đầu trang");else if(N(i,["bo","an","xoa","hide","remove"])&&N(i,["dong chu","tieu de","header","thiet ke","quoc anh","phu de","ten app","chip","nut thua"])){const g=N(i,["thiet ke","quoc anh","phu de","android","windows","dong duoi"]),p=N(i,["tieu de","ten app","header","smartcalc"])||!g;N(i,["header","ca hai","tat ca"])||g&&p?(a.hideHeader=!0,d("Đã ẩn dòng chữ tiêu đề & thiết kế ở đầu ứng dụng")):g?(a.hideSubtitle=!0,d("Đã ẩn dòng phụ đề Thiết kế / Nền tảng")):p&&(a.hideTitle=!0,d("Đã ẩn tiêu đề tên ứng dụng")),a.extraControls=a.extraControls.filter(v=>v.action!=="custom_note"),a.extraFeatures=[]}if(o&&l.length===0){const g=o.length>160?`${o.slice(0,157)}…`:o;l.push(`Đã ghi nhận chỉ thị (${g}) — không tự chèn chữ thừa lên giao diện.`),s.add("AGENT-ARC-04 Huy Hoàng (Kiến trúc)")}return n.includes("android")&&s.add("AGENT-AND-10 Phúc Thịnh (Android)"),n.includes("windows")&&s.add("AGENT-WIN-11 Bảo Long (Windows)"),{uiSpec:a,changesApplied:l,revisedByAgents:Array.from(s)}}function Vt(t,e,n=["android","windows"]){return jt(t,e,n)}async function Ee({name:t,description:e="",platforms:n=["windows","android"],warrantyMonths:o=24,revisionNote:i="",previousBlueprint:r=null,geminiApiKey:c="",providerConfig:a=null}={}){var L,R,V,at,it,ct,ht,bt,_t,Dt,Et,Bt,Nt,It;const l=String(t||"MRT Smart App").trim(),s=String(e||l).trim(),d=Array.isArray(n)&&n.length>0?n:["windows","android"],u=Rt(l,s),m=Pe(u.domain,l,s,d),g=new Date().toISOString();let p=null,v=null;const w=String((a==null?void 0:a.provider)||"gemini").toLowerCase(),y=String((a==null?void 0:a.model)||"").trim(),b=String((a==null?void 0:a.apiKey)||c||Ot.GEMINI_API_KEY||"").trim();if(b)try{const S=new AbortController,W=setTimeout(()=>S.abort(),9e3),K=["Bạn là AI Kiến trúc sư phần mềm của MRT SOFT HUB. Hãy phân tích yêu cầu và đưa hướng lập trình tiếng Việt ngắn gọn, cụ thể.",`Tên phần mềm: ${l}`,`Domain nhận diện: ${u.domainLabel}`,`Nền tảng: ${d.join(", ")}`,`Mô tả: ${s}`,i?`Yêu cầu chỉnh sửa từ người dùng: ${i}`:"","Trả về JSON nghiêm ngặt:",'{"problemSummary":"...","programmingDirection":["bước 1","bước 2","bước 3","bước 4"],"screens":["màn hình 1","màn hình 2"]}'].filter(Boolean).join(`
-`);if(w==="openai"||w==="openrouter"||w==="deepseek"){const G=w==="openai"?"https://api.openai.com/v1":w==="deepseek"?"https://api.deepseek.com/v1":"https://openrouter.ai/api/v1",J=String((a==null?void 0:a.baseUrl)||G).replace(/\/+$/,""),X=await fetch(`${J}/chat/completions`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${b}`},signal:S.signal,body:JSON.stringify({model:y||(w==="openai"?"gpt-5-mini":"deepseek-v4.1-flash"),messages:[{role:"user",content:K}],temperature:.25})});if(clearTimeout(W),X.ok){const z=await X.json(),rt=(((V=(R=(L=z==null?void 0:z.choices)==null?void 0:L[0])==null?void 0:R.message)==null?void 0:V.content)||"").match(/\{[\s\S]*\}/);rt&&(p=JSON.parse(rt[0]))}}else if(w==="anthropic"){const G=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json","x-api-key":b,"anthropic-version":"2023-06-01"},signal:S.signal,body:JSON.stringify({model:y||"claude-sonnet-4-5-20250929",max_tokens:1024,messages:[{role:"user",content:K}]})});if(clearTimeout(W),G.ok){const J=await G.json(),z=((J==null?void 0:J.content)||[]).map(ot=>ot.text||"").join("").match(/\{[\s\S]*\}/);z&&(p=JSON.parse(z[0]))}}else{const G=y||"gemini-2.5-flash",J=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(G)}:generateContent?key=${encodeURIComponent(b)}`,{method:"POST",headers:{"Content-Type":"application/json"},signal:S.signal,body:JSON.stringify({contents:[{parts:[{text:K}]}],generationConfig:{responseMimeType:"application/json",temperature:.25}})});if(clearTimeout(W),J.ok){const X=await J.json(),z=((bt=(ht=(ct=(it=(at=X==null?void 0:X.candidates)==null?void 0:at[0])==null?void 0:it.content)==null?void 0:ct.parts)==null?void 0:ht[0])==null?void 0:bt.text)||"";p=JSON.parse(z)}else if(J.status===429){const X=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"].filter(ot=>ot!==G);let z="offline-blueprint";for(const ot of X){const rt=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ot)}:generateContent?key=${encodeURIComponent(b)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:K}]}],generationConfig:{responseMimeType:"application/json",temperature:.25}})}).catch(()=>null);if(rt!=null&&rt.ok){const Tt=await rt.json().catch(()=>({})),Yt=((Nt=(Bt=(Et=(Dt=(_t=Tt==null?void 0:Tt.candidates)==null?void 0:_t[0])==null?void 0:Dt.content)==null?void 0:Et.parts)==null?void 0:Bt[0])==null?void 0:Nt.text)||"";try{p=JSON.parse(Yt),z=ot;break}catch{}}}v={switchedFrom:G,switchedTo:z,reason:"Hết hạn mức (429)"}}}}catch{p=null}const C=Gt(l,s),x=C.flags;let k=Array.isArray(p==null?void 0:p.screens)&&p.screens.length>0?p.screens.map(S=>String(S||"").trim()).filter(Boolean).slice(0,6):[...m.screens],_=Array.isArray(p==null?void 0:p.programmingDirection)&&p.programmingDirection.length>0?p.programmingDirection.map(S=>String(S||"").trim()).filter(Boolean).slice(0,6):[...m.programmingDirection];const B=[];u.domain==="calculator_dialer"&&(k=[],x.calculator&&k.push("Máy tính cơ bản (+ − × ÷ %)"),x.dialer&&k.push("Bàn phím quay số & Gọi điện"),x.contacts&&k.push("Danh bạ (xem & gọi 1 chạm)"),x.customizable&&k.push("Tùy chỉnh giao diện (chủ đề, màu nhấn, cỡ chữ)"),(x.history||k.length<3)&&k.push("Lịch sử phép tính & cuộc gọi")),x.contacts&&(_.push("Danh bạ: lưu danh sách liên hệ (tên, số) cục bộ JSON/SharedPreferences; chạm vào liên hệ để điền số và gọi 1 chạm; Android dùng Intent ACTION_DIAL (không bắt buộc quyền READ_CONTACTS)."),B.push({name:"Contacts Book",owner:"AGENT-BE-12 Linh Trần",detail:"Danh bạ liên hệ, tìm theo tên/số, gọi 1 chạm"}),u.domain!=="calculator_dialer"&&!k.some(S=>/danh ba/i.test(tt(S)))&&k.push("Danh bạ")),x.customizable&&(_.push("Giao diện tùy chỉnh: module ThemeSettings (Tối/Sáng, màu nhấn, cỡ chữ) lưu SharedPreferences/JSON và áp dụng ngay khi bấm, không cần khởi động lại."),B.push({name:"Theme & Customization",owner:"AGENT-UX-03 Quốc Anh",detail:"Chủ đề Tối/Sáng, màu nhấn, cỡ chữ, lưu cấu hình"}),u.domain!=="calculator_dialer"&&!k.some(S=>/tuy chinh/i.test(tt(S)))&&k.push("Tùy chỉnh giao diện")),_.unshift(`Yêu cầu gốc cần bám sát: "${s.slice(0,160)}" — nhận diện: ${u.domainLabel}.`),_=_.slice(0,9);const T=C.matched.map(S=>{const W=k.find(K=>{const G=tt(K);return S.id==="contacts"&&/danh ba/.test(G)||S.id==="customizable"&&/tuy chinh/.test(G)||S.id==="dialer"&&/quay so/.test(G)||S.id==="calculator"&&/may tinh/.test(G)||S.id==="history"&&/lich su/.test(G)});return{id:S.id,label:S.label,screen:W||k[0]||"Tích hợp trong màn hình chính"}});T.length===0&&Ht(l,s).forEach((W,K)=>{T.push({id:`clause-${K+1}`,label:W,screen:k[K%Math.max(1,k.length)]||"Màn hình chính"})});let D=r!=null&&r.uiSpec?{...r.uiSpec,screens:(It=r.uiSpec.screens)!=null&&It.length?r.uiSpec.screens:k}:{theme:"dark",accentColor:"#38bdf8",layoutMode:"standard",screens:k,extraFeatures:[],extraControls:[]};if(!r&&!i&&s){const S=tt(s);/(giao dien sang|nen trang|light mode|mau sang)/.test(S)&&(D.theme="light"),/(xanh la|emerald|xanh ngoc)/.test(S)?D.accentColor="#10b981":/(vang|gold|amber)/.test(S)&&(D.accentColor="#f59e0b")}const A=Number(r==null?void 0:r.revisionNumber)||0,H=i?A+1:Math.max(1,A||1);let U="Khởi tạo phân tích & hướng lập trình ban đầu",O=["AGENT-ARC-04 Huy Hoàng (Solution Architect)","AGENT-BA-02 Minh Thư (Business Analyst)","AGENT-UX-03 Quốc Anh (UX/UI)"];const Y=[..._];if(i){const S=jt(i,{uiSpec:D},d);D=S.uiSpec,U=S.changesApplied.join(" • "),O=S.revisedByAgents;for(const W of S.changesApplied)Y.includes(W)||Y.push(`[Chỉnh sửa #${H}] ${W}`)}else if(!r&&s){const S=tt(s);/(giao dien sang|nen trang|light mode|nen sang)/.test(S)&&(D.theme="light"),/(xanh la|emerald)/.test(S)?D.accentColor="#10b981":/(vang|gold|amber)/.test(S)&&(D.accentColor="#f59e0b")}else if(!r&&s){const S=tt(s);/(giao dien sang|nen trang|light mode|mau sang)/.test(S)&&(D.theme="light"),/(xanh la|emerald|xanh ngoc)/.test(S)?D.accentColor="#10b981":/(vang|gold|amber)/.test(S)?D.accentColor="#f59e0b":/(do|red)/.test(S)&&(D.accentColor="#ef4444")}const st=[...Array.isArray(r==null?void 0:r.revisionHistory)?r.revisionHistory:[],{revision:H,at:g,note:i||"Phân tích yêu cầu gốc",summary:U,agents:O}],Z=typeof(p==null?void 0:p.problemSummary)=="string"&&p.problemSummary.trim()||m.problemSummary;return{analyzedAt:g,aiQuotaEvent:v,analysisSource:p?"ai":"rule-based",analysisProvider:p?w:"",analysisModel:p?y||(w==="gemini"?"gemini-2.5-flash":w==="anthropic"?"claude-sonnet-4-5-20250929":w==="openai"?"gpt-5-mini":"deepseek-v4.1-flash"):"",analystAgent:{code:"AGENT-BA-02",name:"Minh Thư",role:"Business Analyst & AI Phân Tích"},architectAgent:{code:"AGENT-ARC-04",name:"Huy Hoàng",role:"Solution Architect AI"},uxAgent:{code:"AGENT-UX-03",name:"Quốc Anh",role:"UX/UI Designer AI"},collaborators:["AGENT-ARC-04 Huy Hoàng (Solution Architect)","AGENT-UX-03 Quốc Anh (UX/UI Prototype)","AGENT-TL-05 Tuấn Kiệt (Tech Lead)"],domain:u.domain,domainLabel:u.domainLabel,problemSummary:Z,summary:Z,theme:D.theme,accentColor:D.accentColor,uiScreens:D.screens,programmingDirection:Y,platformPlans:_e(d,u.domain),modules:[...m.modules,...B],requirementFlags:x,requirementTrace:T,uiSpec:D,warrantyMonths:Number(o)||24,handoffPlan:[{step:1,from:"Leader MRT",to:"AGENT-BA-02 Minh Thư & Huy Hoàng",action:"Phân tích yêu cầu & chốt hướng code"},{step:2,from:"AGENT-UX-03 Quốc Anh",to:"Đội Xây dựng",action:"Bàn giao giao diện mẫu & khung mã nguồn"},{step:3,from:"Đội Xây dựng",to:"AGENT-QA-13 Khang Đỗ & Sếp",action:"Biên dịch & hiển thị giao diện kiểm thử"},{step:4,from:"Leader MRT",to:"Phòng Code & Antigravity IDE",action:"Tổng hợp giao diện + code sau nghiệm thu"}],revisionNumber:H,revision:H,revisionSummary:U,revisedByAgents:O,revisionHistory:st}}async function ut(t={}){return Ee({...t,previousBlueprint:t.previousBlueprint||t.previousPlan||null})}function gt(t){return`using System;
+`}var Ct={};const re=[{id:"gps_mock",label:"GPS Mock & Location Utility",keywords:["gps","mock location","gia lap vi tri","gia lap gps","toa do gps","latitude","longitude","fake gps","geofence","gpx"]},{id:"pos_sales",label:"POS & Retail Sales",keywords:["pos","ban hang","hoa don","thu ngan","tinh tien","retail","kho hang","ton kho","cafe","quan an","nha hang","sieu thi"]},{id:"finance_expense",label:"Tài chính & Quản lý Thu Chi",keywords:["thu chi","chi tieu","tai chinh","ngan sach","cong no","ke toan","so quy","expense","budget","finance","wallet","dong tien"]},{id:"booking_schedule",label:"Đặt lịch & Quản lý Lịch hẹn",keywords:["dat lich","lich hen","booking","appointment","thoi khoa bieu","lich lam viec","phong kham","spa","san bong","lich trinh"]},{id:"device_bridge",label:"Kết nối & Điều khiển Thiết bị (PC ↔ Mobile)",keywords:["android pc","pc android","dieu khien windows","dieu khien may tinh","ket noi dien thoai","truyen file","adb","remote desktop","mirror","screen share","ban phim ao","chuot ao"]},{id:"ai_assistant",label:"Trợ lý AI & Tự động hóa",keywords:["tro ly ai","tro ly ao","ai agent","chatbot","giong noi","voice assistant","tu dong hoa","automation","ocr","gemini","llm"]},{id:"web_landing",label:"Website & Giao diện Trực tuyến",keywords:["website","landing page","trang web","portfolio","kinh long","liquid glass","glassmorphism","gioi thieu san pham","blog","web app"]},{id:"notes_tasks",label:"Notes, Tasks & Checklist",keywords:["ghi chu","note","todo","checklist","nhac viec","cong viec","task","kanban","nhat ky","diary","reminder"]},{id:"calculator_dialer",label:"Máy tính & Gọi điện (Calculator & Dialer)",keywords:["calculator","phep tinh","may tinh bo tui","may tinh cam tay","goi dien","cuoc goi","dialer","quay so","nghe goi","phone call","bam so","danh ba"]},{id:"records_crm",label:"Quản lý Hồ sơ & Vận hành (CRM/Operations)",keywords:["quan ly","nhan khau","nhan su","khach hang","ho so","cu dan","sinh vien","hoc sinh","benh nhan","phong tro","crm","erp","hr","member","resident","patient"]}];function Q(t){return String(t||"").replace(/[đĐ]/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}function ct(t){return` ${Q(t).replace(/[^a-z0-9]+/g," ").trim()} `}function ft(t,e){return e.length<=4?t.includes(` ${e} `):t.includes(e)}function kt(t="",e=""){const n=ct(t),i=ct(e);let a=null;for(const s of re){let c=0;for(const r of s.keywords)ft(n,r)&&(c+=3),ft(i,r)&&(c+=2);c>0&&(!a||c>a.score)&&(a={def:s,score:c})}return a?{domain:a.def.id,domainLabel:a.def.label}:{domain:"smart_workspace",domainLabel:"Smart Business Workspace"}}const oe=[{id:"contacts",label:"Danh bạ / xem liên hệ",re:/danh ba|contact|lien he|so dien thoai da luu/},{id:"customizable",label:"Giao diện tùy chỉnh (màu / chủ đề)",re:/tuy chinh|tuy bien|customi[sz]|theme|doi mau|doi giao dien|ca nhan hoa/},{id:"dialer",label:"Bàn phím quay số / gọi điện",re:/quay so|ban phim|goi dien|cuoc goi|dialer|keypad/},{id:"calculator",label:"Máy tính cơ bản (+ − × ÷)",re:/may tinh|calculator|phep tinh|tinh toan/},{id:"history",label:"Lịch sử / nhật ký",re:/lich su|nhat ky|history|log/},{id:"export",label:"Xuất dữ liệu / báo cáo",re:/xuat|export|bao cao|report|csv/},{id:"search",label:"Tìm kiếm nhanh",re:/tim kiem|search|loc nhanh/},{id:"offline",label:"Lưu cục bộ / offline",re:/offline|luu cuc bo|khong can mang/}],se=/(?:^| )(?:khong|dung|bo|loai tru)(?: (?:can|co|lam|dung|bao gom|ho tro|muon|them|chuc nang|tinh nang|man hinh)){0,3} ?$/;function le(t,e){return se.test(t.slice(Math.max(0,e-40),e))}function ce(t,e){const n=new RegExp(t.re.source,"g");let i;for(;i=n.exec(e);){if(!le(e,i.index))return!0;i[0].length===0&&(n.lastIndex+=1)}return!1}function Tt(t="",e=""){const n=ct(`${t} ${e}`),i={},a=[];for(const s of oe){const c=ce(s,n);i[s.id]=c,c&&a.push({id:s.id,label:s.label})}return{flags:i,matched:a}}function St(t="",e=""){const n=String(e||t||"").trim();if(!n)return[];const i=n.split(/[\n.;•+|]+|\s*[-–—]\s+|,\s+|\s+(?:và|gồm|bao gồm|kèm|hỗ trợ|với)\s+/i).map(c=>c.trim()).filter(c=>c.length>=4&&c.length<=120),a=new Set,s=[];for(const c of i){const r=Q(c);if(!(!r||a.has(r))&&(a.add(r),s.push(c),s.length>=6))break}return s}function N(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")}function K(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\$/g,"\\$").replace(/\r?\n/g," ")}function Y(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function de(t){const e=String(t||"").split(/[;.\n,]+/).map(n=>n.trim()).filter(n=>n.length>=4);return e.length>0?e.slice(0,8):["Quản lý dữ liệu cục bộ an toàn","Xử lý nghiệp vụ theo thời gian thực","Xuất báo cáo & bảo hành SLA"]}async function ue({name:t,description:e,domain:n,geminiApiKey:i=""}){const a=String(i||Ct.GEMINI_API_KEY||"").trim();if(!a)return null;try{const s=new AbortController,c=setTimeout(()=>s.abort(),7e3),r=[`App Name: ${t}`,`Domain: ${n}`,`Requirements: ${e||t}`,"Return strict JSON with keys:",'{"tagline":"short 1-line summary","guideSteps":["step 1","step 2","step 3","step 4"],"presetItems":["item 1","item 2","item 3","item 4"]}'].join(`
+`),l=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(a)}`,{method:"POST",headers:{"Content-Type":"application/json"},signal:s.signal,body:JSON.stringify({contents:[{parts:[{text:r}]}],generationConfig:{responseMimeType:"application/json",temperature:.3}})});if(clearTimeout(c),!l.ok)return null;const d=(await l.json())?.candidates?.[0]?.content?.parts?.[0]?.text||"",u=JSON.parse(d);return{tagline:typeof u.tagline=="string"?u.tagline.slice(0,120):"",guideSteps:Array.isArray(u.guideSteps)?u.guideSteps.map(m=>String(m||"").trim()).filter(Boolean).slice(0,6):[],presetItems:Array.isArray(u.presetItems)?u.presetItems.map(m=>String(m||"").trim()).filter(Boolean).slice(0,6):[]}}catch{return null}}function dt({name:t,slug:e,safeId:n,pkgSlug:i,description:a="",platforms:s=["windows","android"],warrantyMonths:c=24,aiSpec:r=null,blueprint:l=null}){const o=String(t||"MRT Smart App").trim(),d=String(a||o).trim(),u=kt(o,d),m=l?.domain||u.domain,g=l?.domainLabel||u.domainLabel,p=de(d),x=Array.isArray(l?.uiSpec?.screens)?l.uiSpec.screens:[],w=Array.isArray(l?.requirementTrace)?l.requirementTrace.map(k=>k?.label).filter(Boolean):[],v=m==="gps_mock"?['Bước 1: Mở Cài đặt Điện thoại -> Giới thiệu điện thoại -> Chạm 7 lần vào "Số bản dựng" để bật Tùy chọn nhà phát triển.',"Bước 2: Vào Tùy chọn nhà phát triển -> Ứng dụng vị trí mô phỏng (Mock Location App) -> Chọn ứng dụng này.","Bước 3: Cấp quyền Vị trí chính xác (ACCESS_FINE_LOCATION) và bật GPS trên thiết bị.","Bước 4: Chọn thành phố mẫu hoặc nhập Lat/Lng rồi nhấn Bắt đầu Giả lập GPS; trên Windows dùng ADB để điều khiển thiết bị qua USB."]:m==="calculator_dialer"?["Bước 1: Sử dụng bàn phím số 0-9 và các phép tính (+, -, ×, ÷, %) để tính toán nhanh với lịch sử tự động lưu.","Bước 2: Chuyển sang tab Gọi điện (Dialer) hoặc bấm nút Gọi nhanh để quay số trực tiếp trên Android (Intent ACTION_DIAL) / Windows.","Bước 3: Lưu danh bạ thường dùng để gọi 1 chạm và đồng bộ nhật ký cuộc gọi cục bộ."]:l?.programmingDirection?.length?l.programmingDirection.slice(0,6):p,f=l?.uiSpec||{};return{name:o,slug:e,safeId:n,pkgSlug:i||e.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:d,platforms:Array.isArray(s)&&s.length>0?s:["windows"],warrantyMonths:Number(c)||24,domain:m,domainLabel:g,bullets:w.length?w:p,tagline:r?.tagline||l?.problemSummary||d.slice(0,110),guideSteps:r?.guideSteps?.length?r.guideSteps:v,presetItems:r?.presetItems?.length?r.presetItems:x.length?x:w.length?w:p,theme:f.theme==="light"?"light":"dark",accentColor:f.accentColor||"#38bdf8",layoutMode:f.layoutMode||"standard",glassStyle:f.glassStyle||"none",extraFeatures:Array.isArray(f.extraFeatures)?f.extraFeatures:[],extraControls:Array.isArray(f.extraControls)?f.extraControls:[],screens:Array.isArray(f.screens)?f.screens:[],revisionNumber:Number(l?.revisionNumber)||1,requirementFlags:l?.requirementFlags||Tt(o,d).flags,revisionSummary:l?.revisionSummary||"",programmingDirection:Array.isArray(l?.programmingDirection)?l.programmingDirection:[]}}function pe(t,e,n,i){const a=i.map(l=>l.toUpperCase()).join(" + ");if(t==="calculator_dialer")return{problemSummary:`Xây dựng ứng dụng "${e}" kết hợp Máy tính cá nhân chính xác và module Quay số / Thực hiện cuộc gọi (${a}).`,programmingDirection:["Tách Engine tính toán biểu thức (ArithmeticState + History Stack) độc lập khỏi lớp UI để dùng chung giữa Desktop & Mobile.","Thiết kế màn hình chính 2 phân khu / 2 tab rõ ràng: Máy tính bấm số lớn dễ thao tác & Bàn phím gọi điện (Dialer + Danh bạ gọi nhanh).","Trên Android: tích hợp Intent.ACTION_DIAL mở trình gọi hệ thống không cần xin quyền nguy hiểm, kèm lưu nhật ký cuộc gọi cục bộ bằng SharedPreferences/JSON.","Trên Windows: dựng WinForms Split UI gồm Bàn phím Máy tính + Bộ quay số & Nhật ký cuộc gọi + hỗ trợ tel: URI / ADB Dial.","Lưu trữ lịch sử phép tính và danh bạ gọi nhanh cục bộ (JSON / LocalStorage) để mở lại không mất dữ liệu."],modules:[{name:"CalculatorEngine",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Bộ xử lý phép tính, bộ nhớ lịch sử và kiểm tra chia cho 0"},{name:"Dialer & QuickCall",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Quay số, danh bạ gọi nhanh, đồng hồ đếm thời lượng cuộc gọi"},{name:"Adaptive UI Shell",owner:"AGENT-UX-03 Quốc Anh",detail:"Giao diện 2 tab Máy tính / Cuộc gọi tương thích cảm ứng & desktop"},{name:"Local Persistence",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu lịch sử phép tính, danh bạ & log cuộc gọi offline-first"}],screens:["Màn hình Máy tính (Calculator + History)","Màn hình Gọi điện (Dialer + Quick Contacts)","Nhật ký Cuộc gọi & Cài đặt"]};if(t==="gps_mock")return{problemSummary:`Xây dựng công cụ giả lập vị trí GPS & điều khiển tọa độ đa nền tảng (${a}) cho "${e}".`,programmingDirection:["Tách lớp MockLocationController quản lý tọa độ Lat/Lng, tốc độ di chuyển và lộ trình GPX.","Tích hợp bản đồ trực quan, danh sách thành phố mẫu và lưu tọa độ yêu thích cục bộ.","Android dùng LocationManager.setTestProviderLocation + quyền ACCESS_MOCK_LOCATION; Windows hỗ trợ xuất lệnh ADB điều khiển nhanh."],modules:[{name:"Coordinate & Map Core",owner:"AGENT-ARC-04 Huy Hoàng",detail:"Xử lý Lat/Lng, preset tọa độ và xuất GPX"},{name:"Mock Provider Service",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Cấu hình Test Provider & Developer Options trên Android"},{name:"ADB Desktop Bridge",owner:"AGENT-WIN-11 Bảo Long",detail:"Đồng bộ tọa độ từ Windows PC xuống thiết bị qua ADB"}],screens:["Bảng điều khiển Tọa độ & Bản đồ","Danh sách Tọa độ đã lưu","Hướng dẫn Developer Options & ADB"]};if(t==="pos_sales")return{problemSummary:`Xây dựng phần mềm bán hàng POS & quản lý kho cho "${e}" trên ${a}.`,programmingDirection:["Thiết kế mô hình Sản phẩm - Giỏ hàng - Hóa đơn - Tồn kho đồng bộ theo thời gian thực.","Hỗ trợ tìm nhanh sản phẩm, tính tổng tiền tự động, xuất hóa đơn/CSV và lưu dữ liệu offline-first.","Tối ưu thao tác thu ngân 1 chạm trên màn hình cảm ứng Android và bàn phím/chuột trên Windows."],modules:[{name:"POS Checkout & Cart",owner:"AGENT-WIN-11 Bảo Long",detail:"Chọn món, tính tiền, chiết khấu & thanh toán"},{name:"Inventory & Sync",owner:"AGENT-BE-12 Linh Trần",detail:"Trừ tồn kho tức thời và lưu sổ bán hàng"},{name:"Mobile POS UI",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Màn hình bán hàng gọn nhẹ trên Android"}],screens:["Quầy Thu ngân (POS)","Kho hàng & Doanh thu","Lịch sử Hóa đơn"]};if(t==="notes_tasks")return{problemSummary:`Xây dựng ứng dụng ghi chú, danh sách công việc & nhắc việc "${e}" (${a}).`,programmingDirection:["Xây dựng cấu trúc TaskItem (Tiêu đề, Nhóm, Ưu tiên, Trạng thái hoàn thành, Thời hạn).","Cung cấp bộ lọc nhanh (Tất cả / Đang làm / Hoàn tất), tìm kiếm tức thì và lưu cục bộ."],modules:[{name:"Task Store & Filter",owner:"AGENT-BE-12 Linh Trần",detail:"CRUD công việc, tìm kiếm và xuất CSV"},{name:"Checklist UX",owner:"AGENT-UX-03 Quốc Anh",detail:"Thao tác đánh dấu hoàn thành 1 chạm"}],screens:["Danh sách Công việc & Ghi chú","Thống kê Tiến độ"]};if(t==="finance_expense")return{problemSummary:`Xây dựng ứng dụng Tài chính & Thu chi "${e}" theo dõi dòng tiền, ngân sách và báo cáo (${a}).`,programmingDirection:["Thiết kế TransactionEntity (Khoản thu/chi, Danh mục, Ví/Tài khoản, Số tiền, Ngày giao dịch, Ghi chú).","Tạo màn hình Tổng quan số dư, biểu đồ thu/chi theo danh mục và bộ lọc theo tháng/tuần.","Hỗ trợ nhập nhanh giao dịch trong 3 giây, cảnh báo vượt ngân sách và xuất bảng kê CSV."],modules:[{name:"Ledger & Budget Core",owner:"AGENT-BE-12 Linh Trần",detail:"Sổ cái thu chi, tính số dư và cảnh báo hạn mức"},{name:"Analytics & Charts",owner:"AGENT-UX-03 Quốc Anh",detail:"Biểu đồ cơ cấu chi tiêu & báo cáo tháng"},{name:"Local Vault & CSV",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Lưu cục bộ an toàn & xuất file CSV"}],screens:["Tổng quan Số dư & Thu/Chi","Sổ Giao dịch & Nhập nhanh","Ngân sách & Báo cáo"]};if(t==="booking_schedule")return{problemSummary:`Xây dựng hệ thống Đặt lịch & Quản lý Lịch hẹn "${e}" (${a}) trực quan, tránh trùng giờ.`,programmingDirection:["Xây dựng BookingSlot (Khách hàng/Tiêu đề, Khung giờ bắt đầu–kết thúc, Trạng thái: Chờ / Xác nhận / Hoàn tất).","Kiểm tra xung đột khung giờ tự động khi tạo hoặc dời lịch hẹn.","Hiển thị lịch theo ngày/tuần, tìm kiếm nhanh và nhắc lịch sắp tới."],modules:[{name:"Schedule Conflict Engine",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Kiểm tra trùng lịch & quản lý khung giờ"},{name:"Calendar & Slot UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Lịch ngày/tuần & đặt lịch 1 chạm"},{name:"Customer & Reminder",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu hồ sơ khách & trạng thái lịch hẹn"}],screens:["Lịch hẹn Hôm nay & Tuần","Đặt lịch mới & Kiểm tra trống","Danh sách Khách & Trạng thái"]};if(t==="device_bridge")return{problemSummary:`Xây dựng công cụ kết nối & điều khiển thiết bị "${e}" giữa Android và Windows PC (${a}).`,programmingDirection:["Tách lớp DeviceTransport (ADB / WebSocket / LAN HTTP) để phát hiện thiết bị và truyền lệnh độ trễ thấp.","Xây dựng bảng điều khiển 2 chiều: gửi phím/chuột/lệnh nhanh, đồng bộ clipboard và truyền file.","Hiển thị trạng thái kết nối thời gian thực, nhật ký lệnh và cơ chế tự kết nối lại khi rớt mạng."],modules:[{name:"Device Bridge Transport",owner:"AGENT-WIN-11 Bảo Long",detail:"Kết nối ADB/LAN, gửi lệnh & truyền file"},{name:"Remote Control Panel",owner:"AGENT-UX-03 Quốc Anh",detail:"Bàn phím điều khiển, phím tắt & clipboard"},{name:"Android Companion",owner:"AGENT-AND-10 Phúc Thịnh",detail:"Dịch vụ nhận lệnh & phản hồi trạng thái trên Android"}],screens:["Kết nối Thiết bị & Trạng thái","Bảng Điều khiển & Phím tắt","Truyền File & Nhật ký Lệnh"]};if(t==="ai_assistant")return{problemSummary:`Xây dựng Trợ lý AI & Tự động hóa "${e}" (${a}) bám sát yêu cầu: ${n||e}.`,programmingDirection:["Thiết kế Prompt/Intent Router tách biệt giữa hội thoại tự nhiên và thực thi tác vụ có cấu trúc.","Hỗ trợ ngữ cảnh đa lượt, phản hồi nhanh (streaming/voice) và lưu lịch sử phiên làm việc.","Cung cấp cấu hình API Key / mô hình AI, nhật ký thực thi và nút chạy lại tác vụ 1 chạm."],modules:[{name:"AI Orchestrator",owner:"AGENT-ARC-04 Huy Hoàng",detail:"Điều phối prompt, ngữ cảnh và gọi công cụ"},{name:"Assistant Chat & Voice UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Khung chat/giọng nói & thẻ kết quả trực quan"},{name:"Session History Store",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu hội thoại, cấu hình model & log tác vụ"}],screens:["Trợ lý Hội thoại & Tác vụ","Quy trình Tự động hóa","Cấu hình Model & API"]};if(t==="web_landing")return{problemSummary:`Xây dựng Website / Giao diện trực tuyến "${e}" (${a}) theo đúng nội dung: ${n||e}.`,programmingDirection:["Tổ chức bố cục rõ ràng: Hero đúng chủ đề, khu vực tính năng/sản phẩm cốt lõi, bảng giá/thông tin và CTA.","Thiết kế responsive chuẩn Desktop & Mobile, hỗ trợ chuyển chủ đề (Sáng/Tối/Kính lỏng) mượt mà.","Tối ưu tốc độ tải, điều hướng mượt và form liên hệ/tương tác hoạt động ngay."],modules:[{name:"Visual Layout & Theme",owner:"AGENT-UX-03 Quốc Anh",detail:"Bố cục Hero, thẻ nội dung & hiệu ứng hiện đại"},{name:"Interactive Sections",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Bộ lọc, tab, form tương tác & đa thiết bị"},{name:"SEO & Export Bundle",owner:"AGENT-BE-12 Linh Trần",detail:"Tối ưu metadata & đóng gói HTML/CSS/JS sạch"}],screens:["Trang chủ & Hero đúng chủ đề","Khu vực Tính năng / Sản phẩm","Liên hệ & Cấu hình Giao diện"]};if(t==="records_crm")return{problemSummary:`Xây dựng hệ thống Quản lý "${e}" (${a}) theo sát nghiệp vụ: ${n||e}.`,programmingDirection:[`Chuẩn hóa thực thể dữ liệu cho "${e}" (Mã, Tên/Tiêu đề, Phân nhóm, Trạng thái xử lý, Ghi chú, Ngày cập nhật).`,"Xây dựng bảng/danh sách quản lý kèm tìm kiếm tức thì, lọc theo trạng thái và thao tác Thêm/Sửa/Xóa 1 chạm.","Tích hợp thẻ thống kê tổng quan theo trạng thái, lưu cục bộ an toàn và xuất báo cáo CSV."],modules:[{name:"Records CRUD & Filter",owner:"AGENT-BE-12 Linh Trần",detail:"Lưu trữ hồ sơ, tìm kiếm & lọc theo trạng thái"},{name:"Management Dashboard UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Bảng quản lý, thẻ KPI & form nhập liệu nhanh"},{name:"Export & Packaging",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Xuất CSV & đóng gói đa nền tảng"}],screens:[`Danh sách & Quản lý ${e}`,"Thêm / Cập nhật Hồ sơ","Thống kê & Xuất CSV"]};const s=St(e,n),c=s.length>=2?s.slice(0,4).map((l,o)=>`${o+1}. ${l.slice(0,48)}`):[`Không gian chính: ${e}`,"Quản lý Dữ liệu & Tác vụ","Cấu hình & Báo cáo"],r=s.length>0?[`Xây dựng đúng trọng tâm "${e}" với ${s.length} đầu mục từ mô tả: ${s.join(" • ")}.`,"Tổ chức mô hình dữ liệu và luồng thao tác bám sát từng chức năng người dùng nêu, tránh thêm màn hình thừa.","Hỗ trợ tìm kiếm, lưu cục bộ offline-first và đồng bộ giao diện Desktop + Mobile."]:[`Chuẩn hóa mô hình dữ liệu & nghiệp vụ cốt lõi cho "${e}".`,"Xây dựng giao diện trực quan gồm thao tác chính, tìm kiếm tức thì, thêm/sửa/xóa và xuất dữ liệu.","Đảm bảo lưu trữ cục bộ an toàn và chạy mượt trên các nền tảng đã chọn."];return{problemSummary:`Phân tích & xây dựng "${e}" (${a}) bám sát yêu cầu: ${n||e}.`,programmingDirection:r,modules:[{name:"Core Domain & Storage",owner:"AGENT-BE-12 Linh Trần",detail:`Xử lý nghiệp vụ "${e}" & lưu dữ liệu cục bộ`},{name:"Interactive UI",owner:"AGENT-UX-03 Quốc Anh",detail:"Giao diện chính, bộ lọc và thẻ trạng thái trực quan"},{name:"Platform Builders",owner:"AGENT-TL-05 Tuấn Kiệt",detail:"Đóng gói bản chạy Windows/Android/Web chuẩn phát hành"}],screens:c}}function he(t,e){const n=[];return t.includes("android")&&n.push({platform:"android",stack:"Kotlin + Android SDK 35 + SharedPreferences/JSON",strategy:e==="calculator_dialer"?"Activity 2 tab (Máy tính + Quay số), dùng Intent.ACTION_DIAL gọi điện an toàn & lưu lịch sử cục bộ.":"Native Android Activity tốc độ cao, giao diện tối ưu cảm ứng và lưu trữ dữ liệu cục bộ."}),t.includes("windows")&&n.push({platform:"windows",stack:"C# .NET 10 WinForms Single-File (.EXE)",strategy:e==="calculator_dialer"?"WinForms TabControl (Máy tính bấm số + Bộ quay số & Danh bạ gọi nhanh) đóng gói 1 file .EXE.":"WinForms giao diện tối/sáng hiện đại, DataGridView/Controls thao tác nhanh và lưu JSON tại AppData."}),t.includes("web")&&n.push({platform:"web",stack:"HTML5 + CSS3 + ES Modules (Zero-Dependency)",strategy:"Ứng dụng Web phản hồi tức thì, chạy trực tiếp tại /preview/<slug>/ và lưu trạng thái trên LocalStorage."}),t.includes("ios")&&n.push({platform:"ios",stack:"SwiftUI Starter",strategy:"Khởi tạo cấu trúc SwiftUI WindowGroup đồng bộ tên gói và luồng màn hình chính."}),n}function D(t,e){return e.some(n=>t.includes(` ${n} `))}const ge="AGENT-UX-03 Quốc Anh (UX/UI)";function Lt(t,e,n){const i=String(t||"").trim(),a=ct(i),s=a.replace(/ toi uu /g," "),c=e?.uiSpec||{},r={theme:c.theme||"dark",accentColor:c.accentColor||"#38bdf8",layoutMode:c.layoutMode||"standard",glassStyle:c.glassStyle||"none",hideHeader:!!c.hideHeader,hideTitle:!!c.hideTitle,hideSubtitle:!!c.hideSubtitle,customTitle:c.customTitle||"",customSubtitle:c.customSubtitle||"",radius:c.radius||"soft",keySize:Number(c.keySize)||18,appIcon:c.appIcon||"",screens:[...c.screens||[]],extraFeatures:[...c.extraFeatures||[]],extraControls:[...c.extraControls||[]]},l=[],o=new Set,d=g=>{l.push(g),o.add(ge)};D(a,["tat kinh long","bo kinh long","giao dien phang","flat"])?(r.glassStyle="none",d("Tắt hiệu ứng Kính Lỏng, chuyển về giao diện phẳng tiêu chuẩn")):D(a,["kinh long","liquid glass","glassmorphism","hieu ung kinh","trong suot","frosted"])&&(r.glassStyle="liquid",r.radius==="square"&&(r.radius="soft"),d("Áp dụng phong cách Kính Lỏng (Liquid Glass: nền mờ đa tầng, viền sáng specular & độ tương phản cao)")),D(s,["sang","trang","light","white","nen sang","che do sang","giao dien sang"])?(r.theme="light",d("Chuyển giao diện sang chế độ Nền Sáng (Light Mode) độ tương phản cao")):D(s,["toi","dem","dark","black","nen toi","che do toi","ban dem","giao dien toi"])&&(r.theme="dark",d("Chuyển giao diện sang chế độ Nền Tối (Dark Mode)")),D(a,["xanh la","xanh luc","mau luc","green","emerald","xanh ngoc"])?(r.accentColor="#10b981",d("Đổi màu chủ đạo sang Xanh Ngọc / Emerald (#10b981)")):D(a,["mau do","nut do","do tuoi","red","mau do tuoi"])?(r.accentColor="#ef4444",d("Đổi màu chủ đạo sang Đỏ Nổi Bật (#ef4444)")):D(a,["hong","mau hong","pink","rose"])?(r.accentColor="#ec4899",d("Đổi màu chủ đạo sang Hồng (#ec4899)")):D(a,["vang","mau cam","gold","amber","orange","cam sang"])?(r.accentColor="#f59e0b",d("Đổi màu chủ đạo sang Vàng Cam (#f59e0b)")):D(a,["mau tim","tim than","purple","violet","indigo"])?(r.accentColor="#8b5cf6",d("Đổi màu chủ đạo sang Tím Công Nghệ (#8b5cf6)")):D(a,["xanh duong","xanh bien","xanh da troi","blue","cyan"])&&(r.accentColor="#38bdf8",d("Đổi màu chủ đạo sang Xanh Cyan (#38bdf8)"));const u=i.match(/#([0-9a-fA-F]{6})\b/);u&&(r.accentColor=`#${u[1].toLowerCase()}`,d(`Đặt màu nhấn theo mã màu ${r.accentColor}`)),D(a,["bo tron","bo goc tron","goc tron","tron hon","rounded","mem mai"])?(r.radius="round",d("Bo tròn góc nút, thẻ và ô nhập (phong cách mềm mại)")):D(a,["bo vua","bo mac dinh","goc mac dinh","bo mem vua"])?(r.radius="soft",d("Đặt bo góc mặc định (vừa phải)")):D(a,["goc vuong","vuong","sac canh","square","bo goc nho"])&&(r.radius="square",d("Chuyển sang góc vuông / bo nhỏ (phong cách sắc nét)"));const m=i.match(/(\d{2})\s*(px|pt)/i);if(m?(r.keySize=Math.max(14,Math.min(26,Number(m[1]))),d(`Đặt cỡ chữ phím ${r.keySize}px`)):D(a,["chu to","phim to","chu lon","phim lon","to hon","lon hon"])?(r.keySize=Math.min(26,r.keySize+2),d(`Tăng cỡ chữ phím lên ${r.keySize}px`)):D(a,["chu nho","phim nho","nho hon"])&&(r.keySize=Math.max(14,r.keySize-2),d(`Giảm cỡ chữ phím xuống ${r.keySize}px`)),D(a,["gon","gon gang","compact","toi gian","nho gon"])?(r.layoutMode="compact",d("Thu gọn khoảng cách & bố cục màn hình theo hướng tối giản")):D(a,["rong","rong rai","wide","nhieu cot","dashboard"])&&(r.layoutMode="expanded",d("Mở rộng bố cục đa cột & tăng diện tích hiển thị thông tin")),D(a,["goi nhanh","danh ba","contact","sos","hotline","speed dial"])){const g="Danh bạ Gọi nhanh 1 chạm (VIP / Khẩn cấp)";r.extraFeatures.includes(g)||r.extraFeatures.push(g),r.extraControls.some(p=>p.id==="quick-call-bar")||r.extraControls.push({id:"quick-call-bar",label:"📞 Gọi nhanh Hotline / VIP",action:"quick_call"}),l.push("Bổ sung thanh Gọi nhanh 1 chạm & danh bạ khẩn cấp"),o.add("AGENT-ARC-04 Huy Hoàng (Kiến trúc)")}if(D(a,["lich su","history","thong ke","bao cao","report","xuat","export","tim kiem","search"])){const g="Thanh Tìm kiếm, Thống kê & Xuất dữ liệu nhanh";r.extraFeatures.includes(g)||r.extraFeatures.push(g),r.extraControls.some(p=>p.id==="quick-export-bar")||r.extraControls.push({id:"quick-export-bar",label:"📊 Thống kê & Xuất Log nhanh",action:"export_log"}),l.push("Bổ sung cụm Tìm kiếm, Thống kê & Xuất báo cáo nhanh"),o.add("AGENT-BE-12 Linh Trần (Backend/Core)")}if(D(a,["hien tieu de","hien header","hien dong chu","bat tieu de"]))r.hideHeader=!1,r.hideTitle=!1,r.hideSubtitle=!1,d("Hiển thị lại phần tiêu đề đầu trang");else if(D(a,["bo","an","xoa","hide","remove"])&&D(a,["dong chu","tieu de","header","thiet ke","quoc anh","phu de","ten app","chip","nut thua"])){const g=D(a,["thiet ke","quoc anh","phu de","android","windows","dong duoi"]),p=D(a,["tieu de","ten app","header","smartcalc"])||!g;D(a,["header","ca hai","tat ca"])||g&&p?(r.hideHeader=!0,d("Đã ẩn dòng chữ tiêu đề & thiết kế ở đầu ứng dụng")):g?(r.hideSubtitle=!0,d("Đã ẩn dòng phụ đề Thiết kế / Nền tảng")):p&&(r.hideTitle=!0,d("Đã ẩn tiêu đề tên ứng dụng")),r.extraControls=r.extraControls.filter(x=>x.action!=="custom_note"),r.extraFeatures=[]}if(i&&l.length===0){const g=i.length>160?`${i.slice(0,157)}…`:i;l.push(`Đã ghi nhận chỉ thị (${g}) — không tự chèn chữ thừa lên giao diện.`),o.add("AGENT-ARC-04 Huy Hoàng (Kiến trúc)")}return n.includes("android")&&o.add("AGENT-AND-10 Phúc Thịnh (Android)"),n.includes("windows")&&o.add("AGENT-WIN-11 Bảo Long (Windows)"),{uiSpec:r,changesApplied:l,revisedByAgents:Array.from(o)}}function At(t,e,n=["android","windows"]){return Lt(t,e,n)}async function me({name:t,description:e="",platforms:n=["windows","android"],warrantyMonths:i=24,revisionNote:a="",previousBlueprint:s=null,geminiApiKey:c="",providerConfig:r=null}={}){const l=String(t||"MRT Smart App").trim(),o=String(e||l).trim(),d=Array.isArray(n)&&n.length>0?n:["windows","android"],u=kt(l,o),m=pe(u.domain,l,o,d),g=new Date().toISOString();let p=null,x=null;const w=String(r?.provider||"gemini").toLowerCase(),v=String(r?.model||"").trim(),f=String(r?.apiKey||c||Ct.GEMINI_API_KEY||"").trim();if(f)try{const C=new AbortController,G=setTimeout(()=>C.abort(),9e3),U=["Bạn là AI Kiến trúc sư phần mềm của MRT SOFT HUB. Hãy phân tích yêu cầu và đưa hướng lập trình tiếng Việt ngắn gọn, cụ thể.",`Tên phần mềm: ${l}`,`Domain nhận diện: ${u.domainLabel}`,`Nền tảng: ${d.join(", ")}`,`Mô tả: ${o}`,a?`Yêu cầu chỉnh sửa từ người dùng: ${a}`:"","Trả về JSON nghiêm ngặt:",'{"problemSummary":"...","programmingDirection":["bước 1","bước 2","bước 3","bước 4"],"screens":["màn hình 1","màn hình 2"]}'].filter(Boolean).join(`
+`);if(w==="openai"||w==="openrouter"||w==="deepseek"){const O=w==="openai"?"https://api.openai.com/v1":w==="deepseek"?"https://api.deepseek.com/v1":"https://openrouter.ai/api/v1",tt=String(r?.baseUrl||O).replace(/\/+$/,""),et=await fetch(`${tt}/chat/completions`,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${f}`},signal:C.signal,body:JSON.stringify({model:v||(w==="openai"?"gpt-5-mini":"deepseek-v4.1-flash"),messages:[{role:"user",content:U}],temperature:.25})});if(clearTimeout(G),et.ok){const it=((await et.json())?.choices?.[0]?.message?.content||"").match(/\{[\s\S]*\}/);it&&(p=JSON.parse(it[0]))}}else if(w==="anthropic"){const O=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json","x-api-key":f,"anthropic-version":"2023-06-01"},signal:C.signal,body:JSON.stringify({model:v||"claude-sonnet-4-5-20250929",max_tokens:1024,messages:[{role:"user",content:U}]})});if(clearTimeout(G),O.ok){const X=((await O.json())?.content||[]).map(Z=>Z.text||"").join("").match(/\{[\s\S]*\}/);X&&(p=JSON.parse(X[0]))}}else{const O=v||"gemini-2.5-flash",tt=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(O)}:generateContent?key=${encodeURIComponent(f)}`,{method:"POST",headers:{"Content-Type":"application/json"},signal:C.signal,body:JSON.stringify({contents:[{parts:[{text:U}]}],generationConfig:{responseMimeType:"application/json",temperature:.25}})});if(clearTimeout(G),tt.ok){const X=(await tt.json())?.candidates?.[0]?.content?.parts?.[0]?.text||"";p=JSON.parse(X)}else if(tt.status===429){const et=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"].filter(Z=>Z!==O);let X="offline-blueprint";for(const Z of et){const it=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(Z)}:generateContent?key=${encodeURIComponent(f)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:U}]}],generationConfig:{responseMimeType:"application/json",temperature:.25}})}).catch(()=>null);if(it?.ok){const Mt=(await it.json().catch(()=>({})))?.candidates?.[0]?.content?.parts?.[0]?.text||"";try{p=JSON.parse(Mt),X=Z;break}catch{}}}x={switchedFrom:O,switchedTo:X,reason:"Hết hạn mức (429)"}}}}catch{p=null}const k=Tt(l,o),A=k.flags;let S=Array.isArray(p?.screens)&&p.screens.length>0?p.screens.map(C=>String(C||"").trim()).filter(Boolean).slice(0,6):[...m.screens],P=Array.isArray(p?.programmingDirection)&&p.programmingDirection.length>0?p.programmingDirection.map(C=>String(C||"").trim()).filter(Boolean).slice(0,6):[...m.programmingDirection];const _=[];u.domain==="calculator_dialer"&&(S=[],A.calculator&&S.push("Máy tính cơ bản (+ − × ÷ %)"),A.dialer&&S.push("Bàn phím quay số & Gọi điện"),A.contacts&&S.push("Danh bạ (xem & gọi 1 chạm)"),A.customizable&&S.push("Tùy chỉnh giao diện (chủ đề, màu nhấn, cỡ chữ)"),(A.history||S.length<3)&&S.push("Lịch sử phép tính & cuộc gọi")),A.contacts&&(P.push("Danh bạ: lưu danh sách liên hệ (tên, số) cục bộ JSON/SharedPreferences; chạm vào liên hệ để điền số và gọi 1 chạm; Android dùng Intent ACTION_DIAL (không bắt buộc quyền READ_CONTACTS)."),_.push({name:"Contacts Book",owner:"AGENT-BE-12 Linh Trần",detail:"Danh bạ liên hệ, tìm theo tên/số, gọi 1 chạm"}),u.domain!=="calculator_dialer"&&!S.some(C=>/danh ba/i.test(Q(C)))&&S.push("Danh bạ")),A.customizable&&(P.push("Giao diện tùy chỉnh: module ThemeSettings (Tối/Sáng, màu nhấn, cỡ chữ) lưu SharedPreferences/JSON và áp dụng ngay khi bấm, không cần khởi động lại."),_.push({name:"Theme & Customization",owner:"AGENT-UX-03 Quốc Anh",detail:"Chủ đề Tối/Sáng, màu nhấn, cỡ chữ, lưu cấu hình"}),u.domain!=="calculator_dialer"&&!S.some(C=>/tuy chinh/i.test(Q(C)))&&S.push("Tùy chỉnh giao diện")),P.unshift(`Yêu cầu gốc cần bám sát: "${o.slice(0,160)}" — nhận diện: ${u.domainLabel}.`),P=P.slice(0,9);const $=k.matched.map(C=>{const G=S.find(U=>{const O=Q(U);return C.id==="contacts"&&/danh ba/.test(O)||C.id==="customizable"&&/tuy chinh/.test(O)||C.id==="dialer"&&/quay so/.test(O)||C.id==="calculator"&&/may tinh/.test(O)||C.id==="history"&&/lich su/.test(O)});return{id:C.id,label:C.label,screen:G||S[0]||"Tích hợp trong màn hình chính"}});$.length===0&&St(l,o).forEach((G,U)=>{$.push({id:`clause-${U+1}`,label:G,screen:S[U%Math.max(1,S.length)]||"Màn hình chính"})});let y=s?.uiSpec?{...s.uiSpec,screens:s.uiSpec.screens?.length?s.uiSpec.screens:S}:{theme:"dark",accentColor:"#38bdf8",layoutMode:"standard",screens:S,extraFeatures:[],extraControls:[]};if(!s&&!a&&o){const C=Q(o);/(giao dien sang|nen trang|light mode|mau sang)/.test(C)&&(y.theme="light"),/(xanh la|emerald|xanh ngoc)/.test(C)?y.accentColor="#10b981":/(vang|gold|amber)/.test(C)&&(y.accentColor="#f59e0b")}const H=Number(s?.revisionNumber)||0,j=a?H+1:Math.max(1,H||1);let W="Khởi tạo phân tích & hướng lập trình ban đầu",V=["AGENT-ARC-04 Huy Hoàng (Solution Architect)","AGENT-BA-02 Minh Thư (Business Analyst)","AGENT-UX-03 Quốc Anh (UX/UI)"];const E=[...P];if(a){const C=Lt(a,{uiSpec:y},d);y=C.uiSpec,W=C.changesApplied.join(" • "),V=C.revisedByAgents;for(const G of C.changesApplied)E.includes(G)||E.push(`[Chỉnh sửa #${j}] ${G}`)}else if(!s&&o){const C=Q(o);/(giao dien sang|nen trang|light mode|nen sang)/.test(C)&&(y.theme="light"),/(xanh la|emerald)/.test(C)?y.accentColor="#10b981":/(vang|gold|amber)/.test(C)&&(y.accentColor="#f59e0b")}else if(!s&&o){const C=Q(o);/(giao dien sang|nen trang|light mode|mau sang)/.test(C)&&(y.theme="light"),/(xanh la|emerald|xanh ngoc)/.test(C)?y.accentColor="#10b981":/(vang|gold|amber)/.test(C)?y.accentColor="#f59e0b":/(do|red)/.test(C)&&(y.accentColor="#ef4444")}const z=[...Array.isArray(s?.revisionHistory)?s.revisionHistory:[],{revision:j,at:g,note:a||"Phân tích yêu cầu gốc",summary:W,agents:V}],B=typeof p?.problemSummary=="string"&&p.problemSummary.trim()||m.problemSummary;return{analyzedAt:g,aiQuotaEvent:x,analystAgent:{code:"AGENT-BA-02",name:"Minh Thư",role:"Business Analyst & AI Phân Tích"},architectAgent:{code:"AGENT-ARC-04",name:"Huy Hoàng",role:"Solution Architect AI"},uxAgent:{code:"AGENT-UX-03",name:"Quốc Anh",role:"UX/UI Designer AI"},collaborators:["AGENT-ARC-04 Huy Hoàng (Solution Architect)","AGENT-UX-03 Quốc Anh (UX/UI Prototype)","AGENT-TL-05 Tuấn Kiệt (Tech Lead)"],domain:u.domain,domainLabel:u.domainLabel,problemSummary:B,summary:B,theme:y.theme,accentColor:y.accentColor,uiScreens:y.screens,programmingDirection:E,platformPlans:he(d,u.domain),modules:[...m.modules,..._],requirementFlags:A,requirementTrace:$,uiSpec:y,warrantyMonths:Number(i)||24,handoffPlan:[{step:1,from:"Leader MRT",to:"AGENT-BA-02 Minh Thư & Huy Hoàng",action:"Phân tích yêu cầu & chốt hướng code"},{step:2,from:"AGENT-UX-03 Quốc Anh",to:"Đội Xây dựng",action:"Bàn giao giao diện mẫu & khung mã nguồn"},{step:3,from:"Đội Xây dựng",to:"AGENT-QA-13 Khang Đỗ & Sếp",action:"Biên dịch & hiển thị giao diện kiểm thử"},{step:4,from:"Leader MRT",to:"Phòng Code & Antigravity IDE",action:"Tổng hợp giao diện + code sau nghiệm thu"}],revisionNumber:j,revision:j,revisionSummary:W,revisedByAgents:V,revisionHistory:z}}async function at(t={}){return me({...t,previousBlueprint:t.previousBlueprint||t.previousPlan||null})}function rt(t){return`using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -1054,7 +1054,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ${t.safeId};
-`}function mt(t){return`
+`}function ot(t){return`
     private static readonly Color BgDark = Color.FromArgb(11, 17, 32);
     private static readonly Color CardDark = Color.FromArgb(17, 28, 51);
     private static readonly Color SubDark = Color.FromArgb(24, 38, 68);
@@ -1120,7 +1120,7 @@ namespace ${t.safeId};
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Không thể mở liên kết: " + ex.Message, "${I(t.name)}", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Không thể mở liên kết: " + ex.Message, "${N(t.name)}", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -1129,7 +1129,7 @@ namespace ${t.safeId};
         var header = new Panel { Dock = DockStyle.Top, Height = 72, BackColor = Color.FromArgb(9, 14, 27), Padding = new Padding(18, 10, 18, 8) };
         var title = new Label
         {
-            Text = "${I(t.name)}",
+            Text = "${N(t.name)}",
             Font = new Font("Segoe UI", 15F, FontStyle.Bold),
             ForeColor = AccentCyan,
             AutoSize = true,
@@ -1155,7 +1155,7 @@ namespace ${t.safeId};
         header.Controls.AddRange(new Control[] { title, sub, clockLbl });
         return header;
     }
-`}function Be(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=t.guideSteps.map(o=>`"${I(o)}"`).join(", ");return`${gt(t)}
+`}function be(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=t.guideSteps.map(i=>`"${N(i)}"`).join(", ");return`${rt(t)}
 public class SavedLocation
 {
     public string Name { get; set; } = "";
@@ -1166,7 +1166,7 @@ public class SavedLocation
 
 public class MainForm : Form
 {
-${mt(t)}
+${ot(t)}
     private readonly Label _clockLabel;
     private readonly Label _statusLabel;
     private readonly TextBox _txtLat;
@@ -1188,7 +1188,7 @@ ${mt(t)}
 
     public MainForm()
     {
-        Text = "${I(t.name)} — GPS Mock & Settings Hub";
+        Text = "${N(t.name)} — GPS Mock & Settings Hub";
         Size = new Size(980, 670);
         MinimumSize = new Size(840, 560);
         StartPosition = FormStartPosition.CenterScreen;
@@ -1411,7 +1411,7 @@ ${mt(t)}
         if (!double.TryParse(sLat, NumberStyles.Any, CultureInfo.InvariantCulture, out double lat) || lat < -90 || lat > 90 ||
             !double.TryParse(sLng, NumberStyles.Any, CultureInfo.InvariantCulture, out double lng) || lng < -180 || lng > 180)
         {
-            MessageBox.Show("Vui lòng nhập Latitude [-90..90] và Longitude [-180..180] hợp lệ.", "${I(t.name)}");
+            MessageBox.Show("Vui lòng nhập Latitude [-90..90] và Longitude [-180..180] hợp lệ.", "${N(t.name)}");
             return false;
         }
         double.TryParse(sAlt, NumberStyles.Any, CultureInfo.InvariantCulture, out double alt);
@@ -1565,10 +1565,10 @@ ${mt(t)}
         sb.AppendLine("</gpx>");
         var outPath = DataFile("${t.slug}-locations.gpx");
         File.WriteAllText(outPath, sb.ToString(), Encoding.UTF8);
-        MessageBox.Show("Đã xuất GPX tại:\\n" + outPath, "${I(t.name)}");
+        MessageBox.Show("Đã xuất GPX tại:\\n" + outPath, "${N(t.name)}");
     }
 }
-`}function Ne(t){return`${gt(t)}
+`}function ve(t){return`${rt(t)}
 public class ProductItem
 {
     public string Code { get; set; } = "";
@@ -1596,7 +1596,7 @@ public class OrderRecord
 
 public class MainForm : Form
 {
-${mt(t)}
+${ot(t)}
     private readonly Label _clockLabel;
     private readonly DataGridView _gridCatalog;
     private readonly DataGridView _gridCart;
@@ -1612,7 +1612,7 @@ ${mt(t)}
 
     public MainForm()
     {
-        Text = "${I(t.name)} — POS & Bán Hàng";
+        Text = "${N(t.name)} — POS & Bán Hàng";
         Size = new Size(1020, 660);
         MinimumSize = new Size(860, 560);
         StartPosition = FormStartPosition.CenterScreen;
@@ -1770,7 +1770,7 @@ ${mt(t)}
         RefreshCatalog();
         RefreshCart();
         RefreshOrders();
-        MessageBox.Show("Thanh toán thành công hóa đơn " + rec.OrderId + "\\nTổng tiền: " + total.ToString("N0") + " đ", "${I(t.name)}");
+        MessageBox.Show("Thanh toán thành công hóa đơn " + rec.OrderId + "\\nTổng tiền: " + total.ToString("N0") + " đ", "${N(t.name)}");
     }
 
     private void AddNewProduct()
@@ -1792,7 +1792,7 @@ ${mt(t)}
         MessageBox.Show("Đã xuất báo cáo tại:\\n" + p);
     }
 }
-`}function Ie(t){const e=t.presetItems.slice(0,4).map((n,o)=>`new() { Id = "${o+1}", Title = "${I(n)}", Category = "${o===0?"Ưu tiên":"Công việc"}", Content = "${I(n)}\\r\\nChi tiết: ${I(t.description)}", Done = ${o===0?"true":"false"}, UpdatedAt = DateTime.Now.ToString("dd/MM HH:mm") }`).join(", ");return`${gt(t)}
+`}function fe(t){const e=t.presetItems.slice(0,4).map((n,i)=>`new() { Id = "${i+1}", Title = "${N(n)}", Category = "${i===0?"Ưu tiên":"Công việc"}", Content = "${N(n)}\\r\\nChi tiết: ${N(t.description)}", Done = ${i===0?"true":"false"}, UpdatedAt = DateTime.Now.ToString("dd/MM HH:mm") }`).join(", ");return`${rt(t)}
 public class NoteItem
 {
     public string Id { get; set; } = "";
@@ -1805,7 +1805,7 @@ public class NoteItem
 
 public class MainForm : Form
 {
-${mt(t)}
+${ot(t)}
     private readonly Label _clockLabel;
     private readonly TextBox _txtSearch;
     private readonly ListBox _listNotes;
@@ -1818,7 +1818,7 @@ ${mt(t)}
 
     public MainForm()
     {
-        Text = "${I(t.name)} — Ghi chú & Checklist";
+        Text = "${N(t.name)} — Ghi chú & Checklist";
         Size = new Size(940, 620);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = BgDark;
@@ -1928,14 +1928,14 @@ ${mt(t)}
 
     private void ExportMd()
     {
-        var sb = new StringBuilder("# ${I(t.name)}\\n\\n");
+        var sb = new StringBuilder("# ${N(t.name)}\\n\\n");
         foreach (var n in _notes) sb.AppendLine($"## {(n.Done ? "[x]" : "[ ]")} {n.Title} ({n.Category})\\n{n.Content}\\n");
         var p = DataFile("${t.slug}-notes.md");
         File.WriteAllText(p, sb.ToString(), Encoding.UTF8);
         MessageBox.Show("Đã xuất Markdown tại:\\n" + p);
     }
 }
-`}function Fe(t){const e=t.presetItems.slice(0,5).map((n,o)=>`new() { Code = "HS-${101+o}", Title = "${I(n)}", Group = "${o===0?"Trọng tâm":"Nghiệp vụ"}", Status = "${o===0?"Hoàn tất":"Đang xử lý"}", Notes = "Khởi tạo từ MRT SOFT HUB" }`).join(", ");return`${gt(t)}
+`}function ye(t){const e=t.presetItems.slice(0,5).map((n,i)=>`new() { Code = "HS-${101+i}", Title = "${N(n)}", Group = "${i===0?"Trọng tâm":"Nghiệp vụ"}", Status = "${i===0?"Hoàn tất":"Đang xử lý"}", Notes = "Khởi tạo từ MRT SOFT HUB" }`).join(", ");return`${rt(t)}
 public class DataRowItem
 {
     public string Code { get; set; } = "";
@@ -1947,7 +1947,7 @@ public class DataRowItem
 
 public class MainForm : Form
 {
-${mt(t)}
+${ot(t)}
     private readonly Label _clockLabel;
     private readonly Label _kpiLabel;
     private readonly TextBox _txtSearch;
@@ -1960,14 +1960,14 @@ ${mt(t)}
 
     public MainForm()
     {
-        Text = "${I(t.name)} — ${I(t.domainLabel)}";
+        Text = "${N(t.name)} — ${N(t.domainLabel)}";
         Size = new Size(980, 640);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = BgDark;
         ForeColor = TextMain;
         Font = new Font("Segoe UI", 9.5F);
 
-        var header = BuildHeaderBar("${I(t.tagline)} • Bảo hành ${t.warrantyMonths} tháng", out _clockLabel);
+        var header = BuildHeaderBar("${N(t.tagline)} • Bảo hành ${t.warrantyMonths} tháng", out _clockLabel);
         var tabs = new TabControl { Dock = DockStyle.Fill };
 
         // Tab 1: CRUD Manager
@@ -1997,7 +1997,7 @@ ${mt(t)}
         // Tab 2: Checklist & Settings
         var tabTools = new TabPage("⚙ Nghiệp vụ & Hệ thống") { BackColor = BgDark, Padding = new Padding(14) };
         var chkList = new CheckedListBox { Dock = DockStyle.Top, Height = 280, BackColor = CardDark, ForeColor = TextMain, BorderStyle = BorderStyle.None, Font = new Font("Segoe UI", 10.5F), CheckOnClick = true };
-        foreach (var step in new[] { ${t.guideSteps.map(n=>`"${I(n)}"`).join(", ")} }) chkList.Items.Add(step, false);
+        foreach (var step in new[] { ${t.guideSteps.map(n=>`"${N(n)}"`).join(", ")} }) chkList.Items.Add(step, false);
 
         var toolsFlow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(0, 12, 0, 0) };
         var bOpenDir = MakeBtn("📂 Mở thư mục dữ liệu", AccentCyan, 200, 38); bOpenDir.Click += (_, _) => OpenSystemUri(_dataDir);
@@ -2079,7 +2079,7 @@ ${mt(t)}
         MessageBox.Show("Đã xuất CSV tại:\\n" + p);
     }
 }
-`}function Me(t){const e=t.requirementFlags||{},n=!!e.contacts,o=!!e.customizable,i=t.theme==="light",r=n?`
+`}function xe(t){const e=t.requirementFlags||{},n=!!e.contacts,i=!!e.customizable,a=t.theme==="light",s=n?`
         var contactsPanel = new Panel { Dock = DockStyle.Top, Height = 78, Padding = new Padding(0, 4, 0, 4) };
         var lblContacts = new Label { Text = "Danh bạ (chọn để điền số):", Dock = DockStyle.Top, Height = 20, ForeColor = TextMuted };
         _cmbContacts = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 10F) };
@@ -2094,11 +2094,11 @@ ${mt(t)}
         btnSaveContact.Click += (_, _) => AddContactFromInputs();
         saveRow.Controls.AddRange(new Control[] { _txtContactName, btnSaveContact });
         contactsPanel.Controls.AddRange(new Control[] { saveRow, _cmbContacts, lblContacts });
-`:"",c=n?"contactsPanel, ":"",a=o?`
+`:"",c=n?"contactsPanel, ":"",r=i?`
         var btnTheme = MakeBtn("Đổi Sáng/Tối", Color.FromArgb(99, 102, 241), 120, 36);
         btnTheme.Click += (_, _) => { _light = !_light; ApplyTheme(_light); SaveSettings(); };
         quickFlow.Controls.Add(btnTheme);
-`:"";return`${gt(t)}
+`:"";return`${rt(t)}
 public class CallRecord
 {
     public string Time { get; set; } = "";
@@ -2119,7 +2119,7 @@ public class AppSettings
 
 public class MainForm : Form
 {
-${mt(t)}
+${ot(t)}
     private readonly Label _clockLabel;
     private readonly TextBox _txtCalcDisplay;
     private readonly TextBox _txtPhone;
@@ -2129,7 +2129,7 @@ ${mt(t)}
     private ComboBox? _cmbContacts;
     private TextBox? _txtContactName;
     private readonly List<ContactItem> _contacts = new();
-    private bool _light = ${i?"true":"false"};
+    private bool _light = ${a?"true":"false"};
     private double _acc = 0;
     private string _op = "";
     private bool _freshEntry = true;
@@ -2137,14 +2137,14 @@ ${mt(t)}
 
     public MainForm()
     {
-        Text = "${I(t.name)} — Máy tính & Gọi điện";
+        Text = "${N(t.name)} — Máy tính & Gọi điện";
         Size = new Size(1000, 680);
         MinimumSize = new Size(880, 600);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = BgDark;
         ForeColor = TextMain;
 
-        var header = BuildHeaderBar("Máy tính cơ bản + Bàn phím quay số${n?" + Danh bạ":""}${o?" + Giao diện tùy chỉnh":""} (v${t.revisionNumber||1})", out _clockLabel);
+        var header = BuildHeaderBar("Máy tính cơ bản + Bàn phím quay số${n?" + Danh bạ":""}${i?" + Giao diện tùy chỉnh":""} (v${t.revisionNumber||1})", out _clockLabel);
         var mainSplit = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
@@ -2221,7 +2221,7 @@ ${mt(t)}
         var btnSos = MakeBtn("Khẩn cấp 115", AccentAmber, 130, 36);
         btnSos.Click += (_, _) => { _txtPhone.Text = "115"; StartPhoneCall("115"); };
         quickFlow.Controls.AddRange(new Control[] { btnCallNow, btnClearPhone, btnSos });
-${a}${r}
+${r}${s}
         _lblCallStatus = new Label
         {
             Text = "Sẵn sàng quay số qua trình gọi mặc định Windows (tel:) hoặc kết nối điện thoại.",
@@ -2331,7 +2331,7 @@ ${a}${r}
         string num = _txtPhone.Text.Trim();
         if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(num))
         {
-            MessageBox.Show("Nhập tên liên hệ và số điện thoại trước khi lưu.", "${I(t.name)}");
+            MessageBox.Show("Nhập tên liên hệ và số điện thoại trước khi lưu.", "${N(t.name)}");
             return;
         }
         _contacts.Insert(0, new ContactItem { Name = name, Number = num });
@@ -2394,7 +2394,7 @@ ${a}${r}
         string num = new string((rawNumber ?? "").Where(ch => char.IsDigit(ch) || ch == '+' || ch == '*' || ch == '#').ToArray());
         if (string.IsNullOrWhiteSpace(num))
         {
-            MessageBox.Show("Vui lòng nhập số điện thoại hợp lệ.", "${I(t.name)}");
+            MessageBox.Show("Vui lòng nhập số điện thoại hợp lệ.", "${N(t.name)}");
             return;
         }
         _lblCallStatus.Text = $"Đang gọi tới {num} lúc {DateTime.Now:HH:mm:ss}...";
@@ -2430,7 +2430,7 @@ ${a}${r}
         foreach (var c in _calls) _lstCallHistory.Items.Add($"[{c.Time}]  {c.Number}  —  {c.Note}");
     }
 }
-`}function $e(t){return t.domain==="gps_mock"?Be(t):t.domain==="pos_sales"?Ne(t):t.domain==="notes_tasks"?Ie(t):t.domain==="calculator_dialer"?Me(t):Fe(t)}function Oe(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=`<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+`}function we(t){return t.domain==="gps_mock"?be(t):t.domain==="pos_sales"?ve(t):t.domain==="notes_tasks"?fe(t):t.domain==="calculator_dialer"?xe(t):ye(t)}function Ce(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=`<manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -2444,11 +2444,11 @@ ${a}${r}
     </activity>
   </application>
 </manifest>
-`,o=`<resources>
-  <string name="app_name">${et(t.name)}</string>
+`,i=`<resources>
+  <string name="app_name">${Y(t.name)}</string>
 </resources>
-`,i=t.guideSteps.map(c=>`"${Q(c)}"`).join(`,
-      `),r=`package ${e}
+`,a=t.guideSteps.map(c=>`"${K(c)}"`).join(`,
+      `),s=`package ${e}
 
 import android.Manifest
 import android.app.Activity
@@ -2521,7 +2521,7 @@ class MainActivity : Activity() {
     }
 
     val titleTv = TextView(this).apply {
-      text = "${Q(t.name)}"
+      text = "${K(t.name)}"
       textSize = 20f
       setTypeface(null, Typeface.BOLD)
       setTextColor(Color.parseColor("#38BDF8"))
@@ -2620,7 +2620,7 @@ class MainActivity : Activity() {
       setPadding(0, 0, 0, dp(8))
     })
     val steps = listOf(
-      ${i}
+      ${a}
     )
     steps.forEach { s ->
       tabGuidePane.addView(TextView(this).apply {
@@ -2771,7 +2771,7 @@ class MainActivity : Activity() {
       statusTv.text = "⚠ Thiết bị chưa cho phép Mock Location từ ứng dụng này!"
       AlertDialog.Builder(this)
         .setTitle("Cần chọn Ứng dụng vị trí mô phỏng")
-        .setMessage("Vào Tùy chọn nhà phát triển -> 'Chọn ứng dụng vị trí mô phỏng' -> Chọn '${Q(t.name)}'.")
+        .setMessage("Vào Tùy chọn nhà phát triển -> 'Chọn ứng dụng vị trí mô phỏng' -> Chọn '${K(t.name)}'.")
         .setPositiveButton("Mở Cài đặt Ngay") { _, _ -> openDeveloperSettings() }
         .setNegativeButton("Đóng", null)
         .show()
@@ -2931,7 +2931,7 @@ class MainActivity : Activity() {
     setOnClickListener { onClick() }
   }
 }
-`;return{manifestXml:n,stringsXml:o,mainActivityKt:r}}function Re(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=`<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+`;return{manifestXml:n,stringsXml:i,mainActivityKt:s}}function ke(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=`<manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application android:label="@string/app_name">
     <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
       <intent-filter>
@@ -2941,10 +2941,10 @@ class MainActivity : Activity() {
     </activity>
   </application>
 </manifest>
-`,o=`<resources>
-  <string name="app_name">${et(t.name)}</string>
+`,i=`<resources>
+  <string name="app_name">${Y(t.name)}</string>
 </resources>
-`,i=Q(JSON.stringify(t.presetItems.slice(0,5).map((a,l)=>({id:l+1,title:a,note:t.domain==="pos_sales"?`${(l+1)*12e4} đ`:t.tagline,done:l===0})))),r=t.guideSteps.map(a=>`"${Q(a)}"`).join(`,
+`,a=K(JSON.stringify(t.presetItems.slice(0,5).map((r,l)=>({id:l+1,title:r,note:t.domain==="pos_sales"?`${(l+1)*12e4} đ`:t.tagline,done:l===0})))),s=t.guideSteps.map(r=>`"${K(r)}"`).join(`,
       `),c=`package ${e}
 
 import android.app.Activity
@@ -2983,13 +2983,13 @@ class MainActivity : Activity() {
     }
 
     root.addView(TextView(this).apply {
-      text = "${Q(t.name)}"
+      text = "${K(t.name)}"
       textSize = 20f
       setTypeface(null, Typeface.BOLD)
       setTextColor(Color.parseColor("#38BDF8"))
     })
     root.addView(TextView(this).apply {
-      text = "${Q(t.domainLabel)} • SLA ${t.warrantyMonths} tháng"
+      text = "${K(t.domainLabel)} • SLA ${t.warrantyMonths} tháng"
       textSize = 12.5f
       setTextColor(Color.parseColor("#94A3B8"))
       setPadding(0, dp(2), 0, dp(10))
@@ -3035,7 +3035,7 @@ class MainActivity : Activity() {
       setPadding(0, 0, 0, dp(8))
     })
     listOf(
-      ${r}
+      ${s}
     ).forEach { s ->
       tabGuide.addView(TextView(this).apply {
         text = "• " + s
@@ -3071,7 +3071,7 @@ class MainActivity : Activity() {
 
   private fun ensureSeed() {
     if (prefs().contains("rows")) return
-    prefs().edit().putString("rows", "${i}").apply()
+    prefs().edit().putString("rows", "${a}").apply()
   }
 
   private fun addRow() {
@@ -3137,7 +3137,7 @@ class MainActivity : Activity() {
 
   private fun shareSummary() {
     val arr = loadArr()
-    val sb = StringBuilder("${Q(t.name)}\\n")
+    val sb = StringBuilder("${K(t.name)}\\n")
     for (i in 0 until arr.length()) {
       val o = arr.getJSONObject(i)
       sb.append("- ").append(if (o.optBoolean("done")) "[x] " else "[ ] ").append(o.optString("title")).append("\\n")
@@ -3160,7 +3160,7 @@ class MainActivity : Activity() {
     setOnClickListener { fn() }
   }
 }
-`;return{manifestXml:n,stringsXml:o,mainActivityKt:c}}function Ge(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=t.requirementFlags||{},o=!!n.contacts,i=!!n.customizable,r=t.theme==="light"?"light":"dark",c=t.accentColor||"#38BDF8",a=`<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+`;return{manifestXml:n,stringsXml:i,mainActivityKt:c}}function Te(t){const e=`com.mrtsofthub.${t.pkgSlug}`,n=t.requirementFlags||{},i=!!n.contacts,a=!!n.customizable,s=t.theme==="light"?"light":"dark",c=t.accentColor||"#38BDF8",r=`<manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application android:label="@string/app_name">
     <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
       <intent-filter>
@@ -3171,9 +3171,9 @@ class MainActivity : Activity() {
   </application>
 </manifest>
 `,l=`<resources>
-  <string name="app_name">${et(t.name)}</string>
+  <string name="app_name">${Y(t.name)}</string>
 </resources>
-`,s=o?`
+`,o=i?`
   private fun buildContactsPane(): LinearLayout {
     val card = makeCard()
     etSearch = makeInput("Tìm tên hoặc số...")
@@ -3265,7 +3265,7 @@ class MainActivity : Activity() {
       contactsContainer.addView(TextView(this).apply { text = "Không có liên hệ phù hợp."; setTextColor(Color.parseColor("#64748B")) })
     }
   }
-`:"",d=i?`
+`:"",d=a?`
   private fun buildCustomPane(): LinearLayout {
     val card = makeCard()
     card.addView(sectionTitle("Chủ đề"))
@@ -3363,7 +3363,7 @@ class MainActivity : Activity() {
   private var keySize = 17f
 
   private fun loadTheme() {
-    val light = prefs().getString("theme", "${r}") == "light"
+    val light = prefs().getString("theme", "${s}") == "light"
     cBg = if (light) "#F1F5F9" else "#0B1120"
     cCard = if (light) "#FFFFFF" else "#111C33"
     cSub = if (light) "#E2E8F0" else "#172542"
@@ -3382,13 +3382,13 @@ class MainActivity : Activity() {
       setPadding(dp(14), dp(14), dp(14), dp(14))
     }
     root.addView(TextView(this).apply {
-      text = "${Q(t.name)}"
+      text = "${K(t.name)}"
       textSize = 20f
       setTypeface(null, Typeface.BOLD)
       setTextColor(Color.parseColor(cAccent))
     })
     root.addView(TextView(this).apply {
-      text = "Máy tính cơ bản + Bàn phím quay số${o?" + Danh bạ":""}${i?" + Giao diện tùy chỉnh":""} (v${t.revisionNumber||1})"
+      text = "Máy tính cơ bản + Bàn phím quay số${i?" + Danh bạ":""}${a?" + Giao diện tùy chỉnh":""} (v${t.revisionNumber||1})"
       textSize = 12f
       setTextColor(Color.parseColor("#64748B"))
       setPadding(0, dp(2), 0, dp(10))
@@ -3407,8 +3407,8 @@ class MainActivity : Activity() {
     val names = ArrayList<String>()
     panes.add(buildCalcPane()); names.add("🧮 Máy tính")
     panes.add(buildDialPane()); names.add("📞 Quay số")
-${o?'    panes.add(buildContactsPane()); names.add("👥 Danh bạ")':""}
-${i?'    panes.add(buildCustomPane()); names.add("🎨 Tùy chỉnh")':""}
+${i?'    panes.add(buildContactsPane()); names.add("👥 Danh bạ")':""}
+${a?'    panes.add(buildCustomPane()); names.add("🎨 Tùy chỉnh")':""}
     for (i in panes.indices) {
       val b = makeTabBtn(names[i])
       b.setOnClickListener { switchTab(i) }
@@ -3419,7 +3419,7 @@ ${i?'    panes.add(buildCustomPane()); names.add("🎨 Tùy chỉnh")':""}
     setContentView(root)
     switchTab(prefs().getInt("tab", 0).coerceIn(0, panes.size - 1))
     renderHistory()
-${o?"    renderContacts()":""}
+${i?"    renderContacts()":""}
   }
 
   private fun switchTab(idx: Int) {
@@ -3519,7 +3519,7 @@ ${o?"    renderContacts()":""}
     card.addView(historyContainer)
     return card
   }
-${s}${d}
+${o}${d}
   private fun onCalcKey(k: String) {
     if (k == "📞") {
       val digits = tvDisplay.text.toString().replace(".", "")
@@ -3620,7 +3620,7 @@ ${s}${d}
     setOnClickListener { fn() }
   }
 }
-`;return{manifestXml:a,stringsXml:l,mainActivityKt:u}}function He(t){return t.domain==="gps_mock"?Oe(t):t.domain==="calculator_dialer"?Ge(t):Re(t)}function je(t){const e=et(t.name),n=et(t.description),o=`com.mrtsofthub.${t.pkgSlug}`,i=`* { box-sizing: border-box; }
+`;return{manifestXml:r,stringsXml:l,mainActivityKt:u}}function Se(t){return t.domain==="gps_mock"?Ce(t):t.domain==="calculator_dialer"?Te(t):ke(t)}function Le(t){const e=Y(t.name),n=Y(t.description),i=`com.mrtsofthub.${t.pkgSlug}`,a=`* { box-sizing: border-box; }
 body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 24px; }
 .app-shell { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .card { background: #111c33; border: 1px solid rgba(56,189,248,0.28); border-radius: 14px; padding: 18px; }
@@ -3679,10 +3679,10 @@ code { background: #020617; padding: 6px 10px; border-radius: 6px; display: bloc
       <div class="card">
         <h3>⚙ Hướng dẫn Cài đặt & Lệnh ADB nhanh</h3>
         <ol style="padding-left:18px;line-height:1.65;color:#cbd5e1;font-size:13px;">
-          ${t.guideSteps.map(d=>`<li>${et(d)}</li>`).join("")}
+          ${t.guideSteps.map(d=>`<li>${Y(d)}</li>`).join("")}
         </ol>
         <p class="muted">Lệnh ADB mở trực tiếp Tùy chọn nhà phát triển & cấp Mock Location:</p>
-        <code id="adb-cmd">adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS &amp;&amp; adb shell appops set ${o} android:mock_location allow</code>
+        <code id="adb-cmd">adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS &amp;&amp; adb shell appops set ${i} android:mock_location allow</code>
         <div class="row">
           <button id="btn-copy-adb">📋 Copy lệnh ADB</button>
           <a href="https://maps.google.com/?q=21.028511,105.852020" id="gmaps-link" target="_blank" rel="noopener" style="color:#38bdf8;font-size:13px;font-weight:700;">Mở Google Maps ↗</a>
@@ -3697,7 +3697,7 @@ code { background: #020617; padding: 6px 10px; border-radius: 6px; display: bloc
   <script type="module" src="./app.js"><\/script>
 </body>
 </html>
-`,s=`const KEY = 'mrt_gps_web_${t.slug}';
+`,o=`const KEY = 'mrt_gps_web_${t.slug}';
 const PRESETS = [
   ['Hà Nội', 21.028511, 105.852020],
   ['TP.HCM', 10.772110, 106.698278],
@@ -3774,7 +3774,7 @@ document.getElementById('btn-copy-adb').addEventListener('click', () => {
 
 updateMap();
 renderSaved();
-`;return{indexHtml:l,stylesCss:i,appJs:s}}const r=t.presetItems.slice(0,4).map((l,s)=>({id:`REC-${101+s}`,title:l,note:t.tagline,done:s===0})),c=`<!DOCTYPE html>
+`;return{indexHtml:l,stylesCss:a,appJs:o}}const s=t.presetItems.slice(0,4).map((l,o)=>({id:`REC-${101+o}`,title:l,note:t.tagline,done:o===0})),c=`<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -3785,7 +3785,7 @@ renderSaved();
 <body>
   <main class="app-shell">
     <header class="card">
-      <span class="badge">MRT SOFT HUB • ${et(t.domainLabel.toUpperCase())}</span>
+      <span class="badge">MRT SOFT HUB • ${Y(t.domainLabel.toUpperCase())}</span>
       <h1>${e}</h1>
       <p class="muted">${n}</p>
     </header>
@@ -3807,7 +3807,7 @@ renderSaved();
       <div class="card">
         <h3>✅ Quy trình & Yêu cầu</h3>
         <ul style="padding-left:18px;line-height:1.7;color:#cbd5e1;font-size:13px;">
-          ${t.guideSteps.map(l=>`<li>${et(l)}</li>`).join("")}
+          ${t.guideSteps.map(l=>`<li>${Y(l)}</li>`).join("")}
         </ul>
       </div>
     </section>
@@ -3815,9 +3815,9 @@ renderSaved();
   <script type="module" src="./app.js"><\/script>
 </body>
 </html>
-`,a=`const KEY = 'mrt_web_app_${t.slug}';
+`,r=`const KEY = 'mrt_web_app_${t.slug}';
 let rows = [];
-try { rows = JSON.parse(localStorage.getItem(KEY) || 'null') || ${JSON.stringify(r)}; } catch { rows = []; }
+try { rows = JSON.parse(localStorage.getItem(KEY) || 'null') || ${JSON.stringify(s)}; } catch { rows = []; }
 const listEl = document.getElementById('rows-list');
 const searchEl = document.getElementById('in-search');
 const kpiEl = document.getElementById('kpi-txt');
@@ -3865,89 +3865,89 @@ document.getElementById('btn-csv').addEventListener('click', () => {
   a.click();
 });
 render();
-`;return{indexHtml:c,stylesCss:i,appJs:a}}function At(t,e=null){return we(t,e)}var nt={};const Ve=ne(ee),M=h.resolve(process.cwd(),"projects"),vt=nt.MRT_APK_START_EXE||h.resolve(process.cwd(),"ApkStart","ApkStart.exe"),ft=nt.MRT_LOCAL_ONLY!=="0",ze="Chế độ CHỈ LOCALHOST đang bật: đã ngắt mọi kết nối GitHub (push, Cloud Build, Releases). Build & test hoàn toàn trên máy này.";function zt(){if(ft){const t=new Error(ze);throw t.statusCode=403,t}}function pt(t){return(t||"mrt-app").replace(/[đĐ]/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase().slice(0,36)||"mrt-app"}const Ue=new Set(["android","windows","web","ios"]);function yt(t){let e=String(t||"").trim();for(let n=0;n<3;n++){const o=e.match(/^(.*?)\s*\(([^()]*)\)\s*$/);if(!o)break;const i=o[2].trim();if(!i)break;const r=i.split(/[^A-Za-z]+/).filter(Boolean);if(r.length===0||!r.every(a=>Ue.has(a.toLowerCase())))break;const c=o[1].trim();if(!c)break;e=c}return e}function Pt(t){const e=t.split(/[^a-zA-Z0-9]+/).filter(Boolean).map(n=>n.charAt(0).toUpperCase()+n.slice(1)).join("");return e?/^[0-9]/.test(e)?`App${e}`:e:"MrtApp"}function $(t,e=M){const n=String(t||"").trim().toLowerCase();if(!/^[a-z0-9][a-z0-9-_]{0,60}$/.test(n))throw new Error(`Slug dự án không hợp lệ: ${t}`);const o=h.resolve(e),i=h.resolve(o,n);if(!i.startsWith(o+h.sep))throw new Error("Đường dẫn dự án nằm ngoài thư mục cho phép.");return{root:o,target:i,slug:n}}async function E(t,e,n=process.cwd(),o=12e4){try{const i=process.platform==="win32"&&/\.(bat|cmd)$/i.test(t),r=i?"cmd.exe":t,c=i?["/c",t,...e]:e,{stdout:a,stderr:l}=await Ve(r,c,{cwd:n,timeout:o,windowsHide:!0,maxBuffer:8*1024*1024});return{ok:!0,stdout:a.trim(),stderr:l.trim()}}catch(i){return{ok:!1,stdout:(i.stdout||"").toString().trim(),stderr:(i.stderr||i.message||"").toString().trim()}}}async function P(t){try{return await f.access(t),!0}catch{return!1}}async function Ut(){if((await E("gradle",["--version"],process.cwd(),15e3)).ok)return"gradle";const e=nt.USERPROFILE||nt.HOME||"";if(!e)return null;const n=h.join(e,".gradle","wrapper","dists");if(!await P(n))return null;let o=[];try{o=await f.readdir(n,{withFileTypes:!0})}catch{return null}const i=["gradle-8.9-bin","gradle-8.13-bin","gradle-8.14.3-bin"],r=o.filter(a=>a.isDirectory()&&/^gradle-8\./.test(a.name)).map(a=>a.name).sort((a,l)=>{const s=i.indexOf(a),d=i.indexOf(l);return s!==-1&&d!==-1?s-d:s!==-1?-1:d!==-1?1:l.localeCompare(a)}),c=process.platform==="win32"?"gradle.bat":"gradle";for(const a of r){const l=h.join(n,a);let s=[];try{s=await f.readdir(l,{withFileTypes:!0})}catch{continue}for(const d of s){if(!d.isDirectory())continue;const u=h.join(l,d.name);let m=[];try{m=await f.readdir(u,{withFileTypes:!0})}catch{continue}for(const g of m){if(!g.isDirectory())continue;const p=h.join(u,g.name,"bin",c);if(await P(p))return p}}}return null}function We(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")}async function Wt(){const t=nt.LOCALAPPDATA||"",e=[t?h.join(t,"Programs","Antigravity IDE","bin","antigravity-ide.cmd"):"",t?h.join(t,"Programs","Antigravity IDE","Antigravity IDE.exe"):"",t?h.join(t,"Programs","antigravity","Antigravity.exe"):""].filter(Boolean);for(const n of e)if(await P(n))return n;for(const n of["antigravity-ide","antigravity","agy","code"]){const o=await E(process.platform==="win32"?"where":"which",[n],process.cwd(),5e3);if(o.ok&&o.stdout)return o.stdout.split(/\r?\n/)[0].trim()}return""}async function qt(t=M){const[e,n,o,i,r,c]=await Promise.all([E("git",["--version"]),ft?Promise.resolve({ok:!1,stdout:"",stderr:""}):E("gh",["auth","status"]),E("dotnet",["--version"]),E("node",["-v"]),Ut(),Wt()]),a=nt.LOCALAPPDATA||"",l=[nt.ANDROID_HOME,nt.ANDROID_SDK_ROOT,a?h.join(a,"Android","Sdk"):""].filter(Boolean);let s="";for(const g of l)if(await P(g)){s=g;break}let d=null;const m=`${n.stdout}
-${n.stderr}`.match(/Logged in to github\.com account\s+([^\s(]+)/i);return m&&(d=m[1]),{projectsDir:h.resolve(t),git:{ok:e.ok,version:e.stdout},localOnly:ft,github:{ok:n.ok&&!!d,user:d,disabled:ft},dotnet:{ok:o.ok,version:o.stdout},node:{ok:i.ok,version:i.stdout},androidSdk:{ok:!!s,path:s},gradle:{ok:!!r,path:r||""},antigravity:{ok:!!c,path:c||""}}}async function en({name:t,description:e="",platforms:n=["windows","android"],warrantyMonths:o=24,revisionNote:i="",previousBlueprint:r=null,geminiApiKey:c="",providerConfig:a=null}={}){const l=(t||"MRT Smart App").trim(),s=pt(l),d=await ut({name:l,description:e,platforms:n,warrantyMonths:o,revisionNote:i,previousBlueprint:r,geminiApiKey:c,providerConfig:a});return{ok:!0,slug:s,blueprint:d,analyzedAt:d.analyzedAt,analysisSource:d.analysisSource||"rule-based",analysisProvider:d.analysisProvider||"",analysisModel:d.analysisModel||"",logs:[`[AI-ANALYST] ${d.analystAgent.name} (${d.analystAgent.code}) đã phân loại domain: ${d.domainLabel}`,`[AI-PLAN] Đề xuất ${d.programmingDirection.length} hướng lập trình & ${d.uiSpec.screens.length} màn hình UI (v${d.revisionNumber}).`]}}function Kt(t,e,n){var a,l,s,d,u,m,g,p;const o=((e==null?void 0:e.programmingDirection)||[]).map((v,w)=>`${w+1}. ${v}`).join(`
-`),i=((e==null?void 0:e.modules)||[]).map(v=>`- **${v.name}** (${v.owner}): ${v.detail}`).join(`
-`),r=(((a=e==null?void 0:e.uiSpec)==null?void 0:a.screens)||[]).map((v,w)=>`${w+1}. ${v}`).join(`
-`),c=((e==null?void 0:e.revisionHistory)||[]).map(v=>`- **v${v.revision}** (${v.at}): ${v.note} — _${v.summary}_`).join(`
+`;return{indexHtml:c,stylesCss:a,appJs:r}}function mt(t,e=null){return ie(t,e)}var J={};const Ae=Gt(Rt),M=h.resolve(process.cwd(),"projects"),st=J.MRT_APK_START_EXE||h.resolve(process.cwd(),"ApkStart","ApkStart.exe"),lt=J.MRT_LOCAL_ONLY!=="0",_e="Chế độ CHỈ LOCALHOST đang bật: đã ngắt mọi kết nối GitHub (push, Cloud Build, Releases). Build & test hoàn toàn trên máy này.";function _t(){if(lt){const t=new Error(_e);throw t.statusCode=403,t}}function pt(t){return(t||"mrt-app").replace(/[đĐ]/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase().slice(0,36)||"mrt-app"}function bt(t){const e=t.split(/[^a-zA-Z0-9]+/).filter(Boolean).map(n=>n.charAt(0).toUpperCase()+n.slice(1)).join("");return e?/^[0-9]/.test(e)?`App${e}`:e:"MrtApp"}function R(t,e=M){const n=String(t||"").trim().toLowerCase();if(!/^[a-z0-9][a-z0-9-_]{0,60}$/.test(n))throw new Error(`Slug dự án không hợp lệ: ${t}`);const i=h.resolve(e),a=h.resolve(i,n);if(!a.startsWith(i+h.sep))throw new Error("Đường dẫn dự án nằm ngoài thư mục cho phép.");return{root:i,target:a,slug:n}}async function L(t,e,n=process.cwd(),i=12e4){try{const a=process.platform==="win32"&&/\.(bat|cmd)$/i.test(t),s=a?"cmd.exe":t,c=a?["/c",t,...e]:e,{stdout:r,stderr:l}=await Ae(s,c,{cwd:n,timeout:i,windowsHide:!0,maxBuffer:8*1024*1024});return{ok:!0,stdout:r.trim(),stderr:l.trim()}}catch(a){return{ok:!1,stdout:(a.stdout||"").toString().trim(),stderr:(a.stderr||a.message||"").toString().trim()}}}async function T(t){try{return await b.access(t),!0}catch{return!1}}async function Pt(){if((await L("gradle",["--version"],process.cwd(),15e3)).ok)return"gradle";const e=J.USERPROFILE||J.HOME||"";if(!e)return null;const n=h.join(e,".gradle","wrapper","dists");if(!await T(n))return null;let i=[];try{i=await b.readdir(n,{withFileTypes:!0})}catch{return null}const a=["gradle-8.9-bin","gradle-8.13-bin","gradle-8.14.3-bin"],s=i.filter(r=>r.isDirectory()&&/^gradle-8\./.test(r.name)).map(r=>r.name).sort((r,l)=>{const o=a.indexOf(r),d=a.indexOf(l);return o!==-1&&d!==-1?o-d:o!==-1?-1:d!==-1?1:l.localeCompare(r)}),c=process.platform==="win32"?"gradle.bat":"gradle";for(const r of s){const l=h.join(n,r);let o=[];try{o=await b.readdir(l,{withFileTypes:!0})}catch{continue}for(const d of o){if(!d.isDirectory())continue;const u=h.join(l,d.name);let m=[];try{m=await b.readdir(u,{withFileTypes:!0})}catch{continue}for(const g of m){if(!g.isDirectory())continue;const p=h.join(u,g.name,"bin",c);if(await T(p))return p}}}return null}function Pe(t){return String(t||"").replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\r?\n/g," ")}async function Et(){const t=J.LOCALAPPDATA||"",e=[t?h.join(t,"Programs","Antigravity IDE","bin","antigravity-ide.cmd"):"",t?h.join(t,"Programs","Antigravity IDE","Antigravity IDE.exe"):"",t?h.join(t,"Programs","antigravity","Antigravity.exe"):""].filter(Boolean);for(const n of e)if(await T(n))return n;for(const n of["antigravity-ide","antigravity","agy","code"]){const i=await L(process.platform==="win32"?"where":"which",[n],process.cwd(),5e3);if(i.ok&&i.stdout)return i.stdout.split(/\r?\n/)[0].trim()}return""}async function Dt(t=M){const[e,n,i,a,s,c]=await Promise.all([L("git",["--version"]),lt?Promise.resolve({ok:!1,stdout:"",stderr:""}):L("gh",["auth","status"]),L("dotnet",["--version"]),L("node",["-v"]),Pt(),Et()]),r=J.LOCALAPPDATA||"",l=[J.ANDROID_HOME,J.ANDROID_SDK_ROOT,r?h.join(r,"Android","Sdk"):""].filter(Boolean);let o="";for(const g of l)if(await T(g)){o=g;break}let d=null;const m=`${n.stdout}
+${n.stderr}`.match(/Logged in to github\.com account\s+([^\s(]+)/i);return m&&(d=m[1]),{projectsDir:h.resolve(t),git:{ok:e.ok,version:e.stdout},localOnly:lt,github:{ok:n.ok&&!!d,user:d,disabled:lt},dotnet:{ok:i.ok,version:i.stdout},node:{ok:a.ok,version:a.stdout},androidSdk:{ok:!!o,path:o},gradle:{ok:!!s,path:s||""},antigravity:{ok:!!c,path:c||""}}}async function Ve({name:t,description:e="",platforms:n=["windows","android"],warrantyMonths:i=24,revisionNote:a="",previousBlueprint:s=null,geminiApiKey:c="",providerConfig:r=null}={}){const l=(t||"MRT Smart App").trim(),o=pt(l),d=await at({name:l,description:e,platforms:n,warrantyMonths:i,revisionNote:a,previousBlueprint:s,geminiApiKey:c,providerConfig:r});return{ok:!0,slug:o,blueprint:d,analyzedAt:d.analyzedAt,logs:[`[AI-ANALYST] ${d.analystAgent.name} (${d.analystAgent.code}) đã phân loại domain: ${d.domainLabel}`,`[AI-PLAN] Đề xuất ${d.programmingDirection.length} hướng lập trình & ${d.uiSpec.screens.length} màn hình UI (v${d.revisionNumber}).`]}}function Bt(t,e,n){const i=(e?.programmingDirection||[]).map((r,l)=>`${l+1}. ${r}`).join(`
+`),a=(e?.modules||[]).map(r=>`- **${r.name}** (${r.owner}): ${r.detail}`).join(`
+`),s=(e?.uiSpec?.screens||[]).map((r,l)=>`${l+1}. ${r}`).join(`
+`),c=(e?.revisionHistory||[]).map(r=>`- **v${r.revision}** (${r.at}): ${r.note} — _${r.summary}_`).join(`
 `);return`# Kế hoạch & Hướng Lập Trình — ${t}
 
-- **AI Phân tích**: ${((l=e==null?void 0:e.analystAgent)==null?void 0:l.name)||"Minh Thư"} (${((s=e==null?void 0:e.analystAgent)==null?void 0:s.code)||"AGENT-BA-02"})
-- **Kiến trúc sư**: ${((d=e==null?void 0:e.architectAgent)==null?void 0:d.name)||"Huy Hoàng"} (${((u=e==null?void 0:e.architectAgent)==null?void 0:u.code)||"AGENT-ARC-04"})
-- **UX/UI**: ${((m=e==null?void 0:e.uxAgent)==null?void 0:m.name)||"Quốc Anh"} (${((g=e==null?void 0:e.uxAgent)==null?void 0:g.code)||"AGENT-UX-03"})
-- **Domain**: ${(e==null?void 0:e.domainLabel)||"General"} (\`${(e==null?void 0:e.domain)||""}\`)
+- **AI Phân tích**: ${e?.analystAgent?.name||"Minh Thư"} (${e?.analystAgent?.code||"AGENT-BA-02"})
+- **Kiến trúc sư**: ${e?.architectAgent?.name||"Huy Hoàng"} (${e?.architectAgent?.code||"AGENT-ARC-04"})
+- **UX/UI**: ${e?.uxAgent?.name||"Quốc Anh"} (${e?.uxAgent?.code||"AGENT-UX-03"})
+- **Domain**: ${e?.domainLabel||"General"} (\`${e?.domain||""}\`)
 - **Nền tảng**: ${n.join(", ")}
-- **Phiên bản thiết kế**: v${(e==null?void 0:e.revisionNumber)||1} (Theme: ${((p=e==null?void 0:e.uiSpec)==null?void 0:p.theme)||"dark"})
+- **Phiên bản thiết kế**: v${e?.revisionNumber||1} (Theme: ${e?.uiSpec?.theme||"dark"})
 
 ## Tóm tắt bài toán
-${(e==null?void 0:e.problemSummary)||t}
+${e?.problemSummary||t}
 
 ## Hướng lập trình cụ thể
-${o}
-
-## Module & Phân công AI Agent
 ${i}
 
+## Module & Phân công AI Agent
+${a}
+
 ## Màn hình giao diện
-${r}
+${s}
 
 ## Lịch sử chỉnh sửa
 ${c||"- Khởi tạo v1"}
-`}function Jt(t,e=[]){const n=Array.isArray(e)&&e.length>0?e.map((o,i)=>`| ${i+1} | ${o.timeStr||o.at||"-"} | ${o.from||"-"} → ${o.to||"-"} | ${o.stage||o.action||"-"} | ${o.durationLabel||"-"} | ${o.status||"DONE"} |`).join(`
+`}function Nt(t,e=[]){const n=Array.isArray(e)&&e.length>0?e.map((i,a)=>`| ${a+1} | ${i.timeStr||i.at||"-"} | ${i.from||"-"} → ${i.to||"-"} | ${i.stage||i.action||"-"} | ${i.durationLabel||"-"} | ${i.status||"DONE"} |`).join(`
 `):"| 1 | Khởi tạo | Leader MRT → AI Team | Khởi tạo & scaffold | - | DONE |";return`# Lịch sử Thời gian Bàn giao — ${t}
 
 | # | Thời gian | Bàn giao | Nội dung | Thời lượng | Trạng thái |
 |---|---|---|---|---|---|
 `+n+`
-`}async function St({name:t,platforms:e=["windows","android"],description:n="",warrantyMonths:o=24,slugOverride:i=null,geminiApiKey:r="",blueprint:c=null,handoffs:a=[],baseDir:l=M}){var j,st,Z,lt;const s=(t||"MRT Smart App").trim(),d=yt(s),u=i?$(i,l).slug:pt(d),{target:m}=$(u,l),g=Pt(u),p=u.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",v=Array.isArray(e)&&e.length>0?e:["windows"],w=[],y=[];let b=null;const C=h.join(m,"project.meta.json");if(await P(C))try{b=JSON.parse(await f.readFile(C,"utf8"))}catch{b=null}const x=c||await ut({name:s,description:n,platforms:v,warrantyMonths:o,previousBlueprint:null,geminiApiKey:r}),k=Number(x.revisionNumber)>1;b&&!k&&(await f.rm(h.join(m,"release"),{recursive:!0,force:!0}),await f.rm(h.join(m,"ui-preview"),{recursive:!0,force:!0}),b=null);const _=xt({name:s,slug:u,safeId:g,pkgSlug:p,description:n,platforms:v,warrantyMonths:o,blueprint:x}),B=await Ae({name:s,description:n,domain:_.domain,geminiApiKey:r}),T=xt({name:s,slug:u,safeId:g,pkgSlug:p,description:n,platforms:v,warrantyMonths:o,aiSpec:B,blueprint:x}),D=T.bullets;y.push(`[SPEC] Phân loại ứng dụng: ${T.domainLabel} (${T.domain}) • v${x.revisionNumber||1}${B?" + AI Gemini Spec":""}`),await f.mkdir(m,{recursive:!0}),await f.mkdir(h.join(m,"docs"),{recursive:!0});const A=async(L,R)=>{const V=h.join(m,L);await f.mkdir(h.dirname(V),{recursive:!0}),await f.writeFile(V,R,"utf8"),w.push(L)};await A(".gitignore",`bin/
+`}async function ht({name:t,platforms:e=["windows","android"],description:n="",warrantyMonths:i=24,slugOverride:a=null,geminiApiKey:s="",blueprint:c=null,handoffs:r=[],baseDir:l=M}){const o=(t||"MRT Smart App").trim(),d=a?R(a,l).slug:pt(o),{target:u}=R(d,l),m=bt(d),g=d.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",p=Array.isArray(e)&&e.length>0?e:["windows"],x=[],w=[];let v=null;const f=h.join(u,"project.meta.json");if(await T(f))try{v=JSON.parse(await b.readFile(f,"utf8"))}catch{v=null}const k=c||await at({name:o,description:n,platforms:p,warrantyMonths:i,previousBlueprint:null,geminiApiKey:s}),A=Number(k.revisionNumber)>1;v&&!A&&(await b.rm(h.join(u,"release"),{recursive:!0,force:!0}),await b.rm(h.join(u,"ui-preview"),{recursive:!0,force:!0}),v=null);const S=dt({name:o,slug:d,safeId:m,pkgSlug:g,description:n,platforms:p,warrantyMonths:i,blueprint:k}),P=await ue({name:o,description:n,domain:S.domain,geminiApiKey:s}),_=dt({name:o,slug:d,safeId:m,pkgSlug:g,description:n,platforms:p,warrantyMonths:i,aiSpec:P,blueprint:k}),$=_.bullets;w.push(`[SPEC] Phân loại ứng dụng: ${_.domainLabel} (${_.domain}) • v${k.revisionNumber||1}${P?" + AI Gemini Spec":""}`),await b.mkdir(u,{recursive:!0}),await b.mkdir(h.join(u,"docs"),{recursive:!0});const y=async(E,I)=>{const z=h.join(u,E);await b.mkdir(h.dirname(z),{recursive:!0}),await b.writeFile(z,I,"utf8"),x.push(E)};await y(".gitignore",`bin/
 obj/
 release/
 node_modules/
 .gradle/
 build/
 *.user
-`),await A("README.md",`# ${s}
+`),await y("README.md",`# ${o}
 
 Khởi tạo tự động bởi **MRT SOFT HUB — Xưởng Phần Mềm 3D**.
 
-- **Nền tảng**: ${v.join(", ")}
-- **Bảo hành SLA**: ${o} tháng
-- **Thư mục**: \`${m}\`
+- **Nền tảng**: ${p.join(", ")}
+- **Bảo hành SLA**: ${i} tháng
+- **Thư mục**: \`${u}\`
 
 ## Yêu cầu ban đầu
-${n||s}
-`),await A("docs/SRS.md",`# Đặc tả Yêu cầu Phần mềm (SRS) — ${s}
+${n||o}
+`),await y("docs/SRS.md",`# Đặc tả Yêu cầu Phần mềm (SRS) — ${o}
 
 ## 1. Mục tiêu
-${n||s}
+${n||o}
 
 ## 2. Nền tảng mục tiêu
-${v.map(L=>`- ${L.toUpperCase()}`).join(`
+${p.map(E=>`- ${E.toUpperCase()}`).join(`
 `)}
 
 ## 3. Tính năng cốt lõi
-${D.map((L,R)=>`${R+1}. ${L}`).join(`
+${$.map((E,I)=>`${I+1}. ${E}`).join(`
 `)}
 
 ## 4. Chính sách bảo hành
-- Thời hạn: ${o} tháng (SLA 99.98%)
-`),await A("docs/ARCHITECTURE.md",`# Kiến trúc Hệ thống — ${s}
+- Thời hạn: ${i} tháng (SLA 99.98%)
+`),await y("docs/ARCHITECTURE.md",`# Kiến trúc Hệ thống — ${o}
 
-- **Windows**: C# .NET 10 WinForms Desktop (\`windows/${g}.csproj\`)
+- **Windows**: C# .NET 10 WinForms Desktop (\`windows/${m}.csproj\`)
 - **Web**: HTML5 / CSS3 / ES Module (\`web/\`)
 - **Android**: Kotlin (\`android/\`)
 - **Live UI Preview**: \`ui-preview/index.html\`
 - **Đóng gói phát hành**: \`release/\`
-`),await A("docs/PROGRAMMING_PLAN.md",Kt(s,x,v)),await A("docs/HANDOFF_TIMELINE.md",Jt(s,a));const H=At(T,x);await A("ui-preview/index.html",H),y.push(`[UI-PREVIEW] Đã dựng giao diện tương tác trực tiếp (v${x.revisionNumber||1}) tại ui-preview/index.html`);const U=(x.programmingDirection||[]).map((L,R)=>`${R+1}. ${L}`).join(`
-`);if(await A("ANTIGRAVITY_BRIEF.md",`# Antigravity Development Brief — ${s}
+`),await y("docs/PROGRAMMING_PLAN.md",Bt(o,k,p)),await y("docs/HANDOFF_TIMELINE.md",Nt(o,r));const H=mt(_,k);await y("ui-preview/index.html",H),w.push(`[UI-PREVIEW] Đã dựng giao diện tương tác trực tiếp (v${k.revisionNumber||1}) tại ui-preview/index.html`);const j=(k.programmingDirection||[]).map((E,I)=>`${I+1}. ${E}`).join(`
+`);if(await y("ANTIGRAVITY_BRIEF.md",`# Antigravity Development Brief — ${o}
 
-Mở thư mục \`${m}\` trong **Antigravity IDE** và dùng prompt sau để tiếp tục code sâu hơn:
+Mở thư mục \`${u}\` trong **Antigravity IDE** và dùng prompt sau để tiếp tục code sâu hơn:
 
-> Hãy đọc \`docs/PROGRAMMING_PLAN.md\`, \`docs/SRS.md\` và mã nguồn hiện có trong thư mục này (${v.join(", ")}). Giao diện đã được chốt ở phiên bản v${x.revisionNumber||1} (tham chiếu \`ui-preview/index.html\`). Hãy tiếp tục hoàn thiện nghiệp vụ, lưu trữ dữ liệu cục bộ và kiểm thử tự động.
+> Hãy đọc \`docs/PROGRAMMING_PLAN.md\`, \`docs/SRS.md\` và mã nguồn hiện có trong thư mục này (${p.join(", ")}). Giao diện đã được chốt ở phiên bản v${k.revisionNumber||1} (tham chiếu \`ui-preview/index.html\`). Hãy tiếp tục hoàn thiện nghiệp vụ, lưu trữ dữ liệu cục bộ và kiểm thử tự động.
 
 ## Hướng lập trình đã phân tích
-${U}
-`+Qt(x)),v.includes("windows")){const L=`<Project Sdk="Microsoft.NET.Sdk">
+${j}
+`+Ft(k)),p.includes("windows")){const E=`<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -3955,7 +3955,7 @@ ${U}
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <AssemblyName>${g}</AssemblyName>
+    <AssemblyName>${m}</AssemblyName>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -3963,7 +3963,7 @@ ${U}
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 </Project>
-`,R=`namespace ${g};
+`,I=`namespace ${m};
 
 internal static class Program
 {
@@ -3974,7 +3974,7 @@ internal static class Program
         Application.Run(new MainForm());
     }
 }
-`,V=$e(T);await A(`windows/${g}.csproj`,L),await A("windows/Program.cs",R),await A("windows/MainForm.cs",V),y.push(`[WIN] Tạo ứng dụng C# .NET 10 WinForms đầy đủ nghiệp vụ (${T.domainLabel}) tại windows/${g}.csproj`)}if(v.includes("web")){const L=je(T);await A("web/package.json",JSON.stringify({name:`${u}-web`,version:"1.0.0",private:!0,type:"module"},null,2)),await A("web/index.html",L.indexHtml),await A("web/styles.css",L.stylesCss),await A("web/app.js",L.appJs),y.push(`[WEB] Tạo ứng dụng Web (${T.domainLabel}) tại web/index.html`)}if(v.includes("android")){const L=await qt(l),R=He(T);await A("android/settings.gradle.kts",`pluginManagement {
+`,z=we(_);await y(`windows/${m}.csproj`,E),await y("windows/Program.cs",I),await y("windows/MainForm.cs",z),w.push(`[WIN] Tạo ứng dụng C# .NET 10 WinForms đầy đủ nghiệp vụ (${_.domainLabel}) tại windows/${m}.csproj`)}if(p.includes("web")){const E=Le(_);await y("web/package.json",JSON.stringify({name:`${d}-web`,version:"1.0.0",private:!0,type:"module"},null,2)),await y("web/index.html",E.indexHtml),await y("web/styles.css",E.stylesCss),await y("web/app.js",E.appJs),w.push(`[WEB] Tạo ứng dụng Web (${_.domainLabel}) tại web/index.html`)}if(p.includes("android")){const E=await Dt(l),I=Se(_);await y("android/settings.gradle.kts",`pluginManagement {
   repositories {
     google()
     mavenCentral()
@@ -3989,25 +3989,25 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "${g}"
+rootProject.name = "${m}"
 include(":app")
-`),await A("android/gradle.properties",`org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+`),await y("android/gradle.properties",`org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
 android.useAndroidX=true
 kotlin.code.style=official
-`),await A("android/build.gradle.kts",`plugins {
+`),await y("android/build.gradle.kts",`plugins {
   id("com.android.application") version "8.7.2" apply false
   id("org.jetbrains.kotlin.android") version "2.0.21" apply false
 }
-`),await A("android/app/build.gradle.kts",`plugins {
+`),await y("android/app/build.gradle.kts",`plugins {
   id("com.android.application")
   id("org.jetbrains.kotlin.android")
 }
 
 android {
-  namespace = "com.mrtsofthub.${p}"
+  namespace = "com.mrtsofthub.${g}"
   compileSdk = 35
   defaultConfig {
-    applicationId = "com.mrtsofthub.${p}"
+    applicationId = "com.mrtsofthub.${g}"
     minSdk = 26
     targetSdk = 35
     versionCode = 1
@@ -4021,22 +4021,22 @@ android {
     jvmTarget = "17"
   }
 }
-`),await A("android/app/src/main/res/values/strings.xml",R.stringsXml);let V=R.manifestXml;const at=(j=x.uiSpec)==null?void 0:j.appIcon;if(at&&/^assets\/icon-[a-z0-9]+\.(png|jpg|webp)$/.test(at)){const it=h.join(m,"ui-preview",at);if(await P(it)){const ct=h.join(m,"android/app/src/main/res/drawable");await f.mkdir(ct,{recursive:!0});for(const bt of["png","jpg","webp"])await f.rm(h.join(ct,`ic_launcher.${bt}`),{force:!0});const ht=at.split(".").pop();await f.copyFile(it,h.join(ct,`ic_launcher.${ht}`)),w.push(`android/app/src/main/res/drawable/ic_launcher.${ht}`),V=V.replace("<application ",'<application android:icon="@drawable/ic_launcher" '),y.push("[ANDROID] Đã đóng gói icon ứng dụng từ ảnh Gemini.")}}if(await A("android/app/src/main/AndroidManifest.xml",V),await A(`android/app/src/main/java/com/mrtsofthub/${p}/MainActivity.kt`,R.mainActivityKt),L.androidSdk.ok){const it=L.androidSdk.path.replace(/\\/g,"\\\\");await A("android/local.properties",`sdk.dir=${it}
-`)}y.push(`[ANDROID] Tạo ứng dụng Kotlin Android đầy đủ (${T.domainLabel}) tại android/app/src/main/java/com/mrtsofthub/${p}/MainActivity.kt`)}v.includes("ios")&&(await A("ios/App.swift",`import SwiftUI
+`),await y("android/app/src/main/res/values/strings.xml",I.stringsXml);let z=I.manifestXml;const B=k.uiSpec?.appIcon;if(B&&/^assets\/icon-[a-z0-9]+\.(png|jpg|webp)$/.test(B)){const C=h.join(u,"ui-preview",B);if(await T(C)){const G=h.join(u,"android/app/src/main/res/drawable");await b.mkdir(G,{recursive:!0});for(const O of["png","jpg","webp"])await b.rm(h.join(G,`ic_launcher.${O}`),{force:!0});const U=B.split(".").pop();await b.copyFile(C,h.join(G,`ic_launcher.${U}`)),x.push(`android/app/src/main/res/drawable/ic_launcher.${U}`),z=z.replace("<application ",'<application android:icon="@drawable/ic_launcher" '),w.push("[ANDROID] Đã đóng gói icon ứng dụng từ ảnh Gemini.")}}if(await y("android/app/src/main/AndroidManifest.xml",z),await y(`android/app/src/main/java/com/mrtsofthub/${g}/MainActivity.kt`,I.mainActivityKt),E.androidSdk.ok){const C=E.androidSdk.path.replace(/\\/g,"\\\\");await y("android/local.properties",`sdk.dir=${C}
+`)}w.push(`[ANDROID] Tạo ứng dụng Kotlin Android đầy đủ (${_.domainLabel}) tại android/app/src/main/java/com/mrtsofthub/${g}/MainActivity.kt`)}p.includes("ios")&&(await y("ios/App.swift",`import SwiftUI
 
 @main
-struct ${g}App: App {
+struct ${m}App: App {
   var body: some Scene {
     WindowGroup {
-      Text("${We(s)} — MRT SOFT HUB")
+      Text("${Pe(o)} — MRT SOFT HUB")
     }
   }
 }
-`),y.push("[IOS] Tạo mã nguồn SwiftUI tại ios/App.swift"));const O={name:d,slug:u,safeId:g,domain:T.domain,domainLabel:T.domainLabel,platforms:v,description:n||s,warrantyMonths:Number(o)||24,createdAt:(b==null?void 0:b.createdAt)||new Date().toISOString(),lastBuildAt:(b==null?void 0:b.lastBuildAt)||null,outputs:(b==null?void 0:b.outputs)||[],githubUrl:(b==null?void 0:b.githubUrl)||null,previewUrl:`/preview/${u}/`,blueprint:x,workflow:{status:"scaffolded",revision:x.revisionNumber||1,handoffs:Array.isArray(a)&&a.length>0?a:((st=b==null?void 0:b.workflow)==null?void 0:st.handoffs)||[],approvedAt:((Z=b==null?void 0:b.workflow)==null?void 0:Z.approvedAt)||null,codeRoomDeliveredAt:((lt=b==null?void 0:b.workflow)==null?void 0:lt.codeRoomDeliveredAt)||null}};return await A("project.meta.json",JSON.stringify(O,null,2)),await P(h.join(m,".git"))||(await E("git",["init","-b","main"],m)).ok&&(await E("git",["add","-A"],m),await E("git",["commit","-m",`feat: khởi tạo ${s} từ MRT SOFT HUB`],m),y.push("[GIT] Đã khởi tạo Git repo & tạo commit đầu tiên")),{ok:!0,slug:u,projectDir:m,filesCreated:w,previewUrl:`/preview/${u}/`,blueprint:x,meta:O,logs:y}}async function qe({slug:t,baseDir:e=M}){const{target:n,slug:o}=$(t,e),i=h.join(n,"project.meta.json");if(!await P(i))throw new Error(`Không tìm thấy dự án "${o}" trong ${n}`);const r=JSON.parse(await f.readFile(i,"utf8")),c=h.join(n,"release");await f.mkdir(c,{recursive:!0});const a=[],l=[];let s=!0;if(r.platforms.includes("windows")){const u=h.join(n,"windows"),m=`${r.safeId}.csproj`,g=h.join(c,"windows");await f.rm(g,{recursive:!0,force:!0}),await f.mkdir(g,{recursive:!0}),l.push(`[WIN] Đang biên dịch Single-File dotnet publish ${m} -c Release -r win-x64 ...`);const p=await E("dotnet",["publish",m,"-c","Release","-r","win-x64","--self-contained","false","-p:PublishSingleFile=true","-p:IncludeNativeLibrariesForSelfExtract=true","-p:DebugType=none","-p:DebugSymbols=false","-o",g,"--nologo"],u,18e4);if(p.ok){const v=h.join(g,`${r.safeId}.exe`);if(await P(v)){const w=await f.stat(v);a.push({platform:"windows",file:`release/windows/${r.safeId}.exe`,fullPath:v,sizeBytes:w.size,status:"BUILT"}),l.push(`[WIN] THÀNH CÔNG: ${v} (${Math.round(w.size/1024)} KB)`)}else s=!1,l.push("[WIN] Lỗi: Không thấy file .exe đầu ra sau khi publish.")}else s=!1,l.push(`[WIN] Lỗi biên dịch: ${p.stderr||p.stdout}`)}if(r.platforms.includes("web")){const u=h.join(n,"web"),m=h.join(c,"web"),g=await E("node",["--check","app.js"],u);g.ok?(await f.cp(u,m,{recursive:!0}),a.push({platform:"web",file:"release/web/index.html",fullPath:h.join(m,"index.html"),sizeBytes:0,status:"BUILT"}),l.push(`[WEB] THÀNH CÔNG: Đã kiểm tra & đóng gói web tại ${m}`)):(s=!1,l.push(`[WEB] Lỗi cú pháp JS: ${g.stderr}`))}if(r.platforms.includes("android")){const u=h.join(n,"android"),m=h.join(u,"app","src","main","AndroidManifest.xml");if(await P(m)){const g=process.platform==="win32"?"gradlew.bat":"gradlew",p=h.join(u,g),w=await P(p)?p:await Ut(),y=await qt(e);if(w&&y.androidSdk.ok){const b=y.androidSdk.path.replace(/\\/g,"\\\\"),C=h.join(u,"local.properties");await P(C)||await f.writeFile(C,`sdk.dir=${b}
-`,"utf8"),l.push(`[ANDROID] Đang biên dịch APK bằng Gradle (${h.basename(w)})...`);const x=await E(w,["assembleDebug","--no-daemon"],u,24e4),k=h.join(u,"app","build","outputs","apk","debug","app-debug.apk");if(x.ok&&await P(k)){const _=h.join(c,"android");await f.mkdir(_,{recursive:!0});const B=`${r.safeId}-debug.apk`,T=h.join(_,B);await f.copyFile(k,T);const D=await f.stat(T);a.push({platform:"android",file:`release/android/${B}`,fullPath:T,sizeBytes:D.size,status:"BUILT"}),l.push(`[ANDROID] THÀNH CÔNG: ${T} (${Math.round(D.size/1024)} KB)`)}else s=!1,l.push(`[ANDROID] Lỗi biên dịch Gradle: ${x.stderr||x.stdout}`)}else a.push({platform:"android",file:"android/app/src/main/AndroidManifest.xml",fullPath:u,sizeBytes:0,status:"SOURCE_READY"}),l.push(`[ANDROID] Chưa tìm thấy Gradle/SDK hoàn chỉnh; mã nguồn Kotlin sẵn sàng mở bằng Android Studio tại ${u}`)}}const d=a.map(u=>u.platform==="web"&&u.status==="BUILT"?{...u,testUrl:`/preview/${o}/`}:u.status==="BUILT"?{...u,testUrl:`/api/factory/download?slug=${encodeURIComponent(o)}&file=${encodeURIComponent(u.file)}`}:u);return r.lastBuildAt=new Date().toISOString(),r.outputs=d,r.previewUrl=`/preview/${o}/`,r.workflow={...r.workflow||{},status:s?"awaiting_review":"build_error",lastBuildAt:r.lastBuildAt},await f.writeFile(i,JSON.stringify(r,null,2),"utf8"),await f.writeFile(h.join(n,"docs","BUILD_REPORT.md"),`# Báo cáo Build — ${r.name}
+`),w.push("[IOS] Tạo mã nguồn SwiftUI tại ios/App.swift"));const W={name:o,slug:d,safeId:m,domain:_.domain,domainLabel:_.domainLabel,platforms:p,description:n||o,warrantyMonths:Number(i)||24,createdAt:v?.createdAt||new Date().toISOString(),lastBuildAt:v?.lastBuildAt||null,outputs:v?.outputs||[],githubUrl:v?.githubUrl||null,previewUrl:`/preview/${d}/`,blueprint:k,workflow:{status:"scaffolded",revision:k.revisionNumber||1,handoffs:Array.isArray(r)&&r.length>0?r:v?.workflow?.handoffs||[],approvedAt:v?.workflow?.approvedAt||null,codeRoomDeliveredAt:v?.workflow?.codeRoomDeliveredAt||null}};return await y("project.meta.json",JSON.stringify(W,null,2)),await T(h.join(u,".git"))||(await L("git",["init","-b","main"],u)).ok&&(await L("git",["add","-A"],u),await L("git",["commit","-m",`feat: khởi tạo ${o} từ MRT SOFT HUB`],u),w.push("[GIT] Đã khởi tạo Git repo & tạo commit đầu tiên")),{ok:!0,slug:d,projectDir:u,filesCreated:x,previewUrl:`/preview/${d}/`,blueprint:k,meta:W,logs:w}}async function Ee({slug:t,baseDir:e=M}){const{target:n,slug:i}=R(t,e),a=h.join(n,"project.meta.json");if(!await T(a))throw new Error(`Không tìm thấy dự án "${i}" trong ${n}`);const s=JSON.parse(await b.readFile(a,"utf8")),c=h.join(n,"release");await b.mkdir(c,{recursive:!0});const r=[],l=[];let o=!0;if(s.platforms.includes("windows")){const u=h.join(n,"windows"),m=`${s.safeId}.csproj`,g=h.join(c,"windows");await b.rm(g,{recursive:!0,force:!0}),await b.mkdir(g,{recursive:!0}),l.push(`[WIN] Đang biên dịch Single-File dotnet publish ${m} -c Release -r win-x64 ...`);const p=await L("dotnet",["publish",m,"-c","Release","-r","win-x64","--self-contained","false","-p:PublishSingleFile=true","-p:IncludeNativeLibrariesForSelfExtract=true","-p:DebugType=none","-p:DebugSymbols=false","-o",g,"--nologo"],u,18e4);if(p.ok){const x=h.join(g,`${s.safeId}.exe`);if(await T(x)){const w=await b.stat(x);r.push({platform:"windows",file:`release/windows/${s.safeId}.exe`,fullPath:x,sizeBytes:w.size,status:"BUILT"}),l.push(`[WIN] THÀNH CÔNG: ${x} (${Math.round(w.size/1024)} KB)`)}else o=!1,l.push("[WIN] Lỗi: Không thấy file .exe đầu ra sau khi publish.")}else o=!1,l.push(`[WIN] Lỗi biên dịch: ${p.stderr||p.stdout}`)}if(s.platforms.includes("web")){const u=h.join(n,"web"),m=h.join(c,"web"),g=await L("node",["--check","app.js"],u);g.ok?(await b.cp(u,m,{recursive:!0}),r.push({platform:"web",file:"release/web/index.html",fullPath:h.join(m,"index.html"),sizeBytes:0,status:"BUILT"}),l.push(`[WEB] THÀNH CÔNG: Đã kiểm tra & đóng gói web tại ${m}`)):(o=!1,l.push(`[WEB] Lỗi cú pháp JS: ${g.stderr}`))}if(s.platforms.includes("android")){const u=h.join(n,"android"),m=h.join(u,"app","src","main","AndroidManifest.xml");if(await T(m)){const g=process.platform==="win32"?"gradlew.bat":"gradlew",p=h.join(u,g),w=await T(p)?p:await Pt(),v=await Dt(e);if(w&&v.androidSdk.ok){const f=v.androidSdk.path.replace(/\\/g,"\\\\"),k=h.join(u,"local.properties");await T(k)||await b.writeFile(k,`sdk.dir=${f}
+`,"utf8"),l.push(`[ANDROID] Đang biên dịch APK bằng Gradle (${h.basename(w)})...`);const A=await L(w,["assembleDebug","--no-daemon"],u,24e4),S=h.join(u,"app","build","outputs","apk","debug","app-debug.apk");if(A.ok&&await T(S)){const P=h.join(c,"android");await b.mkdir(P,{recursive:!0});const _=`${s.safeId}-debug.apk`,$=h.join(P,_);await b.copyFile(S,$);const y=await b.stat($);r.push({platform:"android",file:`release/android/${_}`,fullPath:$,sizeBytes:y.size,status:"BUILT"}),l.push(`[ANDROID] THÀNH CÔNG: ${$} (${Math.round(y.size/1024)} KB)`)}else o=!1,l.push(`[ANDROID] Lỗi biên dịch Gradle: ${A.stderr||A.stdout}`)}else r.push({platform:"android",file:"android/app/src/main/AndroidManifest.xml",fullPath:u,sizeBytes:0,status:"SOURCE_READY"}),l.push(`[ANDROID] Chưa tìm thấy Gradle/SDK hoàn chỉnh; mã nguồn Kotlin sẵn sàng mở bằng Android Studio tại ${u}`)}}const d=r.map(u=>u.platform==="web"&&u.status==="BUILT"?{...u,testUrl:`/preview/${i}/`}:u.status==="BUILT"?{...u,testUrl:`/api/factory/download?slug=${encodeURIComponent(i)}&file=${encodeURIComponent(u.file)}`}:u);return s.lastBuildAt=new Date().toISOString(),s.outputs=d,s.previewUrl=`/preview/${i}/`,s.workflow={...s.workflow||{},status:o?"awaiting_review":"build_error",lastBuildAt:s.lastBuildAt},await b.writeFile(a,JSON.stringify(s,null,2),"utf8"),await b.writeFile(h.join(n,"docs","BUILD_REPORT.md"),`# Báo cáo Build — ${s.name}
 
-- **Thời gian**: ${r.lastBuildAt}
-- **Kết quả**: ${s?"THÀNH CÔNG":"CÓ LỖI"}
+- **Thời gian**: ${s.lastBuildAt}
+- **Kết quả**: ${o?"THÀNH CÔNG":"CÓ LỖI"}
 
 ## Sản phẩm đầu ra
 `+d.map(u=>`- **${u.platform.toUpperCase()}**: \`${u.file}\` (${u.status})${u.testUrl?` — Test: \`${u.testUrl}\``:""}`).join(`
@@ -4047,45 +4047,46 @@ struct ${g}App: App {
 ${l.join(`
 `)}
 \`\`\`
-`,"utf8"),{ok:s,slug:o,projectDir:n,releaseDir:c,previewUrl:`/preview/${o}/`,blueprint:r.blueprint||null,outputs:d,logs:l,meta:r}}async function nn({slug:t,baseDir:e=M,visibility:n="private",repoName:o=null}){zt();const{target:i,slug:r}=$(t,e),c=h.join(i,"project.meta.json");if(!await P(c))throw new Error(`Không tìm thấy dự án "${r}"`);const a=JSON.parse(await f.readFile(c,"utf8")),l=[],s=pt(o||r),d=n==="public"?"--public":"--private";await P(h.join(i,".git"))||await E("git",["init","-b","main"],i),await E("git",["add","-A"],i),(await E("git",["status","--porcelain"],i)).stdout&&await E("git",["commit","-m",`chore: cập nhật build ${a.name}`],i);const m=await E("git",["remote","get-url","origin"],i);let g=a.githubUrl;if(m.ok){l.push("[GITHUB] Đang push lên origin main...");const v=await E("git",["push","-u","origin","main"],i,12e4);if(!v.ok)throw new Error(`Git push lỗi: ${v.stderr||v.stdout}`);l.push("[GITHUB] Push cập nhật thành công!")}else{l.push(`[GITHUB] Đang tạo repo "${s}" (${n}) và đẩy code...`);const v=await E("gh",["repo","create",s,d,"--source=.","--remote=origin","--push"],i,12e4);if(!v.ok)throw new Error(`Không thể đẩy lên GitHub: ${v.stderr||v.stdout}`);l.push(v.stdout||"[GITHUB] Đã tạo repo và push thành công!")}const p=await E("gh",["repo","view","--json","url","-q",".url"],i);return p.ok&&p.stdout&&(g=p.stdout.trim()),a.githubUrl=g,await f.writeFile(c,JSON.stringify(a,null,2),"utf8"),{ok:!0,slug:r,githubUrl:g,logs:l,meta:a}}async function an({slug:t,baseDir:e=M}){const{target:n}=$(t,e);if(!await P(n))throw new Error("Thư mục dự án chưa tồn tại.");return process.platform==="win32"&&dt("explorer.exe"),{ok:!0,projectDir:n}}async function on({slug:t,relFile:e,baseDir:n=M}){const{target:o}=$(t,n),i=h.resolve(o,"release"),r=String(e||"").replace(/\\/g,"/").replace(/^\/+/,""),c=h.resolve(o,r);if(!c.startsWith(i+h.sep)&&c!==i)throw new Error("Đường dẫn file phát hành không hợp lệ.");if(!await P(c))throw new Error(`Không tìm thấy file phát hành: ${r}`);const a=await f.stat(c);if(!a.isFile())throw new Error("Mục được chọn không phải là tệp tin.");return{fullPath:c,fileName:h.basename(c),sizeBytes:a.size}}async function rn({slug:t,platform:e,baseDir:n=M}){const{target:o,slug:i}=$(t,n),r=h.join(o,"project.meta.json");if(!await P(r))throw new Error(`Không tìm thấy dự án "${i}".`);const a=JSON.parse(await f.readFile(r,"utf8")).outputs||[],l=(e?a.find(d=>d.platform===e):null)||a.find(d=>d.status==="BUILT")||a[0];if(!l)throw new Error("Dự án chưa có sản phẩm build để chạy thử. Hãy bấm Build Thật trước.");const s=h.resolve(o,l.file);if(!s.startsWith(o+h.sep))throw new Error("Đường dẫn file test không hợp lệ.");if(l.platform==="web"){if(!await P(s))throw new Error("Chưa thấy bản build Web tại release/web/index.html.");return{ok:!0,action:"open_url",platform:"web",testUrl:`/preview/${i}/`,fullPath:s,message:`Mở đường dẫn Web preview: /preview/${i}/`}}if(l.platform==="windows"){if(!await P(s))throw new Error(`Không tìm thấy file .exe tại ${s}`);return dt(s,[],{cwd:h.dirname(s)}),{ok:!0,action:"launched_exe",platform:"windows",fullPath:s,message:`Đã khởi chạy trực tiếp ${h.basename(s)} để test.`}}if(l.platform==="android"&&l.status==="BUILT"&&await P(s)){if(await P(vt))return dt(vt,[s],{cwd:h.dirname(vt)}),{ok:!0,action:"launched_apkstart",platform:"android",fullPath:s,launcher:vt,message:`Đã mở ApkStart để chạy test ${h.basename(s)}!`};const d=await E("adb",["devices"],o,8e3);return d.ok&&d.stdout.split(/\r?\n/).some(m=>/\tdevice$/i.test(m.trim()))&&(await E("adb",["install","-r",s],o,45e3)).ok?{ok:!0,action:"installed_adb",platform:"android",fullPath:s,message:`Đã cài trực tiếp ${h.basename(s)} lên thiết bị Android qua ADB!`}:(process.platform==="win32"&&dt("explorer.exe"),{ok:!0,action:"revealed_apk",platform:"android",fullPath:s,message:`Chưa thấy thiết bị ADB kết nối — đã mở Explorer chọn sẵn file ${h.basename(s)} để cài/test.`})}return process.platform==="win32"&&dt("explorer.exe"),{ok:!0,action:"opened_folder",platform:l.platform,fullPath:o,message:`Đã mở thư mục dự án tại ${o}`}}async function sn(t=M){const e=h.resolve(t);if(!await P(e))return[];const n=await f.readdir(e,{withFileTypes:!0}),o=[];for(const r of n){if(!r.isDirectory())continue;const c=h.join(e,r.name,"project.meta.json");if(await P(c))try{const a=JSON.parse(await f.readFile(c,"utf8")),l=(a.outputs||[]).map(s=>s.status==="BUILT"&&!s.testUrl?s.platform==="web"?{...s,testUrl:`/preview/${a.slug||r.name}/`}:{...s,testUrl:`/api/factory/download?slug=${encodeURIComponent(a.slug||r.name)}&file=${encodeURIComponent(s.file)}`}:s);o.push({...a,outputs:l,projectDir:h.join(e,r.name)})}catch{}}const i=new Map;for(const r of o){const c=`${yt(r.name||"").toLowerCase()}::${[...r.platforms||[]].map(m=>String(m).toLowerCase()).sort().join(",")}`,a=i.get(c);if(!a){i.set(c,r);continue}const l=a.createdAt||"",s=r.createdAt||"",d=a.slug===pt(yt(a.name||"")),u=r.slug===pt(yt(r.name||""));(s>l||s===l&&u&&!d)&&i.set(c,r)}return[...i.values()].sort((r,c)=>String(c.createdAt).localeCompare(String(r.createdAt)))}async function ln({repo:t="nguyenthanhmrt/mrt-soft-hub",branch:e="main",appName:n="MRT Cloud App",slug:o="",platforms:i="android,windows,web",description:r="",warrantyMonths:c=24,buildId:a=""}={}){zt();const l=String(t||"").trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/i,"").replace(/^\/+|\/+$/g,""),s=String(e||"main").trim()||"main",d=String(n||"MRT Cloud App").trim().slice(0,80)||"MRT Cloud App",u=(String(o||"").trim().toLowerCase()||pt(d)).slice(0,36),m=String(a||Date.now().toString(36)).trim().toLowerCase(),g=C=>{const x=new Error(C);return x.statusCode=400,x};if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(l))throw g(`Repo GitHub không hợp lệ: "${t}" (dạng chuẩn: owner/repo).`);if(!/^[A-Za-z0-9._/-]+$/.test(s))throw g(`Nhánh Git không hợp lệ: "${e}".`);if(!/^[a-z0-9-]+$/.test(u))throw g(`Slug dự án không hợp lệ: "${u}".`);if(!/^[a-z0-9_-]+$/.test(m))throw g(`Mã build_id không hợp lệ: "${a}".`);const v=(Array.isArray(i)?i:String(i||"android,windows,web").split(",")).map(C=>String(C).trim().toLowerCase()).filter(C=>["android","windows","web"].includes(C)).join(",")||"android,windows,web",w=String(r||d).slice(0,500),y=String(Number(c)||24),b=await E("gh",["workflow","run","cloud-build.yml","-R",l,"--ref",s,"-f",`app_name=${d}`,"-f",`slug=${u}`,"-f",`platforms=${v}`,"-f",`description=${w}`,"-f",`warranty_months=${y}`,"-f",`build_id=${m}`],process.cwd(),3e4);if(!b.ok)throw new Error(b.stderr||b.stdout||"Không thể chạy gh workflow run trên PC Local.");return{ok:!0,via:"local-gh",repo:l,branch:s,slug:u,buildId:m}}async function Ct(t,e={}){const n=String(e.slug||h.basename(t)).replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",o=[{rel:"ui-preview/index.html",platform:"ui",language:"html"},{rel:`android/app/src/main/java/com/mrtsofthub/${n}/MainActivity.kt`,platform:"android",language:"kotlin"},{rel:"windows/MainForm.cs",platform:"windows",language:"csharp"},{rel:"windows/Program.cs",platform:"windows",language:"csharp"},{rel:"web/index.html",platform:"web",language:"html"},{rel:"web/app.js",platform:"web",language:"javascript"},{rel:"docs/PROGRAMMING_PLAN.md",platform:"docs",language:"markdown"},{rel:"docs/LEADER_HANDOFF.md",platform:"docs",language:"markdown"},{rel:"ANTIGRAVITY_BRIEF.md",platform:"docs",language:"markdown"}],i=[];for(const r of o){const c=h.join(t,r.rel);if(await P(c))try{const a=await f.readFile(c,"utf8"),l=a.length>16e3?a.slice(0,16e3)+`
-// ... (truncated for preview)`:a,s=a.split(/\r?\n/),d=s.slice(0,24).join(`
-`);i.push({path:r.rel,platform:r.platform,language:r.language,lineCount:s.length,excerpt:d,content:l})}catch{}}return i}async function cn({slug:t,baseDir:e=M}){const{target:n,slug:o}=$(t,e),i=h.join(n,"project.meta.json");if(!await P(i))throw new Error(`Không tìm thấy dự án "${o}" trong ${n}`);const r=JSON.parse(await f.readFile(i,"utf8")),c=h.join(n,"ui-preview","index.html");if(!await P(c)){const l=r.blueprint||await ut({name:r.name,description:r.description||r.name,platforms:r.platforms||["android","windows"],warrantyMonths:r.warrantyMonths||24}),s=xt({name:r.name,slug:o,safeId:r.safeId||Pt(o),pkgSlug:o.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:r.description||r.name,platforms:r.platforms||["android","windows"],warrantyMonths:r.warrantyMonths||24,blueprint:l});await f.mkdir(h.join(n,"ui-preview"),{recursive:!0}),await f.writeFile(c,At(s,l),"utf8"),r.blueprint=l,r.previewUrl=`/preview/${o}/`,await f.writeFile(i,JSON.stringify(r,null,2),"utf8")}const a=await Ct(n,r);return{ok:!0,slug:o,projectDir:n,previewUrl:`/preview/${o}/`,blueprint:r.blueprint||null,meta:r,files:a}}async function dn({slug:t,feedback:e="",geminiApiKey:n="",handoffs:o=[],baseDir:i=M}){var y;const r=String(e||"").trim();if(!r)throw new Error("Vui lòng nhập nội dung góp ý để AI Agent chỉnh sửa.");const{target:c,slug:a}=$(t,i),l=h.join(c,"project.meta.json");if(!await P(l))throw new Error(`Không tìm thấy dự án "${a}" trong ${c}`);const s=JSON.parse(await f.readFile(l,"utf8")),d=s.blueprint||null;let u;if(r===Je&&d){const b=(Number(d.revisionNumber)||1)+1,C="Đồng bộ thiết kế mới nhất & chỉ thị của các AI Agent vào mã nguồn";u={...d,revisionNumber:b,revision:b,revisionSummary:C,revisedByAgents:["AGENT-UX-03 Quốc Anh (UX/UI)","AGENT-AND-10 Phúc Thịnh (Android)","AGENT-WIN-11 Bảo Long (Windows)"],revisionHistory:[...d.revisionHistory||[],{revision:b,at:new Date().toISOString(),note:C,summary:C,agents:["Quốc Anh","Phúc Thịnh","Bảo Long"]}]}}else{u=await ut({name:s.name,description:s.description||s.name,platforms:s.platforms||["android","windows"],warrantyMonths:s.warrantyMonths||24,revisionNote:r,previousBlueprint:d,geminiApiKey:n}),u.agentDirectives=(d==null?void 0:d.agentDirectives)||[];const b=((d==null?void 0:d.agentDirectives)||[]).map(C=>`[Chỉ thị ${C.agent} • ${C.role}] ${C.prompt}`);u.programmingDirection=[...u.programmingDirection||[],...b].slice(-20),u.requirementTrace=[...u.requirementTrace||[],...((d==null?void 0:d.requirementTrace)||[]).filter(C=>String(C.id).startsWith("ba-"))]}const m=`
+`,"utf8"),{ok:o,slug:i,projectDir:n,releaseDir:c,previewUrl:`/preview/${i}/`,blueprint:s.blueprint||null,outputs:d,logs:l,meta:s}}async function ze({slug:t,baseDir:e=M,visibility:n="private",repoName:i=null}){_t();const{target:a,slug:s}=R(t,e),c=h.join(a,"project.meta.json");if(!await T(c))throw new Error(`Không tìm thấy dự án "${s}"`);const r=JSON.parse(await b.readFile(c,"utf8")),l=[],o=pt(i||s),d=n==="public"?"--public":"--private";await T(h.join(a,".git"))||await L("git",["init","-b","main"],a),await L("git",["add","-A"],a),(await L("git",["status","--porcelain"],a)).stdout&&await L("git",["commit","-m",`chore: cập nhật build ${r.name}`],a);const m=await L("git",["remote","get-url","origin"],a);let g=r.githubUrl;if(m.ok){l.push("[GITHUB] Đang push lên origin main...");const x=await L("git",["push","-u","origin","main"],a,12e4);if(!x.ok)throw new Error(`Git push lỗi: ${x.stderr||x.stdout}`);l.push("[GITHUB] Push cập nhật thành công!")}else{l.push(`[GITHUB] Đang tạo repo "${o}" (${n}) và đẩy code...`);const x=await L("gh",["repo","create",o,d,"--source=.","--remote=origin","--push"],a,12e4);if(!x.ok)throw new Error(`Không thể đẩy lên GitHub: ${x.stderr||x.stdout}`);l.push(x.stdout||"[GITHUB] Đã tạo repo và push thành công!")}const p=await L("gh",["repo","view","--json","url","-q",".url"],a);return p.ok&&p.stdout&&(g=p.stdout.trim()),r.githubUrl=g,await b.writeFile(c,JSON.stringify(r,null,2),"utf8"),{ok:!0,slug:s,githubUrl:g,logs:l,meta:r}}async function Ue({slug:t,baseDir:e=M}){const{target:n}=R(t,e);if(!await T(n))throw new Error("Thư mục dự án chưa tồn tại.");return process.platform==="win32"&&nt("explorer.exe"),{ok:!0,projectDir:n}}async function We({slug:t,relFile:e,baseDir:n=M}){const{target:i}=R(t,n),a=h.resolve(i,"release"),s=String(e||"").replace(/\\/g,"/").replace(/^\/+/,""),c=h.resolve(i,s);if(!c.startsWith(a+h.sep)&&c!==a)throw new Error("Đường dẫn file phát hành không hợp lệ.");if(!await T(c))throw new Error(`Không tìm thấy file phát hành: ${s}`);const r=await b.stat(c);if(!r.isFile())throw new Error("Mục được chọn không phải là tệp tin.");return{fullPath:c,fileName:h.basename(c),sizeBytes:r.size}}const De=[J.MRT_MUMU_MANAGER||"","C:\\Program Files\\Netease\\MuMuPlayer\\nx_main\\MuMuManager.exe","C:\\Program Files\\Netease\\MuMuPlayerGlobal-12.0\\shell\\MuMuManager.exe","C:\\Program Files\\Netease\\MuMuPlayer-12.0\\shell\\MuMuManager.exe","D:\\Program Files\\Netease\\MuMuPlayer\\nx_main\\MuMuManager.exe","E:\\Program Files\\Netease\\MuMuPlayer\\nx_main\\MuMuManager.exe"].filter(Boolean);async function Be(){for(const t of De)if(await T(t))return t;return null}async function yt(t,e){const n=await L(t,["info","-v","all"],e,1e4);if(!n.ok||!n.stdout)return[];try{const i=JSON.parse(n.stdout.trim());return(i&&typeof i=="object"?i.index!==void 0?[i]:Object.values(i):[]).filter(s=>s&&s.index!==void 0)}catch{return[]}}async function Ne(t){const e=[h.join(t,"android","app","build.gradle.kts"),h.join(t,"android","app","build.gradle"),h.join(t,"android","app","src","main","AndroidManifest.xml")];for(const n of e)if(await T(n))try{const i=await b.readFile(n,"utf8"),a=i.match(/applicationId\s*=?\s*["']([^"']+)["']/)||i.match(/namespace\s*=?\s*["']([^"']+)["']/)||i.match(/package\s*=\s*["']([^"']+)["']/);if(a&&a[1])return a[1].trim()}catch{}return""}async function Ie(t,e){const n=await Be();if(!n)return null;const i=await yt(n,e);if(!i.length)return null;let a=i.find(o=>o.is_android_started)||i.find(o=>o.is_process_started)||i[0];const s=String(a.index),c=a.name||`MuMu #${s}`;if(!a.is_android_started){await L(n,["control","-v",s,"launch"],e,15e3);for(let o=0;o<25;o++){await new Promise(m=>setTimeout(m,2e3));const u=(await yt(n,e)).find(m=>String(m.index)===s);if(u&&(a=u,u.is_android_started))break}}if(await L(n,["control","-v",s,"show_window"],e,8e3),!a.is_android_started)return{ok:!0,action:"mumu_booting",platform:"android",fullPath:t,launcher:n,vmIndex:s,message:`Đang khởi động MuMu Player (${c}) — hãy đợi vài giây cho Android vào màn hình chính rồi bấm Chạy thử APK lại để cài ${h.basename(t)}!`};let r=await L(n,["control","-v",s,"app","install","-apk",t],e,6e4);if(!r.ok){const o=h.join(h.dirname(n),"adb.exe"),d=a.adb_port||16384,u=a.adb_host_ip||"127.0.0.1";await T(o)&&(await L(o,["connect",`${u}:${d}`],e,1e4),r=await L(o,["-s",`${u}:${d}`,"install","-r",t],e,6e4))}if(!r.ok)return null;const l=await Ne(e);return l&&await L(n,["control","-v",s,"app","launch","-pkg",l],e,15e3),{ok:!0,action:"launched_mumu",platform:"android",fullPath:t,launcher:n,vmIndex:s,packageName:l||void 0,message:l?`Đã cài và mở ${h.basename(t)} (${l}) trực tiếp trên MuMu Player (${c})!`:`Đã cài trực tiếp ${h.basename(t)} lên MuMu Player (${c})!`}}async function qe({slug:t,platform:e,baseDir:n=M}){const{target:i,slug:a}=R(t,n),s=h.join(i,"project.meta.json");if(!await T(s))throw new Error(`Không tìm thấy dự án "${a}".`);const r=JSON.parse(await b.readFile(s,"utf8")).outputs||[],l=(e?r.find(d=>d.platform===e):null)||r.find(d=>d.status==="BUILT")||r[0];if(!l)throw new Error("Dự án chưa có sản phẩm build để chạy thử. Hãy bấm Build Thật trước.");const o=h.resolve(i,l.file);if(!o.startsWith(i+h.sep))throw new Error("Đường dẫn file test không hợp lệ.");if(l.platform==="web"){if(!await T(o))throw new Error("Chưa thấy bản build Web tại release/web/index.html.");return{ok:!0,action:"open_url",platform:"web",testUrl:`/preview/${a}/`,fullPath:o,message:`Mở đường dẫn Web preview: /preview/${a}/`}}if(l.platform==="windows"){if(!await T(o))throw new Error(`Không tìm thấy file .exe tại ${o}`);return nt(o,[],{cwd:h.dirname(o)}),{ok:!0,action:"launched_exe",platform:"windows",fullPath:o,message:`Đã khởi chạy trực tiếp ${h.basename(o)} để test.`}}if(l.platform==="android"&&l.status==="BUILT"&&await T(o)){const d=await Ie(o,i);if(d)return d;if(await T(st))return nt(st,[o],{cwd:h.dirname(st)}),{ok:!0,action:"launched_apkstart",platform:"android",fullPath:o,launcher:st,message:`Đã mở ApkStart để chạy test ${h.basename(o)}!`};const u=await L("adb",["devices"],i,8e3);return u.ok&&u.stdout.split(/\r?\n/).some(g=>/\tdevice$/i.test(g.trim()))&&(await L("adb",["install","-r",o],i,45e3)).ok?{ok:!0,action:"installed_adb",platform:"android",fullPath:o,message:`Đã cài trực tiếp ${h.basename(o)} lên thiết bị Android qua ADB!`}:(process.platform==="win32"&&nt("explorer.exe"),{ok:!0,action:"revealed_apk",platform:"android",fullPath:o,message:`Chưa thấy thiết bị ADB kết nối — đã mở Explorer chọn sẵn file ${h.basename(o)} để cài/test.`})}return process.platform==="win32"&&nt("explorer.exe"),{ok:!0,action:"opened_folder",platform:l.platform,fullPath:i,message:`Đã mở thư mục dự án tại ${i}`}}async function Ke(t=M){const e=h.resolve(t);if(!await T(e))return[];const n=await b.readdir(e,{withFileTypes:!0}),i=[];for(const a of n){if(!a.isDirectory())continue;const s=h.join(e,a.name,"project.meta.json");if(await T(s))try{const c=JSON.parse(await b.readFile(s,"utf8")),r=(c.outputs||[]).map(l=>l.status==="BUILT"&&!l.testUrl?l.platform==="web"?{...l,testUrl:`/preview/${c.slug||a.name}/`}:{...l,testUrl:`/api/factory/download?slug=${encodeURIComponent(c.slug||a.name)}&file=${encodeURIComponent(l.file)}`}:l);i.push({...c,outputs:r,projectDir:h.join(e,a.name)})}catch{}}return i.sort((a,s)=>String(s.createdAt).localeCompare(String(a.createdAt)))}async function Je({repo:t="nguyenthanhmrt/mrt-soft-hub",branch:e="main",appName:n="MRT Cloud App",slug:i="",platforms:a="android,windows,web",description:s="",warrantyMonths:c=24,buildId:r=""}={}){_t();const l=String(t||"").trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/i,"").replace(/^\/+|\/+$/g,""),o=String(e||"main").trim()||"main",d=String(n||"MRT Cloud App").trim().slice(0,80)||"MRT Cloud App",u=(String(i||"").trim().toLowerCase()||pt(d)).slice(0,36),m=String(r||Date.now().toString(36)).trim().toLowerCase(),g=k=>{const A=new Error(k);return A.statusCode=400,A};if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(l))throw g(`Repo GitHub không hợp lệ: "${t}" (dạng chuẩn: owner/repo).`);if(!/^[A-Za-z0-9._/-]+$/.test(o))throw g(`Nhánh Git không hợp lệ: "${e}".`);if(!/^[a-z0-9-]+$/.test(u))throw g(`Slug dự án không hợp lệ: "${u}".`);if(!/^[a-z0-9_-]+$/.test(m))throw g(`Mã build_id không hợp lệ: "${r}".`);const x=(Array.isArray(a)?a:String(a||"android,windows,web").split(",")).map(k=>String(k).trim().toLowerCase()).filter(k=>["android","windows","web"].includes(k)).join(",")||"android,windows,web",w=String(s||d).slice(0,500),v=String(Number(c)||24),f=await L("gh",["workflow","run","cloud-build.yml","-R",l,"--ref",o,"-f",`app_name=${d}`,"-f",`slug=${u}`,"-f",`platforms=${x}`,"-f",`description=${w}`,"-f",`warranty_months=${v}`,"-f",`build_id=${m}`],process.cwd(),3e4);if(!f.ok)throw new Error(f.stderr||f.stdout||"Không thể chạy gh workflow run trên PC Local.");return{ok:!0,via:"local-gh",repo:l,branch:o,slug:u,buildId:m}}async function vt(t,e={}){const n=String(e.slug||h.basename(t)).replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",i=[{rel:"ui-preview/index.html",platform:"ui",language:"html"},{rel:`android/app/src/main/java/com/mrtsofthub/${n}/MainActivity.kt`,platform:"android",language:"kotlin"},{rel:"windows/MainForm.cs",platform:"windows",language:"csharp"},{rel:"windows/Program.cs",platform:"windows",language:"csharp"},{rel:"web/index.html",platform:"web",language:"html"},{rel:"web/app.js",platform:"web",language:"javascript"},{rel:"docs/PROGRAMMING_PLAN.md",platform:"docs",language:"markdown"},{rel:"docs/LEADER_HANDOFF.md",platform:"docs",language:"markdown"},{rel:"ANTIGRAVITY_BRIEF.md",platform:"docs",language:"markdown"}],a=[];for(const s of i){const c=h.join(t,s.rel);if(await T(c))try{const r=await b.readFile(c,"utf8"),l=r.length>16e3?r.slice(0,16e3)+`
+// ... (truncated for preview)`:r,o=r.split(/\r?\n/),d=o.slice(0,24).join(`
+`);a.push({path:s.rel,platform:s.platform,language:s.language,lineCount:o.length,excerpt:d,content:l})}catch{}}return a}async function Xe({slug:t,baseDir:e=M}){const{target:n,slug:i}=R(t,e),a=h.join(n,"project.meta.json");if(!await T(a))throw new Error(`Không tìm thấy dự án "${i}" trong ${n}`);const s=JSON.parse(await b.readFile(a,"utf8")),c=h.join(n,"ui-preview","index.html");if(!await T(c)){const l=s.blueprint||await at({name:s.name,description:s.description||s.name,platforms:s.platforms||["android","windows"],warrantyMonths:s.warrantyMonths||24}),o=dt({name:s.name,slug:i,safeId:s.safeId||bt(i),pkgSlug:i.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:s.description||s.name,platforms:s.platforms||["android","windows"],warrantyMonths:s.warrantyMonths||24,blueprint:l});await b.mkdir(h.join(n,"ui-preview"),{recursive:!0}),await b.writeFile(c,mt(o,l),"utf8"),s.blueprint=l,s.previewUrl=`/preview/${i}/`,await b.writeFile(a,JSON.stringify(s,null,2),"utf8")}const r=await vt(n,s);return{ok:!0,slug:i,projectDir:n,previewUrl:`/preview/${i}/`,blueprint:s.blueprint||null,meta:s,files:r}}async function Qe({slug:t,feedback:e="",geminiApiKey:n="",handoffs:i=[],baseDir:a=M}){const s=String(e||"").trim();if(!s)throw new Error("Vui lòng nhập nội dung góp ý để AI Agent chỉnh sửa.");const{target:c,slug:r}=R(t,a),l=h.join(c,"project.meta.json");if(!await T(l))throw new Error(`Không tìm thấy dự án "${r}" trong ${c}`);const o=JSON.parse(await b.readFile(l,"utf8")),d=o.blueprint||null;let u;if(s===Me&&d){const v=(Number(d.revisionNumber)||1)+1,f="Đồng bộ thiết kế mới nhất & chỉ thị của các AI Agent vào mã nguồn";u={...d,revisionNumber:v,revision:v,revisionSummary:f,revisedByAgents:["AGENT-UX-03 Quốc Anh (UX/UI)","AGENT-AND-10 Phúc Thịnh (Android)","AGENT-WIN-11 Bảo Long (Windows)"],revisionHistory:[...d.revisionHistory||[],{revision:v,at:new Date().toISOString(),note:f,summary:f,agents:["Quốc Anh","Phúc Thịnh","Bảo Long"]}]}}else{u=await at({name:o.name,description:o.description||o.name,platforms:o.platforms||["android","windows"],warrantyMonths:o.warrantyMonths||24,revisionNote:s,previousBlueprint:d,geminiApiKey:n}),u.agentDirectives=d?.agentDirectives||[];const v=(d?.agentDirectives||[]).map(f=>`[Chỉ thị ${f.agent} • ${f.role}] ${f.prompt}`);u.programmingDirection=[...u.programmingDirection||[],...v].slice(-20),u.requirementTrace=[...u.requirementTrace||[],...(d?.requirementTrace||[]).filter(f=>String(f.id).startsWith("ba-"))]}const m=`
 ## Phiên bản v${u.revisionNumber} — ${new Date().toISOString()}
-- **Yêu cầu chỉnh sửa**: ${r}
+- **Yêu cầu chỉnh sửa**: ${s}
 - **AI Agent thực hiện**: ${(u.revisedByAgents||[]).join(", ")}
 - **Thay đổi áp dụng**: ${u.revisionSummary}
-`;await f.mkdir(h.join(c,"docs"),{recursive:!0}),await f.appendFile(h.join(c,"docs","REVISION_LOG.md"),m,"utf8");const g=Array.isArray(o)&&o.length>0?o:((y=s.workflow)==null?void 0:y.handoffs)||[],p=await St({name:s.name,platforms:s.platforms||["android","windows"],description:s.description||s.name,warrantyMonths:s.warrantyMonths||24,slugOverride:a,geminiApiKey:n,blueprint:u,handoffs:g,baseDir:i}),v=await qe({slug:a,baseDir:i}),w=await Ct(c,v.meta);return{ok:v.ok,slug:a,projectDir:c,blueprint:u,buildResult:v,previewUrl:`/preview/${a}/?rev=${u.revisionNumber}&t=${Date.now()}`,files:w,logs:[`[AI-REVISE] Đã áp dụng chỉnh sửa v${u.revisionNumber}: ${u.revisionSummary}`,...p.logs||[],...v.logs||[]],meta:v.meta}}async function un({slug:t,handoffs:e=[],baseDir:n=M}){var C,x,k,_,B;const{target:o,slug:i}=$(t,n),r=h.join(o,"project.meta.json");if(!await P(r))throw new Error(`Không tìm thấy dự án "${i}" trong ${o}`);const c=JSON.parse(await f.readFile(r,"utf8")),a=c.blueprint||{},l=new Date().toISOString(),s=Number(a.revisionNumber||((C=c.workflow)==null?void 0:C.revision)||1),d=`Hãy đọc docs/LEADER_HANDOFF.md, docs/PROGRAMMING_PLAN.md và mã nguồn trong "${o}". Dự án "${c.name}" (v${s}) đã được nghiệm thu giao diện & đóng gói cho ${(c.platforms||[]).join(", ")}. Tiếp tục phát triển chi tiết nghiệp vụ, kết nối dữ liệu và hoàn thiện test tự động trong Phòng Code.`;await f.writeFile(h.join(o,"ANTIGRAVITY_BRIEF.md"),`# Antigravity Development Brief — ${c.name} (Đã nghiệm thu v${s})
+`;await b.mkdir(h.join(c,"docs"),{recursive:!0}),await b.appendFile(h.join(c,"docs","REVISION_LOG.md"),m,"utf8");const g=Array.isArray(i)&&i.length>0?i:o.workflow?.handoffs||[],p=await ht({name:o.name,platforms:o.platforms||["android","windows"],description:o.description||o.name,warrantyMonths:o.warrantyMonths||24,slugOverride:r,geminiApiKey:n,blueprint:u,handoffs:g,baseDir:a}),x=await Ee({slug:r,baseDir:a}),w=await vt(c,x.meta);return{ok:x.ok,slug:r,projectDir:c,blueprint:u,buildResult:x,previewUrl:`/preview/${r}/?rev=${u.revisionNumber}&t=${Date.now()}`,files:w,logs:[`[AI-REVISE] Đã áp dụng chỉnh sửa v${u.revisionNumber}: ${u.revisionSummary}`,...p.logs||[],...x.logs||[]],meta:x.meta}}async function Ye({slug:t,handoffs:e=[],baseDir:n=M}){const{target:i,slug:a}=R(t,n),s=h.join(i,"project.meta.json");if(!await T(s))throw new Error(`Không tìm thấy dự án "${a}" trong ${i}`);const c=JSON.parse(await b.readFile(s,"utf8")),r=c.blueprint||{},l=await vt(i,c),o=new Date().toISOString(),d=Number(r.revisionNumber||c.workflow?.revision||1),u=`Hãy đọc docs/LEADER_HANDOFF.md, docs/PROGRAMMING_PLAN.md và mã nguồn trong "${i}". Dự án "${c.name}" (v${d}) đã được nghiệm thu giao diện & đóng gói cho ${(c.platforms||[]).join(", ")}. Tiếp tục phát triển chi tiết nghiệp vụ, kết nối dữ liệu và hoàn thiện test tự động trong Phòng Code.`,m={projectName:c.name,slug:a,domain:c.domain,domainLabel:c.domainLabel,revision:d,approvedAt:o,previewUrl:`/preview/${a}/`,theme:r.uiSpec?.theme||"dark",accentColor:r.uiSpec?.accentColor||"#38bdf8",programmingDirection:r.programmingDirection||[],uiScreens:r.uiSpec?.screens||[],outputs:c.outputs||[],files:l.map(p=>({path:p.path,platform:p.platform,language:p.language,lineCount:p.lineCount,excerpt:p.excerpt})),antigravityPrompt:u};await b.mkdir(h.join(i,"docs"),{recursive:!0}),await b.writeFile(h.join(i,"docs","CODE_ROOM_BUNDLE.json"),JSON.stringify(m,null,2),"utf8");const g=`# Hồ Sơ Tổng Hợp Leader MRT → Phòng Code
 
-Leader MRT đã tổng hợp giao diện & mã nguồn vào **Phòng Code** lúc ${l}.
-
-## Prompt tiếp tục code trên Antigravity
-
-> ${d}
-`,"utf8");const u=await Ct(o,c),m=((x=a.uiSpec)==null?void 0:x.theme)||"dark",g=((k=a.uiSpec)==null?void 0:k.accentColor)||"#38bdf8",p=a.programmingDirection||[],v=u.filter(T=>T.path!=="docs/LEADER_HANDOFF.md"),w=`# Hồ Sơ Tổng Hợp Leader MRT → Phòng Code
-
-- **Dự án**: ${c.name} (\`${i}\`)
-- **Phiên bản nghiệm thu**: v${s}
-- **Giao diện đã duyệt**: \`ui-preview/index.html\` (${m}, accent ${g})
+- **Dự án**: ${c.name} (\`${a}\`)
+- **Phiên bản nghiệm thu**: v${d}
+- **Thời gian bàn giao vào Phòng Code**: ${o}
+- **Giao diện đã duyệt**: \`ui-preview/index.html\` (${m.theme}, accent ${m.accentColor})
 
 ## Hướng lập trình đã chốt
-${(p||[]).map((T,D)=>`${D+1}. ${T}`).join(`
+${(m.programmingDirection||[]).map((p,x)=>`${x+1}. ${p}`).join(`
 `)}
 
 ## Tệp mã nguồn bàn giao cho Phòng Code
-${v.map(T=>`- \`${T.path}\` (${T.platform.toUpperCase()}, ${T.lineCount} dòng)`).join(`
+${l.map(p=>`- \`${p.path}\` (${p.platform.toUpperCase()}, ${p.lineCount} dòng)`).join(`
 `)}
 
 ## Prompt tiếp tục code trên Antigravity
-> ${d}
-`;await f.mkdir(h.join(o,"docs"),{recursive:!0}),await f.writeFile(h.join(o,"docs","LEADER_HANDOFF.md"),w,"utf8");const y=await Ct(o,c),b={projectName:c.name,slug:i,domain:c.domain,domainLabel:c.domainLabel,revision:s,approvedAt:l,previewUrl:`/preview/${i}/`,theme:m,accentColor:g,programmingDirection:p,uiScreens:((_=a.uiSpec)==null?void 0:_.screens)||[],outputs:c.outputs||[],files:y.map(T=>({path:T.path,platform:T.platform,language:T.language,lineCount:T.lineCount,excerpt:T.excerpt})),antigravityPrompt:d};return await f.writeFile(h.join(o,"docs","CODE_ROOM_BUNDLE.json"),JSON.stringify(b,null,2),"utf8"),Array.isArray(e)&&e.length>0&&await f.writeFile(h.join(o,"docs","HANDOFF_TIMELINE.md"),Jt(c.name,e),"utf8"),c.workflow={...c.workflow||{},status:"code_room_ready",revision:s,approvedAt:l,codeRoomDeliveredAt:l,handoffs:Array.isArray(e)&&e.length>0?e:((B=c.workflow)==null?void 0:B.handoffs)||[]},await f.writeFile(r,JSON.stringify(c,null,2),"utf8"),await P(h.join(o,".git"))&&(await E("git",["add","-A"],o),(await E("git",["status","--porcelain"],o)).stdout&&await E("git",["commit","-m",`chore: Leader MRT tổng hợp v${s} vào Phòng Code`],o)),{ok:!0,slug:i,projectDir:o,bundle:b,antigravityPrompt:d,files:y,meta:c,logs:[`[LEADER-MRT] Đã tổng hợp giao diện v${s} + ${y.length} tệp mã nguồn vào Phòng Code.`,"[CODE-ROOM] Đã lưu docs/LEADER_HANDOFF.md & docs/CODE_ROOM_BUNDLE.json."]}}async function pn({slug:t,baseDir:e=M}){const{target:n,slug:o}=$(t,e);if(!await P(n))throw new Error(`Thư mục dự án "${o}" chưa tồn tại.`);let i={};const r=h.join(n,"project.meta.json");if(await P(r))try{i=JSON.parse(await f.readFile(r,"utf8"))}catch{i={}}const c=`Hãy mở thư mục "${n}", đọc docs/LEADER_HANDOFF.md và docs/PROGRAMMING_PLAN.md, sau đó tiếp tục phát triển mã nguồn cho "${i.name||o}" trên các nền tảng ${(i.platforms||["android","windows"]).join(", ")}.`,a=await Wt();if(!a)return{ok:!0,launched:!1,executable:"",projectDir:n,antigravityPrompt:c,message:"Không tìm thấy CLI/App Antigravity IDE trên máy — hãy mở thư mục dự án thủ công và dán prompt."};try{const l=process.platform==="win32"&&/\.(bat|cmd)$/i.test(a);return dt(l?"cmd.exe":a,l?["/c",a,n]:[n],{cwd:n,detached:!0,stdio:"ignore",windowsHide:!1}).unref(),{ok:!0,launched:!0,executable:a,projectDir:n,antigravityPrompt:c,message:`Đã mở dự án "${i.name||o}" trong Antigravity IDE (${h.basename(a)})!`}}catch(l){return{ok:!0,launched:!1,executable:a,projectDir:n,antigravityPrompt:c,message:`Không thể khởi chạy tự động Antigravity (${l.message}) — đã chuẩn bị sẵn prompt để copy.`}}}const Ke={"AGENT-BA-02":{name:"Minh Thư",role:"Business Analyst",station:1},"AGENT-ARC-04":{name:"Huy Hoàng",role:"Solution Architect",station:3},"AGENT-UX-03":{name:"Quốc Anh",role:"UX/UI Designer",station:2},"AGENT-TL-05":{name:"Tuấn Kiệt",role:"Tech Lead",station:4},"AGENT-AND-10":{name:"Phúc Thịnh",role:"Android Lead",station:9},"AGENT-WIN-11":{name:"Bảo Long",role:"Windows Lead",station:10},"AGENT-BE-12":{name:"Linh Trần",role:"Backend / Core",station:11},"AGENT-QA-13":{name:"Khang Đỗ",role:"QA Lead",station:12}},Xt=`
-## Chỉ thị bổ sung từ AI Agent`,Je="__SYNC_DESIGN__";function Qt(t){const e=(t==null?void 0:t.agentDirectives)||[];if(!e.length)return"";const n=e.map((o,i)=>{var r;return`${i+1}. **${o.agent}** (${o.role}) — ${o.prompt}${(r=o.changes)!=null&&r.length?`
-   - ${o.changes.join(`
-   - `)}`:""}`}).join(`
-`);return`${Xt}
+> ${u}
+`;return await b.writeFile(h.join(i,"docs","LEADER_HANDOFF.md"),g,"utf8"),Array.isArray(e)&&e.length>0&&await b.writeFile(h.join(i,"docs","HANDOFF_TIMELINE.md"),Nt(c.name,e),"utf8"),await b.writeFile(h.join(i,"ANTIGRAVITY_BRIEF.md"),`# Antigravity Development Brief — ${c.name} (Đã nghiệm thu v${d})
+
+Leader MRT đã tổng hợp giao diện & mã nguồn vào **Phòng Code** lúc ${o}.
+
+## Prompt tiếp tục code trên Antigravity
+
+> ${u}
+`,"utf8"),c.workflow={...c.workflow||{},status:"code_room_ready",revision:d,approvedAt:o,codeRoomDeliveredAt:o,handoffs:Array.isArray(e)&&e.length>0?e:c.workflow?.handoffs||[]},await b.writeFile(s,JSON.stringify(c,null,2),"utf8"),await T(h.join(i,".git"))&&(await L("git",["add","-A"],i),(await L("git",["status","--porcelain"],i)).stdout&&await L("git",["commit","-m",`chore: Leader MRT tổng hợp v${d} vào Phòng Code`],i)),{ok:!0,slug:a,projectDir:i,bundle:m,antigravityPrompt:u,files:l,meta:c,logs:[`[LEADER-MRT] Đã tổng hợp giao diện v${d} + ${l.length} tệp mã nguồn vào Phòng Code.`,"[CODE-ROOM] Đã lưu docs/LEADER_HANDOFF.md & docs/CODE_ROOM_BUNDLE.json."]}}async function Ze({slug:t,baseDir:e=M}){const{target:n,slug:i}=R(t,e);if(!await T(n))throw new Error(`Thư mục dự án "${i}" chưa tồn tại.`);let a={};const s=h.join(n,"project.meta.json");if(await T(s))try{a=JSON.parse(await b.readFile(s,"utf8"))}catch{a={}}const c=`Hãy mở thư mục "${n}", đọc docs/LEADER_HANDOFF.md và docs/PROGRAMMING_PLAN.md, sau đó tiếp tục phát triển mã nguồn cho "${a.name||i}" trên các nền tảng ${(a.platforms||["android","windows"]).join(", ")}.`,r=await Et();if(!r)return{ok:!0,launched:!1,executable:"",projectDir:n,antigravityPrompt:c,message:"Không tìm thấy CLI/App Antigravity IDE trên máy — hãy mở thư mục dự án thủ công và dán prompt."};try{const l=process.platform==="win32"&&/\.(bat|cmd)$/i.test(r);return nt(l?"cmd.exe":r,l?["/c",r,n]:[n],{cwd:n,detached:!0,stdio:"ignore",windowsHide:!1}).unref(),{ok:!0,launched:!0,executable:r,projectDir:n,antigravityPrompt:c,message:`Đã mở dự án "${a.name||i}" trong Antigravity IDE (${h.basename(r)})!`}}catch(l){return{ok:!0,launched:!1,executable:r,projectDir:n,antigravityPrompt:c,message:`Không thể khởi chạy tự động Antigravity (${l.message}) — đã chuẩn bị sẵn prompt để copy.`}}}const Fe={"AGENT-BA-02":{name:"Minh Thư",role:"Business Analyst",station:1},"AGENT-ARC-04":{name:"Huy Hoàng",role:"Solution Architect",station:3},"AGENT-UX-03":{name:"Quốc Anh",role:"UX/UI Designer",station:2},"AGENT-TL-05":{name:"Tuấn Kiệt",role:"Tech Lead",station:4},"AGENT-AND-10":{name:"Phúc Thịnh",role:"Android Lead",station:9},"AGENT-WIN-11":{name:"Bảo Long",role:"Windows Lead",station:10},"AGENT-BE-12":{name:"Linh Trần",role:"Backend / Core",station:11},"AGENT-QA-13":{name:"Khang Đỗ",role:"QA Lead",station:12}},It=`
+## Chỉ thị bổ sung từ AI Agent`,Me="__SYNC_DESIGN__";function Ft(t){const e=t?.agentDirectives||[];if(!e.length)return"";const n=e.map((i,a)=>`${a+1}. **${i.agent}** (${i.role}) — ${i.prompt}${i.changes?.length?`
+   - ${i.changes.join(`
+   - `)}`:""}`).join(`
+`);return`${It}
 Các chỉ thị dưới đây do người dùng giao riêng cho từng AI Agent; hãy tuân thủ khi tiếp tục code:
 
 ${n}
-`}function q(t){const e=new Error(t);return e.statusCode=400,e}async function kt({slug:t,agentId:e,prompt:n,parseText:o="",maxLen:i=600,mutate:r=null,skipParse:c=!1,baseDir:a=M}){const l=String(n||"").trim().slice(0,i);if(!l)throw q("Prompt trống — hãy nhập yêu cầu cho AI Agent.");const s=Ke[e];if(!s)throw q(`AI Agent không tồn tại: ${e}`);const{target:d,slug:u}=$(t,a),m=h.join(d,"project.meta.json");if(!await P(m))throw new Error(`Không tìm thấy dự án "${u}".`);const g=JSON.parse(await f.readFile(m,"utf8")),p=g.blueprint;if(!p)throw new Error("Dự án chưa có bản phân tích AI — hãy chạy quy trình trước.");const v=Array.isArray(g.platforms)&&g.platforms.length?g.platforms:["android","windows"],w={at:new Date().toISOString(),agentId:e,agent:s.name,role:s.role,prompt:l,changes:[]};if(e==="AGENT-UX-03"){if(!c){const B=Vt(String(o||l).slice(0,8e3),p,v);p.uiSpec=B.uiSpec,w.changes=B.changesApplied}p.theme=p.uiSpec.theme,p.accentColor=p.uiSpec.accentColor}else e==="AGENT-BA-02"?(g.description=`${g.description} | ${l}`.slice(0,1500),p.requirementTrace=[...p.requirementTrace||[],{id:`ba-${Date.now().toString(36)}`,label:l,screen:"Chờ đội phát triển triển khai"}],w.changes=["Bổ sung yêu cầu nghiệp vụ vào đặc tả và ma trận truy vết"]):w.changes=[`Ghi nhận chỉ thị cho ${s.name} (${s.role}) vào kế hoạch lập trình và brief Antigravity`];typeof r=="function"&&r(p,w),p.agentDirectives=[...p.agentDirectives||[],w].slice(-40);const y=`[Chỉ thị ${s.name} • ${s.role}] ${l}`;p.programmingDirection=[...p.programmingDirection||[],y].slice(-20);const b=xt({name:g.name,slug:g.slug||u,safeId:g.safeId||Pt(u),pkgSlug:u.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:g.description,platforms:v,warrantyMonths:g.warrantyMonths,blueprint:p});b.domain=p.domain||b.domain,b.domainLabel=p.domainLabel||b.domainLabel;const C=At(b,p);await f.mkdir(h.join(d,"ui-preview"),{recursive:!0}),await f.writeFile(h.join(d,"ui-preview","index.html"),C,"utf8"),await f.mkdir(h.join(d,"docs"),{recursive:!0}),await f.writeFile(h.join(d,"docs","PROGRAMMING_PLAN.md"),Kt(g.name,p,v),"utf8");const x=h.join(d,"ANTIGRAVITY_BRIEF.md");let k=await P(x)?await f.readFile(x,"utf8"):`# Antigravity Development Brief — ${g.name}
-`;const _=k.indexOf(Xt);return _>=0&&(k=k.slice(0,_)),k=`${k.trimEnd()}
-${Qt(p)}`,await f.writeFile(x,k,"utf8"),g.blueprint=p,g.previewUrl=`/preview/${u}/`,await f.writeFile(m,JSON.stringify(g,null,2),"utf8"),{ok:!0,slug:u,agentId:e,agent:s.name,entry:w,changes:w.changes,blueprint:p,previewHtml:C,previewUrl:`/preview/${u}/`,meta:g}}const Xe=["android","windows","web","ios"];async function hn({mode:t="design",slug:e="",name:n="",platforms:o=["android","windows"],prompt:i="",agentId:r="AGENT-UX-03",warrantyMonths:c=24,geminiApiKey:a="",baseDir:l=M}){const s=String(i||"").trim().slice(0,8e3);if(!s)throw q("Prompt trống — hãy gõ hoặc dán prompt vào Studio.");const d=s.replace(/\s+/g," ").slice(0,1500);if(t==="new"){const _=s.split(/\r?\n/).map(j=>j.trim()).find(Boolean)||"Ứng dụng từ Studio",B=(String(n||"").trim()||_.replace(/^[#>*\-\s]+/,"").slice(0,60)).trim()||"MRT Studio App",T=(Array.isArray(o)?o:[]).filter(j=>Xe.includes(j)),D=T.length?T:["android","windows"],A=await ut({name:B,description:d,platforms:D,warrantyMonths:c,geminiApiKey:a}),H=Vt(s,A,D),U=H.changesApplied.some(j=>!j.startsWith("Ghi nhận yêu cầu tùy biến"));U&&(A.uiSpec=H.uiSpec);const O=await St({name:B,description:d,platforms:D,warrantyMonths:c,blueprint:A,baseDir:l}),Y=await f.readFile(h.join(O.projectDir,"ui-preview","index.html"),"utf8");return{ok:!0,mode:t,slug:O.slug,blueprint:O.blueprint,previewHtml:Y,previewUrl:O.previewUrl,meta:O.meta,changes:[`Tạo dự án "${B}" từ prompt (${s.length} ký tự) • ${A.domainLabel}`,`Phân tích ${A.uiSpec.screens.length} màn hình: ${A.uiSpec.screens.join(" • ")}`,...U?H.changesApplied:[]]}}if(!e)throw q('Chưa chọn dự án — hãy chọn dự án hoặc dùng "Tạo app mới từ prompt".');if(t==="design")return kt({slug:e,agentId:"AGENT-UX-03",prompt:s,parseText:s,maxLen:1200,baseDir:l});if(t==="agent")return kt({slug:e,agentId:r,prompt:s,parseText:s,maxLen:1200,baseDir:l});if(t!=="requirements")throw q(`Chế độ Studio không hợp lệ: ${t}`);const{target:u,slug:m}=$(e,l),g=h.join(u,"project.meta.json");if(!await P(g))throw new Error(`Không tìm thấy dự án "${m}".`);const p=JSON.parse(await f.readFile(g,"utf8")),v=p.blueprint||{},w=Array.isArray(p.platforms)&&p.platforms.length?p.platforms:["android","windows"],y=await ut({name:p.name,description:d,platforms:w,warrantyMonths:p.warrantyMonths||24,geminiApiKey:a}),b=v.uiSpec||{};y.uiSpec={...y.uiSpec,theme:b.theme||y.uiSpec.theme,accentColor:b.accentColor||y.uiSpec.accentColor,layoutMode:b.layoutMode||y.uiSpec.layoutMode,radius:b.radius||y.uiSpec.radius,keySize:b.keySize||y.uiSpec.keySize,appIcon:b.appIcon||""},y.agentDirectives=v.agentDirectives||[],y.programmingDirection=[...y.programmingDirection||[],...y.agentDirectives.map(_=>`[Chỉ thị ${_.agent} • ${_.role}] ${_.prompt}`)].slice(-20);const C=(Number(v.revisionNumber)||1)+1;y.revisionNumber=C,y.revision=C,y.revisionSummary="Thay yêu cầu nghiệp vụ bằng prompt dán từ AI (giữ thiết kế đã duyệt)",y.revisionHistory=[...v.revisionHistory||[],{revision:C,at:new Date().toISOString(),note:y.revisionSummary,summary:y.revisionSummary,agents:["Minh Thư","Huy Hoàng"]}];const x=await St({name:p.name,description:d,platforms:w,warrantyMonths:p.warrantyMonths||24,slugOverride:m,blueprint:y,baseDir:l}),k=await f.readFile(h.join(u,"ui-preview","index.html"),"utf8");return{ok:!0,mode:t,slug:m,blueprint:x.blueprint,previewHtml:k,previewUrl:x.previewUrl,meta:x.meta,changes:[y.revisionSummary,`Màn hình mới: ${y.uiSpec.screens.join(" • ")}`]}}async function gn({slug:t,request:e,apiKey:n="",model:o="",baseDir:i=M}){const r=String(e||"").trim().slice(0,1200);if(!r)throw q("Hãy mô tả phong cách/giao diện bạn muốn để Gemini thiết kế.");if(!t)throw q("Chưa chọn dự án — hãy chọn dự án trước khi nhờ Gemini thiết kế.");const{target:c}=$(t,i),a=h.join(c,"project.meta.json");if(!await P(a))throw new Error(`Không tìm thấy dự án "${t}".`);const l=JSON.parse(await f.readFile(a,"utf8"));if(!l.blueprint)throw new Error("Dự án chưa có bản phân tích AI.");const s=await Zt({request:r,blueprint:l.blueprint,apiKey:n,model:o}),d=await kt({slug:t,agentId:"AGENT-UX-03",prompt:`[Gemini] ${r}`,parseText:s.parsePrompt,maxLen:1200,baseDir:i});return d.gemini={summary:s.summary,theme:s.theme,accentColor:s.accent,radius:s.radius,keySize:s.keySize,layoutMode:s.layoutMode},d.changes=[`Gemini: ${s.summary}`,...d.changes||[]],d}const Qe={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"};function Ye(t){return t.length>8&&t[0]===137&&t[1]===80&&t[2]===78&&t[3]===71?"image/png":t.length>3&&t[0]===255&&t[1]===216?"image/jpeg":t.length>12&&t.slice(0,4).toString()==="RIFF"&&t.slice(8,12).toString()==="WEBP"?"image/webp":""}async function mn({slug:t,data:e,baseDir:n=M}){const o=Buffer.from(String(e||"").replace(/^data:[^,]+,/,""),"base64");if(!o.length)throw q("Ảnh rỗng.");if(o.length>8*1024*1024)throw q("Ảnh quá lớn (tối đa 8MB).");const i=Ye(o);if(!i)throw q("Chỉ nhận ảnh PNG, JPEG hoặc WebP.");const{target:r,slug:c}=$(t,n);if(!await P(h.join(r,"project.meta.json")))throw new Error(`Không tìm thấy dự án "${c}".`);const a=h.join(r,"ui-preview","assets");await f.mkdir(a,{recursive:!0});for(const u of await f.readdir(a))/^icon-/.test(u)&&await f.rm(h.join(a,u),{force:!0});const l=`icon-${Date.now().toString(36)}.${Qe[i]}`;await f.writeFile(h.join(a,l),o);const s=`assets/${l}`,d=await kt({slug:c,agentId:"AGENT-UX-03",prompt:"Dùng ảnh do Gemini tạo làm icon ứng dụng",skipParse:!0,baseDir:n,mutate:(u,m)=>{u.uiSpec={...u.uiSpec,appIcon:s},m.changes=["Đặt icon ứng dụng bằng ảnh Gemini (hiện trong giao diện và đóng gói vào bản Android khi build)"]}});return d.icon={path:s,bytes:o.length,mime:i},d}async function bn({slug:t="",includeProject:e=!1,baseDir:n=M,...o}){let i="";if(e&&t)try{const{target:r}=$(t,n),c=JSON.parse(await f.readFile(h.join(r,"project.meta.json"),"utf8")),a=c.blueprint||{},l=a.uiSpec||{};i=[`Tên ứng dụng: ${c.name}`,`Loại: ${a.domainLabel||c.domainLabel||""} • Nền tảng: ${(c.platforms||[]).join(", ")}`,`Màn hình: ${(l.screens||[]).join(" | ")}`,`Thiết kế hiện tại: nền ${l.theme||"dark"}, màu nhấn ${l.accentColor||""}, bo góc ${l.radius||"soft"}, cỡ chữ phím ${l.keySize||18}px, bố cục ${l.layoutMode||"standard"}`,`Yêu cầu gốc: ${String(c.description||"").slice(0,400)}`,...(a.agentDirectives||[]).slice(-4).map(s=>`Chỉ thị ${s.agent}: ${String(s.prompt).slice(0,120)}`)].join(`
-`)}catch{}return te({...o,context:i})}export{Ke as AGENT_ROSTER,vt as DEFAULT_APK_START_EXE,M as DEFAULT_PROJECTS_DIR,ft as LOCAL_ONLY,en as analyzeProjectRequirement,kt as applyAgentPrompt,gn as applyGeminiDesign,hn as applyStudioPrompt,qe as buildProject,yt as canonicalProjectName,un as consolidateToCodeRoom,ln as dispatchCloudBuildViaGh,bn as geminiChat,yn as geminiConfigured,wn as generateGeminiBrief,xn as generateGeminiImage,cn as getProjectCodeBundle,qt as getToolchainStatus,rn as launchProjectTest,Cn as listGeminiModels,sn as listProjects,an as openProjectFolder,pn as openProjectInAntigravity,kn as probeGeminiModelsQuota,nn as pushProjectToGithub,on as resolveReleaseFilePath,dn as reviseProject,mn as saveProjectIcon,St as scaffoldProject,Tn as testGemini};
+`}function q(t){const e=new Error(t);return e.statusCode=400,e}async function ut({slug:t,agentId:e,prompt:n,parseText:i="",maxLen:a=600,mutate:s=null,skipParse:c=!1,baseDir:r=M}){const l=String(n||"").trim().slice(0,a);if(!l)throw q("Prompt trống — hãy nhập yêu cầu cho AI Agent.");const o=Fe[e];if(!o)throw q(`AI Agent không tồn tại: ${e}`);const{target:d,slug:u}=R(t,r),m=h.join(d,"project.meta.json");if(!await T(m))throw new Error(`Không tìm thấy dự án "${u}".`);const g=JSON.parse(await b.readFile(m,"utf8")),p=g.blueprint;if(!p)throw new Error("Dự án chưa có bản phân tích AI — hãy chạy quy trình trước.");const x=Array.isArray(g.platforms)&&g.platforms.length?g.platforms:["android","windows"],w={at:new Date().toISOString(),agentId:e,agent:o.name,role:o.role,prompt:l,changes:[]};if(e==="AGENT-UX-03"){if(!c){const _=At(String(i||l).slice(0,8e3),p,x);p.uiSpec=_.uiSpec,w.changes=_.changesApplied}p.theme=p.uiSpec.theme,p.accentColor=p.uiSpec.accentColor}else e==="AGENT-BA-02"?(g.description=`${g.description} | ${l}`.slice(0,1500),p.requirementTrace=[...p.requirementTrace||[],{id:`ba-${Date.now().toString(36)}`,label:l,screen:"Chờ đội phát triển triển khai"}],w.changes=["Bổ sung yêu cầu nghiệp vụ vào đặc tả và ma trận truy vết"]):w.changes=[`Ghi nhận chỉ thị cho ${o.name} (${o.role}) vào kế hoạch lập trình và brief Antigravity`];typeof s=="function"&&s(p,w),p.agentDirectives=[...p.agentDirectives||[],w].slice(-40);const v=`[Chỉ thị ${o.name} • ${o.role}] ${l}`;p.programmingDirection=[...p.programmingDirection||[],v].slice(-20);const f=dt({name:g.name,slug:g.slug||u,safeId:g.safeId||bt(u),pkgSlug:u.replace(/[^a-z0-9]/g,"").slice(0,20)||"mrtapp",description:g.description,platforms:x,warrantyMonths:g.warrantyMonths,blueprint:p});f.domain=p.domain||f.domain,f.domainLabel=p.domainLabel||f.domainLabel;const k=mt(f,p);await b.mkdir(h.join(d,"ui-preview"),{recursive:!0}),await b.writeFile(h.join(d,"ui-preview","index.html"),k,"utf8"),await b.mkdir(h.join(d,"docs"),{recursive:!0}),await b.writeFile(h.join(d,"docs","PROGRAMMING_PLAN.md"),Bt(g.name,p,x),"utf8");const A=h.join(d,"ANTIGRAVITY_BRIEF.md");let S=await T(A)?await b.readFile(A,"utf8"):`# Antigravity Development Brief — ${g.name}
+`;const P=S.indexOf(It);return P>=0&&(S=S.slice(0,P)),S=`${S.trimEnd()}
+${Ft(p)}`,await b.writeFile(A,S,"utf8"),g.blueprint=p,g.previewUrl=`/preview/${u}/`,await b.writeFile(m,JSON.stringify(g,null,2),"utf8"),{ok:!0,slug:u,agentId:e,agent:o.name,entry:w,changes:w.changes,blueprint:p,previewHtml:k,previewUrl:`/preview/${u}/`,meta:g}}const $e=["android","windows","web","ios"];async function tn({mode:t="design",slug:e="",name:n="",platforms:i=["android","windows"],prompt:a="",agentId:s="AGENT-UX-03",warrantyMonths:c=24,geminiApiKey:r="",baseDir:l=M}){const o=String(a||"").trim().slice(0,8e3);if(!o)throw q("Prompt trống — hãy gõ hoặc dán prompt vào Studio.");const d=o.replace(/\s+/g," ").slice(0,1500);if(t==="new"){const P=o.split(/\r?\n/).map(I=>I.trim()).find(Boolean)||"Ứng dụng từ Studio",_=(String(n||"").trim()||P.replace(/^[#>*\-\s]+/,"").slice(0,60)).trim()||"MRT Studio App",$=(Array.isArray(i)?i:[]).filter(I=>$e.includes(I)),y=$.length?$:["android","windows"],H=await at({name:_,description:d,platforms:y,warrantyMonths:c,geminiApiKey:r}),j=At(o,H,y),W=j.changesApplied.some(I=>!I.startsWith("Ghi nhận yêu cầu tùy biến"));W&&(H.uiSpec=j.uiSpec);const V=await ht({name:_,description:d,platforms:y,warrantyMonths:c,blueprint:H,baseDir:l}),E=await b.readFile(h.join(V.projectDir,"ui-preview","index.html"),"utf8");return{ok:!0,mode:t,slug:V.slug,blueprint:V.blueprint,previewHtml:E,previewUrl:V.previewUrl,meta:V.meta,changes:[`Tạo dự án "${_}" từ prompt (${o.length} ký tự) • ${H.domainLabel}`,`Phân tích ${H.uiSpec.screens.length} màn hình: ${H.uiSpec.screens.join(" • ")}`,...W?j.changesApplied:[]]}}if(!e)throw q('Chưa chọn dự án — hãy chọn dự án hoặc dùng "Tạo app mới từ prompt".');if(t==="design")return ut({slug:e,agentId:"AGENT-UX-03",prompt:o,parseText:o,maxLen:1200,baseDir:l});if(t==="agent")return ut({slug:e,agentId:s,prompt:o,parseText:o,maxLen:1200,baseDir:l});if(t!=="requirements")throw q(`Chế độ Studio không hợp lệ: ${t}`);const{target:u,slug:m}=R(e,l),g=h.join(u,"project.meta.json");if(!await T(g))throw new Error(`Không tìm thấy dự án "${m}".`);const p=JSON.parse(await b.readFile(g,"utf8")),x=p.blueprint||{},w=Array.isArray(p.platforms)&&p.platforms.length?p.platforms:["android","windows"],v=await at({name:p.name,description:d,platforms:w,warrantyMonths:p.warrantyMonths||24,geminiApiKey:r}),f=x.uiSpec||{};v.uiSpec={...v.uiSpec,theme:f.theme||v.uiSpec.theme,accentColor:f.accentColor||v.uiSpec.accentColor,layoutMode:f.layoutMode||v.uiSpec.layoutMode,radius:f.radius||v.uiSpec.radius,keySize:f.keySize||v.uiSpec.keySize,appIcon:f.appIcon||""},v.agentDirectives=x.agentDirectives||[],v.programmingDirection=[...v.programmingDirection||[],...v.agentDirectives.map(P=>`[Chỉ thị ${P.agent} • ${P.role}] ${P.prompt}`)].slice(-20);const k=(Number(x.revisionNumber)||1)+1;v.revisionNumber=k,v.revision=k,v.revisionSummary="Thay yêu cầu nghiệp vụ bằng prompt dán từ AI (giữ thiết kế đã duyệt)",v.revisionHistory=[...x.revisionHistory||[],{revision:k,at:new Date().toISOString(),note:v.revisionSummary,summary:v.revisionSummary,agents:["Minh Thư","Huy Hoàng"]}];const A=await ht({name:p.name,description:d,platforms:w,warrantyMonths:p.warrantyMonths||24,slugOverride:m,blueprint:v,baseDir:l}),S=await b.readFile(h.join(u,"ui-preview","index.html"),"utf8");return{ok:!0,mode:t,slug:m,blueprint:A.blueprint,previewHtml:S,previewUrl:A.previewUrl,meta:A.meta,changes:[v.revisionSummary,`Màn hình mới: ${v.uiSpec.screens.join(" • ")}`]}}async function en({slug:t,request:e,apiKey:n="",model:i="",baseDir:a=M}){const s=String(e||"").trim().slice(0,1200);if(!s)throw q("Hãy mô tả phong cách/giao diện bạn muốn để Gemini thiết kế.");if(!t)throw q("Chưa chọn dự án — hãy chọn dự án trước khi nhờ Gemini thiết kế.");const{target:c}=R(t,a),r=h.join(c,"project.meta.json");if(!await T(r))throw new Error(`Không tìm thấy dự án "${t}".`);const l=JSON.parse(await b.readFile(r,"utf8"));if(!l.blueprint)throw new Error("Dự án chưa có bản phân tích AI.");const o=await $t({request:s,blueprint:l.blueprint,apiKey:n,model:i}),d=await ut({slug:t,agentId:"AGENT-UX-03",prompt:`[Gemini] ${s}`,parseText:o.parsePrompt,maxLen:1200,baseDir:a});return d.gemini={summary:o.summary,theme:o.theme,accentColor:o.accent,radius:o.radius,keySize:o.keySize,layoutMode:o.layoutMode},d.changes=[`Gemini: ${o.summary}`,...d.changes||[]],d}const Oe={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"};function Re(t){return t.length>8&&t[0]===137&&t[1]===80&&t[2]===78&&t[3]===71?"image/png":t.length>3&&t[0]===255&&t[1]===216?"image/jpeg":t.length>12&&t.slice(0,4).toString()==="RIFF"&&t.slice(8,12).toString()==="WEBP"?"image/webp":""}async function nn({slug:t,data:e,baseDir:n=M}){const i=Buffer.from(String(e||"").replace(/^data:[^,]+,/,""),"base64");if(!i.length)throw q("Ảnh rỗng.");if(i.length>8*1024*1024)throw q("Ảnh quá lớn (tối đa 8MB).");const a=Re(i);if(!a)throw q("Chỉ nhận ảnh PNG, JPEG hoặc WebP.");const{target:s,slug:c}=R(t,n);if(!await T(h.join(s,"project.meta.json")))throw new Error(`Không tìm thấy dự án "${c}".`);const r=h.join(s,"ui-preview","assets");await b.mkdir(r,{recursive:!0});for(const u of await b.readdir(r))/^icon-/.test(u)&&await b.rm(h.join(r,u),{force:!0});const l=`icon-${Date.now().toString(36)}.${Oe[a]}`;await b.writeFile(h.join(r,l),i);const o=`assets/${l}`,d=await ut({slug:c,agentId:"AGENT-UX-03",prompt:"Dùng ảnh do Gemini tạo làm icon ứng dụng",skipParse:!0,baseDir:n,mutate:(u,m)=>{u.uiSpec={...u.uiSpec,appIcon:o},m.changes=["Đặt icon ứng dụng bằng ảnh Gemini (hiện trong giao diện và đóng gói vào bản Android khi build)"]}});return d.icon={path:o,bytes:i.length,mime:a},d}async function an({slug:t="",includeProject:e=!1,baseDir:n=M,...i}){let a="";if(e&&t)try{const{target:s}=R(t,n),c=JSON.parse(await b.readFile(h.join(s,"project.meta.json"),"utf8")),r=c.blueprint||{},l=r.uiSpec||{};a=[`Tên ứng dụng: ${c.name}`,`Loại: ${r.domainLabel||c.domainLabel||""} • Nền tảng: ${(c.platforms||[]).join(", ")}`,`Màn hình: ${(l.screens||[]).join(" | ")}`,`Thiết kế hiện tại: nền ${l.theme||"dark"}, màu nhấn ${l.accentColor||""}, bo góc ${l.radius||"soft"}, cỡ chữ phím ${l.keySize||18}px, bố cục ${l.layoutMode||"standard"}`,`Yêu cầu gốc: ${String(c.description||"").slice(0,400)}`,...(r.agentDirectives||[]).slice(-4).map(o=>`Chỉ thị ${o.agent}: ${String(o.prompt).slice(0,120)}`)].join(`
+`)}catch{}return Ot({...i,context:a})}export{Fe as AGENT_ROSTER,st as DEFAULT_APK_START_EXE,M as DEFAULT_PROJECTS_DIR,lt as LOCAL_ONLY,Ve as analyzeProjectRequirement,ut as applyAgentPrompt,en as applyGeminiDesign,tn as applyStudioPrompt,Ee as buildProject,Ye as consolidateToCodeRoom,Je as dispatchCloudBuildViaGh,an as geminiChat,sn as geminiConfigured,ln as generateGeminiBrief,cn as generateGeminiImage,Xe as getProjectCodeBundle,Dt as getToolchainStatus,qe as launchProjectTest,dn as listGeminiModels,Ke as listProjects,Ue as openProjectFolder,Ze as openProjectInAntigravity,un as probeGeminiModelsQuota,ze as pushProjectToGithub,We as resolveReleaseFilePath,Qe as reviseProject,nn as saveProjectIcon,ht as scaffoldProject,pn as testGemini};

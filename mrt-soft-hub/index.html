@@ -27,12 +27,11 @@
       #mrt-boot-splash .b-bar{width:200px;height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
       #mrt-boot-splash .b-bar i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#38bdf8,#8b5cf6);border-radius:99px;animation:mrtBoot 1.1s ease-in-out infinite alternate}
       @keyframes mrtBoot{from{transform:translateX(-15%)}to{transform:translateX(140%)}}
-    </style>
-    <script type="module" crossorigin src="./assets/main-CnUbmhHB.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/webEngine-BHvN3Nd8.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-vendor-BOyk9HpG.js">
-    <link rel="modulepreload" crossorigin href="./assets/aiCodeGen-DAREUh_f.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-P2uO84nG.css">
+    </style>
+    <script type="module" crossorigin src="./assets/main-BnUpHhf8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/webEngine-dqxbY90K.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-vendor-BxyiMLOn.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-Bc-ZVdtG.css">
   </head>
   <body>
     <div id="mrt-boot-splash" role="status" aria-live="polite">
@@ -62,7 +61,7 @@
         <span class="status-dot" id="header-status-dot"></span>
         <div class="brand-text">
           <a href="https://nguyenthanhazt.tech/" title="Về trang chính MRT SYSTEM" style="text-decoration:none;color:inherit;"><h1 class="hud-title">MRT SOFT HUB</h1></a>
-          <p class="hud-subtitle" id="header-project-name" title="SmartPOS Bán Hàng Đa Chi Nhánh">SmartPOS Bán Hàng Đa Chi Nhánh</p>
+          <p class="hud-subtitle" id="header-project-name">SmartPOS Bán Hàng Đa Chi Nhánh</p>
         </div>
         <button id="btn-header-supreme" class="supreme-trigger-btn" title="Mở màn hình Prompt Chỉ đạo quyền cao nhất (Phím P)">
           ★ Chỉ đạo
@@ -76,7 +75,7 @@
       <div class="header-meta">
         <span class="meta-pill" id="live-clock">--:--:--</span>
         <span class="meta-pill" id="header-version">v1.0.0</span>
-        <span class="meta-pill status-healthy" id="ops-status-pill">HỆ THỐNG ỔN ĐỊNH</span>
+        <span class="meta-pill status-healthy" id="ops-status-pill">SYSTEM HEALTHY</span>
         <button id="btn-header-energy" type="button" class="mini-ctrl-btn" title="Xem thanh năng lượng các mô hình AI khả dụng">⚡ 100%</button>
         <button id="btn-header-gmail" type="button" class="mini-ctrl-btn" title="Đăng nhập Gmail & nhận diện hạn mức nhà cung cấp AI">👤 Gmail</button>
         <a id="link-agensi-skill" class="meta-pill" href="https://www.agensi.io/skills/mrt-soft-hub" target="_blank" rel="noopener" style="text-decoration:none;color:#38bdf8;" title="Install MRT Soft Hub Agent Skill on Agensi.io">⚡ Cài trên Agensi</a>
@@ -89,6 +88,7 @@
     <nav id="pipeline-bar" class="pipeline-bar glass-panel" aria-label="Quy trình 6 giai đoạn sản xuất phần mềm">
       <span class="pipe-min-label">Quy trình 6 bước</span>
       <div id="pipeline-steps" class="pipeline-steps-wrap"></div>
+      <button id="btn-stage-windows" type="button" class="stage-win-toggle" title="Mở/đóng 6 cửa sổ theo dõi riêng từng giai đoạn & từng AI">🪟 6 Cửa sổ GĐ</button>
       <button id="btn-min-pipeline" class="icon-btn min-btn" title="Thu nhỏ thanh quy trình 6 bước" aria-label="Thu nhỏ">–</button>
     </nav>
 
@@ -1222,7 +1222,7 @@
     <!-- Live 1-line Vietnamese Agent Exchange Ticker (Draggable & Toggleable) -->
     <div id="agent-ticker" class="agent-ticker glass-panel" role="button" tabindex="0" title="Kéo để di chuyển • Bấm để mở luồng trao đổi AI">
       <span class="drag-grip" title="Kéo để di chuyển bảng AI COMMS">⠿</span>
-      <span class="ticker-badge">TRAO ĐỔI AI</span>
+      <span class="ticker-badge">AI COMMS</span>
       <span id="agent-ticker-text" class="ticker-text">Đang đồng bộ trao đổi giữa 18 AI Agent...</span>
       <button id="btn-close-ticker" class="ticker-close" title="Ẩn thanh AI COMMS (bật lại bằng nút 💬 AI Comms)" aria-label="Ẩn">✕</button>
     </div>
@@ -1459,7 +1459,7 @@
         <div class="fs-rev-chips-row">
           <span class="fs-chip-label">Góp ý nhanh cho AI Agent:</span>
           <button type="button" class="fs-chip" data-fs-rev-chip="Chuyển sang giao diện nền sáng, màu sắc rõ ràng hơn">☀ Giao diện sáng</button>
-          <button type="button" class="fs-chip" data-fs-rev-chip="Bổ sung tìm kiếm & lọc nhanh theo tên, giá và danh mục">🔍 Tìm kiếm & lọc nhanh</button>
+          <button type="button" class="fs-chip" data-fs-rev-chip="Bổ sung danh bạ gọi nhanh 1 chạm và nút SOS">📞 Thêm nút gọi nhanh</button>
           <button type="button" class="fs-chip" data-fs-rev-chip="Bổ sung thống kê lịch sử & nút xuất dữ liệu nhanh">📊 Thêm thống kê &amp; lịch sử</button>
           <button type="button" class="fs-chip" data-fs-rev-chip="Thu gọn bố cục tối ưu cho màn hình điện thoại">📱 Tối ưu Mobile gọn</button>
         </div>
@@ -1477,8 +1477,6 @@
             <button type="button" id="btn-fs-open-studio-gate" class="mini-ctrl-btn ds-open-btn hidden">🪟 Đưa Demo qua Studio toàn trang</button>
             <button type="button" id="btn-fs-proceed-code" class="primary-btn hidden">⚡ Áp dụng thiết kế → Sang phần Code</button>
             <button type="button" id="btn-fs-antigravity" class="mini-ctrl-btn send-btn">🚀 Tiếp tục Code trên Antigravity</button>
-            <button type="button" id="btn-fs-download-zip" class="mini-ctrl-btn" title="Tải toàn bộ project dạng file .ZIP (code Web đầy đủ + README)">⬇ Tải project (.ZIP)</button>
-            <button type="button" id="btn-fs-auto-approve" class="mini-ctrl-btn hidden" title="Tự động duyệt hết các cổng chờ sếp (demo → code → Phòng Code)">⏩ Tự động duyệt tất cả</button>
             <button type="button" id="btn-fs-approve" class="primary-btn fs-approve-btn">✓ Đạt yêu cầu → Build &amp; Tổng hợp Phòng Code</button>
           </div>
         </div>
@@ -1562,6 +1560,6 @@
         </div>
       </div>
     </section>
-
+
   </body>
 </html>
