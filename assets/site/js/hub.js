@@ -282,8 +282,14 @@
       }
       if (latestEl) latestEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
       if (homeNewsEl) homeNewsEl.innerHTML = '<li class="skel" style="margin-bottom:10px"></li><li class="skel" style="margin-bottom:10px"></li><li class="skel"></li>';
-      fetch(AI_API + '/api/news/ai')
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      var fetchNewsOnce = function () {
+        return fetch(AI_API + '/api/news/ai')
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      };
+      fetchNewsOnce()
+        .catch(function () {
+          return new Promise(function (res) { setTimeout(res, 800); }).then(fetchNewsOnce);
+        })
         .then(function (d) {
           if (d && d.ok && Array.isArray(d.items)) {
             newsItems = d.items;

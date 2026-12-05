@@ -244,20 +244,54 @@
     listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
 
+  function normalizeModels(list) {
+    var seenId = {}, seenLabel = {};
+    var fixes = {
+      opencode: { name: 'OpenCode Zen', vi: 'Miễn phí · Code', en: 'Free · Code' },
+      deepseek: { name: 'DeepSeek', vi: 'Miễn phí · Suy luận', en: 'Free · Reasoning' }
+    };
+    return (list || []).filter(function (m) {
+      if (!m || !m.id) return false;
+      var idKey = String(m.id).toLowerCase();
+      if (seenId[idKey]) return false;
+      var rawName = String(m.name || m.id).trim();
+      var fix = fixes[rawName.toLowerCase()];
+      if (fix) {
+        m.name = fix.name;
+        if (!m.badge) m.badge = LANG === 'vi' ? fix.vi : fix.en;
+      }
+      var sig = (String(m.name || '').trim().toLowerCase() + '|' + String(m.badge || '').trim().toLowerCase());
+      if (seenLabel[sig]) return false;
+      seenId[idKey] = 1;
+      seenLabel[sig] = 1;
+      return true;
+    });
+  }
+
+  function fetchModelsOnce() {
+    return fetch(AI_API + '/api/ai/models', { method: 'GET' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
   function fetchServerModels() {
     if (!AI_API) return Promise.resolve(serverState);
-    return fetch(AI_API + '/api/ai/models', { method: 'GET' })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    return fetchModelsOnce()
+      .catch(function () {
+        return new Promise(function (res) { setTimeout(res, 800); }).then(fetchModelsOnce);
+      })
       .then(function (d) {
         if (d && d.ok && Array.isArray(d.models)) {
+          var cleanModels = normalizeModels(d.models);
           serverState.loaded = true;
-          serverState.models = d.models;
-          serverState.defaultModelId = d.defaultModelId || (d.models[0] ? d.models[0].id : null);
+          serverState.models = cleanModels;
+          serverState.defaultModelId = (d.defaultModelId && cleanModels.some(function (m) { return m.id === d.defaultModelId; }))
+            ? d.defaultModelId
+            : (cleanModels[0] ? cleanModels[0].id : null);
           serverState.allowModelSwitch = d.allowModelSwitch !== false;
           serverState.allowByok = d.allowByok !== false;
           var valid = selectedModelId === '__byok__'
             ? !!localStorage.getItem(LS_KEY)
-            : d.models.some(function (m) { return m.id === selectedModelId; });
+            : cleanModels.some(function (m) { return m.id === selectedModelId; });
           if (!valid) selectedModelId = serverState.defaultModelId || '';
           notifyAll();
         }
@@ -481,15 +515,18 @@
         }
         sel.innerHTML = html;
         if (selectedModelId) sel.value = selectedModelId;
+        var opt = sel.options[sel.selectedIndex];
+        sel.title = opt ? opt.text : '';
       }
 
       if (mode) {
         var active = getActiveServerModel();
+        var liveShort = LANG === 'vi' ? 'Trực tiếp' : 'Live';
         if (active) {
-          mode.textContent = active.name;
+          mode.textContent = showSelect ? liveShort : active.name;
           mode.className = 'badge live';
         } else if (hasByok) {
-          mode.textContent = T.live || 'Gemini';
+          mode.textContent = showSelect ? liveShort : (T.live || 'Gemini');
           mode.className = 'badge live';
         } else {
           mode.textContent = T.badge || 'Preset';
