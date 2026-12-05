@@ -42,34 +42,24 @@
 
   function frame() {
     ctx.clearRect(0, 0, W, H);
-    var cx = W / 2, cy = H / 2 + 6, s = Math.min(W, H) * 0.33, ax = .35 + Math.sin(t * .4) * .12, ay = t * .6;
-    // đĩa phát sáng
-    var g = ctx.createRadialGradient(cx, cy + s * 1.15, 4, cx, cy + s * 1.15, s * 1.4);
-    g.addColorStop(0, 'rgba(56,189,248,.45)'); g.addColorStop(1, 'rgba(56,189,248,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy + s * 1.15, s * 1.4, s * .32, 0, 0, 6.283); ctx.fill();
+    var cx = W / 2, cy = H / 2, s = Math.min(W, H) * 0.34, ax = .35 + Math.sin(t * .25) * .08, ay = t * .3;
+    // bóng mờ dưới quả cầu: một đường mảnh, không phát sáng
+    ctx.strokeStyle = 'rgba(238,240,245,.08)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy + s * 1.2, s * 1.1, s * .14, 0, 0, 6.283); ctx.stroke();
     // cạnh
     var R = V.map(function (p) { return rot(p, ax, ay); });
     ctx.lineWidth = 1;
     E.forEach(function (e) {
       var a = R[e[0]], b = R[e[1]], d = (a[2] + b[2]) / 2;
-      ctx.strokeStyle = 'rgba(' + (d > 0 ? '125,211,252' : '139,92,246') + ',' + (0.18 + 0.4 * (d + 1) / 2).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(238,240,245,' + (0.05 + 0.3 * (d + 1) / 2).toFixed(3) + ')';
       ctx.beginPath(); ctx.moveTo(cx + a[0] * s, cy + a[1] * s); ctx.lineTo(cx + b[0] * s, cy + b[1] * s); ctx.stroke();
     });
     // đỉnh
     R.forEach(function (p, i) {
       if (i > 41) return;
-      ctx.fillStyle = 'rgba(224,245,255,' + (0.35 + 0.5 * (p[2] + 1) / 2).toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(cx + p[0] * s, cy + p[1] * s, 1.6 + (p[2] + 1), 0, 6.283); ctx.fill();
+      ctx.fillStyle = p[2] > .55 ? 'rgba(110,168,255,.95)' : 'rgba(238,240,245,' + (0.15 + 0.45 * (p[2] + 1) / 2).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(cx + p[0] * s, cy + p[1] * s, 1.2 + (p[2] + 1) * .6, 0, 6.283); ctx.fill();
     });
-    // hạt dữ liệu
-    P.forEach(function (p) {
-      var q = rot(p, ax * .5, -ay * .7), a = 0.25 + 0.6 * Math.abs(Math.sin(t * 1.2 + p[3] * 9));
-      ctx.fillStyle = 'rgba(167,243,208,' + a.toFixed(2) + ')';
-      ctx.fillRect(cx + q[0] * s, cy + q[1] * s, 2, 2);
-    });
-    // vòng quét
-    ctx.strokeStyle = 'rgba(56,189,248,.5)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.ellipse(cx, cy, s * 1.45, s * .42, 0, t * 1.4, t * 1.4 + 2.2); ctx.stroke();
   }
   function loop(ts) {
     if (visible && !reduce) { t = ts / 1000; frame(); }
