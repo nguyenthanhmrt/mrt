@@ -1,339 +1,38 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mô Hình 3D &amp; Văn Phòng 3D AI | Nguyễn Thanh — MRT SYSTEM</title>
-  <meta name="description" content="Không gian trưng bày riêng 3 dự án Mô Hình 3D WebGL &amp; AI Agents của Nguyễn Thanh: MRT SOFT HUB (Phòng Điều Hành Công Ty Phần Mềm 3D), 3D AI Agent Office và PB3DAUTO v4.0." />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-            display: ['"Orbitron"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background: radial-gradient(circle at 20% 10%, #0b1f3a 0%, #030712 52%, #020617 100%);
-      color: #f1f5f9;
-    }
-    .liquid-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(16,185,129,0.05) 45%, rgba(15,23,42,0.75) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.18);
-      backdrop-filter: blur(18px);
-      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .liquid-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(16, 185, 129, 0.55);
-      box-shadow: 0 22px 50px -12px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #34d399 0%, #38bdf8 50%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .holo-ring {
-      animation: spinSlow 18s linear infinite;
-    }
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-  </style>
-</head>
-<body class="font-sans antialiased min-h-screen relative overflow-x-hidden">
-  <!-- Ambient Glows -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-36 -left-36 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl"></div>
-  </div>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mô hình 3D — MRT SOFT HUB, 3D AI Agent Office, PB3DAUTO | Nguyễn Thanh</title><meta name="description" content="Ba không gian 3D tương tác chạy trên trình duyệt của Nguyễn Thanh: MRT SOFT HUB, 3D AI Agent Office và PB3DAUTO v4.0."><meta name="theme-color" content="#0b0d14"><link rel="canonical" href="https://nguyenthanhazt.tech/models-3d.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Nguyễn Thanh · MRT SYSTEM"><meta property="og:title" content="Mô hình 3D | Nguyễn Thanh"><meta property="og:description" content="Các sản phẩm của Nguyễn Thanh theo nền tảng: tự động hóa Desktop & AI, kiến trúc đa tác tử Multi-Agent, tiện ích mobile và hệ sinh thái."><meta property="og:url" content="https://nguyenthanhazt.tech/models-3d.html"><meta property="og:image" content="https://nguyenthanhazt.tech/assets/site/img/avatar.jpg">
+<meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="assets/site/css/site.css"><script src="assets/site/i18n/vi.js"></script><script src="assets/site/js/theme.js"></script></head>
+<body><header class="hdr"><div class="wrap"><div class="bar glass">
+<a class="brand" href="index.html" aria-label="Nguyễn Thanh"><i>NT</i><span>Nguyễn Thanh<small>Giải pháp IT & AI · MRT SYSTEM</small></span></a>
+<button class="burger" aria-label="Mở menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="projects.html">Sản phẩm & Dự án</a><a href="ai-hub.html">AI Tech Hub</a><a href="about.html">Về Nguyễn Thanh</a><details class="lang"><summary aria-label="Language"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>VI</span></summary><div class="lang-list" role="group" aria-label="Language"><a href="projects.html" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a><a href="en/projects.html" hreflang="en" lang="en">English</a><a href="zh/projects.html" hreflang="zh-CN" lang="zh-CN">中文</a><a href="ja/projects.html" hreflang="ja" lang="ja">日本語</a><a href="ko/projects.html" hreflang="ko" lang="ko">한국어</a><a href="th/projects.html" hreflang="th" lang="th">ไทย</a><a href="id/projects.html" hreflang="id" lang="id">Bahasa Indonesia</a><a href="fr/projects.html" hreflang="fr" lang="fr">Français</a><a href="de/projects.html" hreflang="de" lang="de">Deutsch</a><a href="es/projects.html" hreflang="es" lang="es">Español</a></div></details><button class="cta cta-m" data-open-chat type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> Chat với Trợ lý AI</button></nav>
+<button class="cta" data-open-chat type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> Chat với Trợ lý AI</button></div></div></header><main id="main"><section><div class="wrap"><div class="rv"><span class="eyebrow">Mô hình 3D</span><h1 class="h2" style="font-size:clamp(30px,4.4vw,48px)">Ba không gian 3D chạy ngay trên trình duyệt</h1><p class="lead">Ba dự án mô hình 3D tương tác dựng bằng Three.js và React Three Fiber, tách riêng khỏi danh mục phần mềm Windows và Android.</p></div>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400/20 to-cyan-500/20 border border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-500/15">
-          <span class="font-display font-black text-xs text-emerald-300 tracking-wider">MRT</span>
-        </div>
-        <div>
-          <div class="text-sm font-bold text-white tracking-tight">Nguyễn Thanh <span class="text-emerald-400 font-mono text-xs">// 3D MODELS</span></div>
-          <div class="text-[11px] text-slate-400 font-mono">nguyenthanhazt.tech</div>
-        </div>
-      </a>
+<div class="proj-list">
+<article class="proj glass rv" id="mrt-soft-hub"><div class="viz spec"><div class="spec-h"><span>MRT SOFT HUB</span><span class="live"><i class="dot" aria-hidden="true"></i>WebGL</span></div><dl><div><dt>Phòng ban kính</dt><dd>6/6</dd></div><div><dt>Leader MRT + AI agent</dt><dd>1 + 18</dd></div><div><dt>Giọng CIT Voice</dt><dd>19</dd></div><div><dt>Zoom màn hình HD</dt><dd>350%</dd></div></dl></div>
+<div><h3>MRT SOFT HUB — phòng điều hành 3D</h3><div class="meta"><span class="chip">Mới nhất 2026</span><span class="chip">Three.js WebGL</span><span class="chip">19 AI agent</span><span class="chip">Gemini TTS & CIT Voice</span><span class="chip">Xưởng Build Thật</span></div>
+<p class="lead" style="font-size:15px">Văn phòng điều hành công ty phần mềm dựng 3D: 6 phòng ban kính champagne có bảng hiệu hai mặt, Leader MRT cùng 18 AI agent gắn 10 model AI và 19 giọng CIT Voice Studio khớp giới tính, màn hình báo cáo tiến độ và quy trình 6 bước nối với Xưởng Build Thật.</p>
+<ul><li>Chuyển giữa bàn làm việc và 3 kiểu phòng họp: hội đồng, chữ U, bàn tròn <kbd>B</kbd></li><li>Đọc giọng tiếng Việt trên web qua Gemini TTS (24 kHz) hoặc CIT Voice Local/Tunnel (48 kHz)</li><li>Bảng LED 3D, zoom HD <kbd>Z</kbd> <kbd>O</kbd>, báo cáo <kbd>R</kbd>, AI COMMS kéo thả</li><li>Tùy biến phòng <kbd>T</kbd>: màu, trang trí, thiết bị; biên dịch Web, .EXE, .APK khi chạy cùng Local Dev Server</li></ul>
+<div class="links"><a class="btn primary sm" href="mrt-soft-hub/">Mở phòng điều hành 3D</a><a class="btn sm" href="https://github.com/nguyenthanhmrt/mrt-soft-hub" target="_blank" rel="noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.5 2.8 5.5 3.1 5.5 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a></div></div></article>
 
-      <nav class="flex items-center gap-2 sm:gap-3">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
-          <i class="fa-solid fa-house mr-1.5 text-cyan-400"></i>Trang chủ
-        </a>
-        <a href="projects.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition">
-          <i class="fa-solid fa-layer-group mr-1.5 text-sky-400"></i>Kho Dự Án
-        </a>
-        <a href="models-3d.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 shadow-md shadow-emerald-500/10 transition">
-          <i class="fa-solid fa-cubes mr-1.5"></i>Mô Hình 3D (3)
-        </a>
-        <a href="https://github.com/nguyenthanhmrt" target="_blank" rel="noreferrer" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
-          <i class="fa-brands fa-github mr-1.5"></i>GitHub
-        </a>
-        <a href="tel:0918499779" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white shadow-md shadow-emerald-500/20 transition">
-          <i class="fa-solid fa-phone"></i> 0918 499 779
-        </a>
-      </nav>
-    </div>
-  </header>
+<article class="proj glass rv" id="agent-office"><div class="viz spec"><div class="spec-h"><span>3D AI Agent Office</span><span class="live"><i class="dot" aria-hidden="true"></i>WebGL</span></div><dl><div><dt>AI agent</dt><dd>6</dd></div><div><dt>Pipeline</dt><dd>B1–B9</dd></div><div><dt>QA gate</dt><dd>6 cổng</dd></div><div><dt>Góc nhìn</dt><dd>Isometric</dd></div></dl></div>
+<div><h3>3D AI Agent Office — văn phòng AI đa tác tử</h3><div class="meta"><span class="chip">Three.js R3F</span><span class="chip">Socket.IO</span><span class="chip">Vitest</span></div>
+<p class="lead" style="font-size:15px">Văn phòng 3D isometric mô phỏng 6 AI agent làm việc theo thời gian thực: PM, Coder, Reviewer, UI/UX, QA và DevOps, với màn hình điều phối lớn, bảng kiểm Pipeline B1→B9 và bộ Full QA Gate 6 cổng.</p>
+<ul><li>Sàn gỗ, cửa sổ trời đêm, lounge và 6 nhân vật AI low-poly tương tác</li><li>Màn hình tường sau hiện 6 thẻ agent và thanh Pipeline B1→B9 cập nhật liên tục</li><li>PowerShell/Node CLI hooks, Socket.IO, chế độ demo web và kiểm thử Vitest</li></ul>
+<div class="links"><a class="btn primary sm" href="agent-office/">Mở văn phòng 3D</a><a class="btn sm" href="https://github.com/nguyenthanhmrt/3d-ai-agent-office" target="_blank" rel="noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.5 2.8 5.5 3.1 5.5 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a></div></div></article>
 
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <!-- Hero Banner -->
-    <section class="text-center max-w-3xl mx-auto mb-14">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-5">
-        <i class="fa-solid fa-cubes"></i> Không gian WebGL 3D &amp; Multi-Agent AI — Nguyễn Thanh
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-        Trang Mô Hình 3D &amp; <span class="gradient-text">Văn Phòng 3D AI</span>
-      </h1>
-      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-        Giới thiệu riêng <strong>3 dự án không gian mô hình 3D tương tác trực tuyến</strong> trên trình duyệt (Three.js / React Three Fiber), tách biệt hoàn toàn khỏi danh mục phần mềm Windows &amp; Android thông thường.
-      </p>
+<article class="proj glass rv" id="pb3dauto"><div class="viz spec"><div class="spec-h"><span>PB3DAUTO v4.0</span><span class="live"><i class="dot" aria-hidden="true"></i>WebGL</span></div><dl><div><dt>Tầng</dt><dd>T1 Android · T2 Windows · T3 Web · T4 Xuất bản</dd></div><div><dt>AI agent</dt><dd>9</dd></div><div><dt>Quy trình</dt><dd>B0 → B1–B9 → duyệt</dd></div><div><dt>Hội đồng duyệt</dt><dd>4 thành viên</dd></div></dl></div>
+<div><h3>PB3DAUTO — phòng kỹ thuật phần mềm 3D v4.0</h3><div class="meta"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">9 AI agent</span></div>
+<p class="lead" style="font-size:15px">Ứng dụng web 3D trực quan hóa tòa nhà AI Tech HQ 4 tầng, nơi 9 AI agent tự động hóa cả vòng đời phần mềm: tư vấn tiếp nhận (B0), sản xuất (B1–B9), hội đồng tổng duyệt rồi bảo hành và bảo trì.</p>
+<ul><li>Tòa nhà kính 4 tầng PBR, isometric, zoom vệ tinh và tùy biến góc nhìn</li><li>Hội đồng tổng duyệt 4 thành viên trước khi bàn giao</li><li>Live Local Session qua CLI hooks hoặc chế độ demo, kiểm thử emulator, đóng gói APK, EXE, Web</li></ul>
+<div class="links"><a class="btn primary sm" href="pb3dauto/">Mở tòa nhà 3D</a><a class="btn sm" href="https://github.com/nguyenthanhmrt/PB3DAUTO" target="_blank" rel="noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.2-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.5 2.8 5.5 3.1 5.5 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a></div></div></article>
+</div></div></section>
 
-      <!-- Category Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2 mt-8" id="filter-tabs">
-        <button data-filter="all" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 transition">
-          Tất cả (3)
-        </button>
-        <button data-filter="office-3d" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10 transition">
-          <i class="fa-solid fa-building mr-1.5 text-emerald-400"></i>Văn Phòng 3D
-        </button>
-        <button data-filter="ai-3d" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10 transition">
-          <i class="fa-solid fa-robot mr-1.5 text-cyan-400"></i>3D AI Agents
-        </button>
-      </div>
-    </section>
-
-    <!-- FEATURED 3D PROJECT 1: MRT SOFT HUB -->
-    <section class="project-item mb-10" data-cat="office-3d ai-3d">
-      <div class="liquid-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden border-emerald-400/35">
-        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full border border-emerald-400/20 holo-ring pointer-events-none"></div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7">
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                ★ Dự Án 3D Mới Nhất 2026
-              </span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-                19 AI Agents &amp; CIT Voice
-              </span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">
-                Xưởng Build Thật
-              </span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-black text-white tracking-wide mb-3">
-              MRT SOFT HUB <span class="text-emerald-400">// PHÒNG ĐIỀU HÀNH 3D</span>
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-              Không gian văn phòng điều hành công ty phần mềm 3D sang trọng với <strong>6 phòng ban kính trong suốt champagne</strong> gắn bảng hiệu 2 mặt nền trắng chữ đỏ, <strong>Leader MRT + 18 AI Agents</strong> gắn 10 Model AI &amp; 19 giọng <strong>CIT Voice Studio</strong> khớp giới tính, kèm màn hình báo cáo tiến độ tùy chỉnh và quy trình 6 bước liên thông <strong>Xưởng Build Thật</strong>.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs sm:text-sm text-slate-200">
-              <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-xl p-3">
-                <i class="fa-solid fa-building-columns text-emerald-400 mt-0.5"></i>
-                <div><strong>Bàn Làm Việc ↔ 3 Kiểu Phòng Họp</strong>: Chuyển mượt giữa 6 phòng ban kính champagne sang trọng, Họp Hội Đồng, Họp Chữ U &amp; Bàn Tròn (`B`).</div>
-              </div>
-              <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-xl p-3">
-                <i class="fa-solid fa-users-gear text-cyan-400 mt-0.5"></i>
-                <div><strong>19 AI Agents • Gemini TTS • CIT Voice</strong>: Đọc giọng tiếng Việt trực tiếp trên Web, qua model Gemini TTS (24 kHz) hoặc CIT Voice Local/Tunnel (48 kHz).</div>
-              </div>
-              <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-xl p-3">
-                <i class="fa-solid fa-sliders text-amber-400 mt-0.5"></i>
-                <div><strong>Bảng Vận Hành &amp; Zoom HD (`Z`, `O`)</strong>: Tùy chỉnh giao diện bảng LED 3D, Zoom màn hình HD 350%, Báo cáo (`R`), AI COMMS kéo thả &amp; thanh điều khiển dọc/ngang.</div>
-              </div>
-              <div class="flex items-start gap-2.5 bg-white/5 border border-white/10 rounded-xl p-3">
-                <i class="fa-solid fa-industry text-purple-400 mt-0.5"></i>
-                <div><strong>Tùy Biến Phòng (`T`) &amp; Xưởng Build Thật</strong>: Đổi màu, trang trí, thiết bị 3D và biên dịch Web / .EXE / .APK khi chạy cùng Local Dev Server.</div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 mb-6">
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-emerald-300">Three.js WebGL</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-emerald-300">19 AI Agents</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-emerald-300">Gemini TTS &amp; CIT Voice</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-emerald-300">Phòng Họp 3D &amp; Zoom HD</span>
-              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-emerald-300">Xưởng Build Thật</span>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-              <a href="mrt-soft-hub/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 text-white shadow-lg shadow-emerald-500/25 transition">
-                <i class="fa-solid fa-cube"></i> Mở Phòng Điều Hành 3D
-              </a>
-              <a href="https://github.com/nguyenthanhmrt/mrt-soft-hub" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
-                <i class="fa-brands fa-github text-cyan-400"></i> Xem GitHub (mrt-soft-hub)
-              </a>
-            </div>
-          </div>
-
-          <!-- Visual Preview Card -->
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-slate-950/90 border border-emerald-400/35 p-6 shadow-2xl shadow-emerald-500/15 relative overflow-hidden">
-              <div class="flex items-center justify-between text-[11px] font-mono text-emerald-400/80 pb-3 mb-4 border-b border-emerald-400/20">
-                <span>MRT SOFT HUB // COMMAND 3D</span>
-                <span class="text-emerald-400">● LIVE WEBGL</span>
-              </div>
-              <div class="flex flex-col items-center justify-center py-4">
-                <div class="relative w-32 h-32 flex items-center justify-center mb-5">
-                  <div class="absolute inset-0 rounded-full border-2 border-dashed border-emerald-400/50 holo-ring"></div>
-                  <div class="absolute inset-3 rounded-full border border-cyan-400/50" style="animation: spinSlow 10s linear infinite reverse;"></div>
-                  <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400/25 via-cyan-600/25 to-indigo-600/30 border border-emerald-300/60 flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.45)]">
-                    <span class="font-display font-black text-base text-white tracking-widest">HUB 3D</span>
-                  </div>
-                </div>
-                <div class="w-full space-y-2 text-xs font-mono">
-                  <div class="flex justify-between px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-400/20">
-                    <span class="text-slate-300">🏢 6 Phòng Ban Kính Champagne</span>
-                    <span class="text-emerald-400">6/6</span>
-                  </div>
-                  <div class="flex justify-between px-3 py-2 rounded-lg bg-white/5 border border-white/10">
-                    <span class="text-slate-300">🤖 Leader MRT + 18 AI Agents</span>
-                    <span class="text-cyan-300">19 VOICE</span>
-                  </div>
-                  <div class="flex justify-between px-3 py-2 rounded-lg bg-white/5 border border-white/10">
-                    <span class="text-slate-300">📊 Báo cáo (R) &amp; Decor phòng (T)</span>
-                    <span class="text-amber-300">CUSTOM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OTHER 2 3D PROJECTS GRID -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Project 2: 3D AI Agent Office -->
-      <article class="project-item liquid-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-cyan-400/30" data-cat="office-3d ai-3d">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
-              <i class="fa-solid fa-network-wired mr-1"></i>Dự Án 3D AI • Isometric
-            </span>
-            <span class="text-xs font-mono text-slate-400">Three.js R3F / Vitest / Socket.IO</span>
-          </div>
-          <h3 class="text-2xl font-bold text-white mb-2">3D AI Agent Office — Văn Phòng 3D AI Đa Tác Tử</h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            Không gian văn phòng 3D Isometric mô phỏng làm việc thời gian thực của <strong>6 AI Agents</strong> (PM, Coder, Reviewer, UI/UX, QA, DevOps), kèm <strong>Màn hình điều phối lớn phía sau</strong>, bảng kiểm chuẩn <strong>Pipeline B1→B9</strong> &amp; bộ <strong>Full QA Gate 6 cổng</strong>.
-          </p>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-5">
-            <li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Không gian 3D Isometric sàn gỗ, cửa sổ trời đêm, lounge &amp; 6 nhân vật AI low-poly tương tác</li>
-            <li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Màn hình điều phối tường sau hiển thị 6 thẻ Agent chi tiết &amp; thanh Pipeline B1→B9 realtime</li>
-            <li><i class="fa-solid fa-check text-cyan-400 mr-2"></i>Hỗ trợ PowerShell/Node Local CLI Hooks, Socket.IO, chế độ Demo Web &amp; kiểm thử Vitest</li>
-          </ul>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-cyan-300">Three.js R3F</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-cyan-300">6 AI Agents</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-cyan-300">Pipeline B1→B9</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-cyan-300">Socket.IO</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-cyan-300">Isometric 3D</span>
-          </div>
-        </div>
-        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <a href="agent-office/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-md shadow-cyan-500/20 transition">
-            <i class="fa-solid fa-cube"></i> Mở Văn Phòng 3D AI
-          </a>
-          <a href="https://github.com/nguyenthanhmrt/3d-ai-agent-office" target="_blank" rel="noreferrer" class="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition">
-            <i class="fa-brands fa-github mr-1"></i>Xem GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- Project 3: PB3DAUTO -->
-      <article class="project-item liquid-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border-indigo-400/30" data-cat="office-3d ai-3d">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
-              <i class="fa-solid fa-building mr-1"></i>Văn Phòng 3D HQ • v4.0
-            </span>
-            <span class="text-xs font-mono text-slate-400">React / Three.js / AI</span>
-          </div>
-          <h3 class="text-2xl font-bold text-white mb-2">PB3DAUTO — Phòng Kỹ Thuật Phần Mềm 3D v4.0</h3>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            Ứng dụng Web 3D trực quan hóa <strong>Tòa nhà AI Tech HQ 4 tầng</strong> (T1 Android · T2 Windows · T3 Website · T4 Xuất Bản) với <strong>9 AI Agents</strong> tự động hóa trọn vòng đời từ <strong>Tư vấn tiếp nhận (B0) → Sản xuất (B1–B9) → Hội Đồng Tổng Duyệt → Bảo Hành &amp; Bảo Trì</strong>.
-          </p>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-5">
-            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Tòa nhà 4 tầng PBR kính hiện đại, Isometric 3D, Zoom Vệ Tinh &amp; Cài đặt View tùy biến</li>
-            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Quy trình Tư vấn (B0) → 9 AI Agents → Hội Đồng Tổng Duyệt 4 thành viên &amp; Bảo Hành</li>
-            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Hỗ trợ Live Local Session (CLI Hooks / Demo Mode), kiểm thử Emulator &amp; đóng gói APK/EXE/Web</li>
-          </ul>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-indigo-300">4-Story 3D HQ</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-indigo-300">9 AI Agents</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-indigo-300">Tư Vấn B0 &amp; QA</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-indigo-300">Zoom Vệ Tinh</span>
-            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900/80 border border-white/10 text-indigo-300">Live CLI Hooks</span>
-          </div>
-        </div>
-        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <a href="pb3dauto/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white shadow-md shadow-indigo-500/20 transition">
-            <i class="fa-solid fa-cube"></i> Mở Tòa Nhà 3D v4.0
-          </a>
-          <a href="https://github.com/nguyenthanhmrt/PB3DAUTO" target="_blank" rel="noreferrer" class="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition">
-            <i class="fa-brands fa-github mr-1"></i>Xem GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-          </a>
-        </div>
-      </article>
-    </section>
-
-    <!-- Cross-Link Footer CTA -->
-    <section class="mt-14 liquid-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div>
-        <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Tìm phần mềm Windows &amp; Ứng dụng Android trong hệ sinh thái?</h3>
-        <p class="text-xs sm:text-sm text-slate-300">Các giải pháp phần mềm &amp; hệ thống thuộc hệ sinh thái MRT SYSTEM được tổng hợp tại trang Kho Dự Án.</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="projects.html" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 transition">
-          <i class="fa-solid fa-layer-group mr-1.5"></i>Xem Kho Dự Án Phần Mềm
-        </a>
-        <a href="/" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition">
-          Về Trang Chủ
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-slate-400 font-mono">
-    © 2026 <strong class="text-emerald-400">Nguyễn Thanh • 0918 499 779</strong> — MRT SYSTEM &amp; 3D AI Spaces
-  </footer>
-
-  <script>
-    const tabs = document.querySelectorAll('.tab-btn');
-    const items = document.querySelectorAll('.project-item');
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        tabs.forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25 transition'
-            : 'tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10 transition';
-        });
-        items.forEach((el) => {
-          const cats = (el.dataset.cat || '').split(/\s+/);
-          const match = filter === 'all' || cats.includes(filter);
-          el.classList.toggle('hidden', !match);
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+<section class="rv"><div class="wrap"><div class="cta-card glass"><h2>Tìm phần mềm Windows và ứng dụng Android?</h2><p>Các phần mềm và hệ thống khác của MRT SYSTEM nằm ở trang Sản phẩm &amp; Dự án.</p><div class="links-row"><a class="btn primary" href="projects.html">Xem sản phẩm &amp; dự án</a><a class="btn" href="index.html">Về trang chủ</a></div></div></div></section>
+</main><footer class="ftr"><div class="wrap"><div class="row"><span>© <span id="yr">2026</span> Nguyễn Thanh · MRT SYSTEM · TP. Hồ Chí Minh</span><span><a href="projects.html">Dự án</a> · <a href="ai-hub.html">AI Tech Hub</a> · <a href="about.html">Hợp tác</a> · <a data-contact="zalo">Zalo <span data-phone></span></a> · <a data-contact="whatsapp">WhatsApp <span data-whatsapp-phone></span></a></span></div><p class="priv">Chỉ ghi nhận lượt xem ẩn danh (quốc gia, trang, ngôn ngữ) — không lưu địa chỉ IP.</p></div></footer><aside id="chat-drawer" class="drawer glass" aria-label="Chat với Trợ lý AI"><div class="dh"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg> Trợ lý AI của Nguyễn Thanh</b><span class="badge" data-mode>Trả lời có sẵn</span><button class="x" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="suggest" style="margin:6px 0 10px"><button class="sg" type="button" data-intent="tools" data-q="Gợi ý công cụ AI tối ưu quy trình làm việc">Công cụ AI cho quy trình</button><button class="sg" type="button" data-intent="agents" data-q="Kiến trúc Multi-Agent hoạt động ra sao?">Multi-Agent hoạt động ra sao?</button></div>
+<div class="msgs" aria-live="polite"></div>
+<form class="ask" autocomplete="off"><input type="text" placeholder="Hỏi về dự án, công cụ AI, hoặc đính kèm tệp để phân tích…" aria-label="Câu hỏi của bạn" maxlength="500"><button class="btn primary sm" type="submit">Gửi</button></form><p class="keybox" style="margin-top:8px">Muốn trao đổi trực tiếp? <a href="https://zalo.me/0918499779" data-contact="zalo" target="_blank" rel="noopener" style="color:var(--a);text-decoration:underline">Nhắn Zalo</a> · <a href="https://wa.me/84945195552" data-contact="whatsapp" target="_blank" rel="noopener" style="color:var(--a);text-decoration:underline">WhatsApp</a></p></aside><noscript><p class="noscript-note">Trang hoạt động đầy đủ khi bật JavaScript.</p></noscript>
+<script src="assets/site/js/config.js"></script><script src="assets/site/js/site.js" defer></script><script src="assets/site/js/assistant.js" defer></script><script src="assets/site/js/analytics.js" defer></script>
+</body></html>

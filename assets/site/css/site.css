@@ -265,6 +265,15 @@ section[id]{scroll-margin-top:96px}
 .mini{padding:20px;display:flex;flex-direction:column;gap:8px}
 .mini p{font-size:14px;color:var(--ink2)}
 @media (max-width:760px){.proj{grid-template-columns:1fr}}
+kbd{display:inline-block;font-family:var(--mono);font-size:12px;line-height:16px;padding:1px 6px;border-radius:4px;border:1px solid var(--line3);border-bottom-width:2px;background:var(--bg3);color:var(--ink);vertical-align:1px}
+.spec{display:flex;flex-direction:column;padding:16px;align-self:start}
+.spec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--ink3);padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.spec-h .live{display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+.spec dl{margin:0}
+.spec dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.spec dl div:last-child{border-bottom:0}
+.spec dt{color:var(--ink3)}
+.spec dd{margin:0;color:var(--ink);font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---- giới thiệu ---- */
 .about-grid{display:grid;grid-template-columns:320px 1fr;gap:32px;align-items:start}
@@ -320,5 +329,8 @@ h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
 :is(html[lang="zh-CN"],html[lang="ja"],html[lang="ko"],html[lang="th"]) body{letter-spacing:0;word-spacing:0;line-height:1.7}
 :is(html[lang="zh-CN"],html[lang="ja"],html[lang="ko"],html[lang="th"]) :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
 html[lang="th"] body{line-height:1.85}
+:is(html[lang="zh-CN"],html[lang="ja"],html[lang="ko"],html[lang="th"]) .hero h1{font-size:clamp(30px,3.8vw,48px);line-height:1.3;letter-spacing:0}
+html[lang="ja"] :is(h1,h2,h3),html[lang="zh-CN"] :is(h1,h2,h3){word-break:auto-phrase}
+html[lang="ko"] :is(h1,h2,h3,.lead){word-break:keep-all}
 
 .ftr .priv{margin:12px 0 0;font-size:12px;color:var(--ink3)}
