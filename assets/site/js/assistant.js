@@ -404,7 +404,7 @@
       attBar.innerHTML = pendingFiles.map(function (f, i) {
         var thumb = f.kind === 'image' && f.preview
           ? '<img class="att-thumb" src="' + f.preview + '" alt="">'
-          : '<span class="att-ico">📄</span>';
+          : '<span class="att-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>';
         return '<div class="att-chip">' + thumb + '<span class="att-name" title="' + esc(f.name) + '">' + esc(f.name) + '</span><small>' + fmtSize(f.size || 0) + '</small><button type="button" class="att-x" data-rm="' + i + '" aria-label="Remove">×</button></div>';
       }).join('');
       attBar.querySelectorAll('[data-rm]').forEach(function (b) {
@@ -506,7 +506,7 @@
         attHtml = '<div class="msg-files">' + files.map(function (f) {
           return f.kind === 'image' && f.preview
             ? '<img class="msg-img" src="' + f.preview + '" alt="' + esc(f.name) + '">'
-            : '<span class="msg-file">📄 ' + esc(f.name) + '</span>';
+            : '<span class="msg-file"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> ' + esc(f.name) + '</span>';
         }).join('') + '</div>';
       }
       d.innerHTML = attHtml + (r === 'u' ? esc(t) : fmt(t)) + (tag ? '<span class="msg-tag">' + esc(tag) + '</span>' : '');

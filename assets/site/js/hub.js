@@ -60,7 +60,7 @@
     var newsRegion = 'all', newsItems = [];
     var newsFilters = $('#ai-news-filters'), newsStamp = $('#ai-news-stamp'), newsRefresh = $('#ai-news-refresh');
     var askBtnLabel = LANG === 'vi' ? 'Hỏi AI tóm tắt' : (LANG === 'zh' ? '让 AI 总结' : 'Ask AI to summarize');
-    var readLabel = LANG === 'vi' ? 'Đọc bài gốc →' : (LANG === 'zh' ? '阅读原文 →' : 'Read article →');
+    var readLabel = LANG === 'vi' ? 'Đọc bài gốc' : (LANG === 'zh' ? '阅读原文' : 'Read article');
     var listenLabel = LANG === 'vi' ? 'Nghe tin' : (LANG === 'zh' ? '朗读' : 'Listen');
     var playingLabel = LANG === 'vi' ? 'Đang đọc' : (LANG === 'zh' ? '播报中' : 'Playing');
 
@@ -108,7 +108,7 @@
           var isCur = tts.active && tts.list === currentVisibleNews && i === tts.idx;
           card.classList.toggle('playing', isCur);
           var btn = card.querySelector('[data-speak]');
-          if (btn) btn.textContent = isCur ? ('🔊 ' + playingLabel) : ('🔊 ' + listenLabel);
+          if (btn) btn.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> ' + (isCur ? playingLabel : listenLabel);
         });
       }
     }
@@ -245,9 +245,9 @@
           '<h4><a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.title) + '</a></h4>' +
           (n.summary ? '<p>' + esc(trunc(n.summary, 140)) + '</p>' : '') +
           '<div class="news-foot">' +
-          '<button type="button" class="btn sm news-speak" data-speak="' + idx + '">🔊 ' + listenLabel + '</button>' +
-          '<button type="button" class="btn sm news-ask" data-ni="' + idx + '">✨ ' + askBtnLabel + '</button>' +
-          '<a class="btn sm" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + readLabel + '</a>' +
+          '<button type="button" class="btn sm news-speak" data-speak="' + idx + '"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg> ' + listenLabel + '</button>' +
+          '<button type="button" class="btn sm news-ask" data-ni="' + idx + '">' + askBtnLabel + '</button>' +
+          '<a class="news-read" href="' + esc(n.url) + '" target="_blank" rel="noopener">' + readLabel + '</a>' +
           '</div></article>';
       }).join('');
       latestEl.querySelectorAll('[data-speak]').forEach(function (b) {
@@ -321,12 +321,12 @@
     var at = data.at || Date.now();
     var stamp = '<span class="stamp">' + (live ? L.live : L.snap) + ago(at) + '</span>';
     document.querySelectorAll('[data-feed-stamp]').forEach(function (e) { e.innerHTML = stamp; });
-    var explainLbl = LANG === 'vi' ? '✨ AI giải thích' : (LANG === 'zh' ? '✨ AI 解释' : '✨ AI explain');
-    var sumLbl = LANG === 'vi' ? '✨ AI dịch & tóm tắt' : (LANG === 'zh' ? '✨ AI 翻译总结' : '✨ AI summarize');
+    var explainLbl = LANG === 'vi' ? 'AI giải thích' : (LANG === 'zh' ? 'AI 解释' : 'AI explain');
+    var sumLbl = LANG === 'vi' ? 'AI dịch & tóm tắt' : (LANG === 'zh' ? 'AI 翻译总结' : 'AI summarize');
     var starUnit = LANG === 'vi' ? ' sao' : '';
     var voteUnit = LANG === 'vi' ? ' bình chọn' : ' pts';
-    var openRepoLbl = LANG === 'vi' ? 'Xem GitHub →' : 'GitHub →';
-    var openArtLbl = LANG === 'vi' ? 'Đọc bài →' : 'Read →';
+    var openRepoLbl = LANG === 'vi' ? 'Xem GitHub' : 'GitHub';
+    var openArtLbl = LANG === 'vi' ? 'Đọc bài' : 'Read';
 
     if (ghEl) {
       var ghList = (data.gh || []).slice(0, ghMax);

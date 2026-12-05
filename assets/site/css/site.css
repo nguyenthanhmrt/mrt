@@ -135,7 +135,9 @@ section{padding:80px 0}
 .keybox{margin-top:12px;font-size:13px;color:var(--ink3)}
 .keybox summary{cursor:pointer;color:var(--ink2)}
 .keybox input{margin:8px 8px 0 0;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line3);background:var(--bg0);color:var(--ink);font:inherit;font-size:13px;width:min(380px,100%)}
-.keybox a{color:var(--a);text-decoration:underline}
+.keybox a{color:var(--ink2)!important;text-decoration:underline;text-decoration-color:var(--line3)!important;text-underline-offset:3px}
+.keybox a:hover{color:var(--ink)!important}
+.att-ico{display:inline-grid;place-items:center;color:var(--ink3)}
 .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;line-height:16px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink3);background:var(--bg3)}
 .badge.live{color:var(--ink2)}
 .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
@@ -188,7 +190,9 @@ section{padding:80px 0}
 .news-card h4 a{color:var(--ink);text-decoration:none;transition:color .15s var(--ease)}
 .news-card h4 a:hover{color:var(--a)}
 .news-card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.55;flex:1}
-.news-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.news-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px}
+.news-read{margin-left:auto;font-size:13px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line3);text-underline-offset:3px;transition:color .15s var(--ease)}
+.news-read:hover{color:var(--ink)}
 .news-ask{color:var(--ink)}
 .panel-sub{margin:-8px 0 16px;font-size:13px;color:var(--ink3);line-height:1.5}
 .feed-rich{display:flex;flex-direction:column;gap:12px}
@@ -208,8 +212,10 @@ section{padding:80px 0}
 .drawer{position:fixed;right:16px;bottom:16px;z-index:70;width:min(420px,calc(100vw - 24px));max-height:calc(100svh - 32px);display:none;flex-direction:column;padding:16px;box-shadow:0 16px 48px rgba(0,0,0,.5)}
 .drawer.open{display:flex}
 .drawer .msgs{max-height:min(46svh,360px)}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.drawer .dh b{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.drawer .dh b{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;flex:1;min-width:0}
+.drawer .dh .ai-ctrl{order:3;width:100%;margin:0}
+.drawer .suggest{margin:8px 0 12px!important}
 .drawer .x{background:none;border:0;color:var(--ink3);font-size:20px;cursor:pointer;width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
 .drawer .x:hover{color:var(--ink);background:var(--bg3)}
 
@@ -224,7 +230,7 @@ section{padding:80px 0}
 .rank .n{flex:none;width:24px;font-family:var(--mono);font-weight:400;font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;padding-top:2px}
 .rank b{display:block;font-weight:500}
 .rank small{color:var(--ink3);font-size:13px;display:block}
-.stars{color:var(--w);letter-spacing:1px;font-size:12px;white-space:nowrap}
+.stars{color:var(--ink3);letter-spacing:1px;font-family:var(--mono);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
 .filters button{cursor:pointer;font:inherit;font-size:13px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink2);transition:color .15s var(--ease),background-color .15s var(--ease)}
 .filters button:hover{color:var(--ink);background:var(--bg3)}
@@ -233,8 +239,8 @@ section{padding:80px 0}
 .tool{padding:20px;display:flex;flex-direction:column;gap:8px}
 .tool h4{font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .tool p{font-size:14px;color:var(--ink2)}
-.tool .pc{font-size:13px;color:var(--ink3)}
-.tool .pc b{color:var(--c);font-weight:500}.tool .pc i{color:var(--neg);font-style:normal;font-weight:500}
+.tool .pc{font-size:13px;color:var(--ink3);line-height:1.6}
+.tool .pc b,.tool .pc i{color:var(--ink2);font-weight:400;font-style:normal}
 .feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .feed li{padding:12px 0;border-bottom:1px solid var(--line)}
 .feed li:last-child{border-bottom:0}
